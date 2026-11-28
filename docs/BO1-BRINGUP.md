@@ -313,9 +313,8 @@ round 1. The Flip 2 was not run again. The Thor was left as found.
   its lowest address, which the thread reaches only with its stack full: in
   use, not seen to be read. Reserved at multiples of 64 KB (the
   measurement's switch) the guard reports nothing in 170 s of the same
-  play. **Proposed**: Black Ops III beside Black Ops in
-  `NtAllocateVirtualMemory`'s 64 KB; not done here, its layout and the Thor
-  want a run with it.
+  play. Black Ops III now reserves at 64 KB beside Black Ops
+  (docs/BO3-BRINGUP.md, Reservations at 64 KB).
 - **Which released titles read a gamma surface's copy back linearised**
   (what `kPiecewiseReadBack` is about). It is not in the shaders: the fetch
   constant of the draw says `gamma`, so the dumps cannot be counted; a
