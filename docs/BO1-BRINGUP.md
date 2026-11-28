@@ -4,8 +4,10 @@ Treyarch's game of 2010, the engine after World at War's
 ([WAW-BRINGUP.md](WAW-BRINGUP.md)). This is the log of what was found, what
 was done and what has been seen to work. A statement is **verified** (run,
 with what was seen), **derived** (read out of the executable, not run) or
-**open**. The bring-up stopped early: the Windows campaign and Zombies start
-and draw, and most of the rest is open.
+**open**. On Windows the campaign saves, continues and loads a second level,
+and Kino der Toten is played from the launcher's level; the app is built by
+setup and ran on the AYN Thor. The multiplayer stops at its menu, and the
+Retroid Pocket Flip 2 was not reached.
 
 Nothing from the disc is in the repository: `bo1/`, `ppc_bo1/`, `ppc_bo1_mp/`
 and the switch tables are git-ignored (`tools/check_no_game_files.py`).
@@ -102,8 +104,19 @@ What the runtime needed beside the table:
   now `OpImageQueryLod`'s unclamped level in a pixel shader and 0 in a vertex
   shader. Eight of the campaign's pixel shaders use it; untranslated, their
   draws were skipped (1,880,843 in a 130 s run) and Operation 40 was black
-  with a few props. **Verified** for this title only; the other titles'
-  shaders that used it were not drawn before either, and none was run again.
+  with a few props. **Verified** for this title. For the others: the three
+  changed places are reached by fetch opcode 17 alone, and the translator
+  before and after (built side by side, every device mode of each shader)
+  wrote the same SPIR-V, word for word, for every shader at hand:
+  Advanced Warfare's campaign 280 shaders (5,304 translations), Call of
+  Duty 4's multiplayer 176 (2,328), Modern Warfare 2's multiplayer menu 9
+  (96) and World at War's start 8 (88), from `MW2_DUMP_SHADERS`. No log of
+  another title kept here names opcode 17 (Advanced Warfare's name `depth
+  export 61` only). **Open**: Modern Warfare 3 and Black Ops III had no
+  game folder on this PC and were not dumped; no title's frames were
+  compared.
+- **Reservations at multiples of 64 KB** (`runtime/kernel/memory.cpp`,
+  `NtAllocateVirtualMemory`, this title only): see the first fault below.
 - **The streamed images' moves** (`runtime/image_move.cpp`,
   `T_Image_FlushMoveQueue`): this engine queues its GPU memory-export copies,
   twelve bytes each in a ring of 2048, and one function draws all that wait.
@@ -124,55 +137,73 @@ What the runtime needed beside the table:
 | Starts on the first run; the Treyarch and Activision movies | **verified** | `pc-first-boot-intro-sheet.png`, `pc-first-boot.log` |
 | The first-run screens (brightness, sound, safe area, graphic content), the main menu (Campaign, Multiplayer, Zombies, Options), Campaign's New Game, Mission Select, Intel; 58 to 60 presents a second | **verified** | `pc-main-menu-sheet.png`, `pc-main-menu.png`, `pc-main-menu.log` |
 | Resume Game from the menu loads the save and Operation 40 (`cuba`): the briefing movie, then the bar scene drawn right | **verified** | `pc-cuba-resume-bar-sheet.png` |
-| Operation 40 past its opening | **open**: see the stall below; the pad's walking and firing in it was not seen |
-| Zombies, Kino der Toten (`MW2_CONSOLE="30:devmap zombie_theater"`): the loading screen, the teleport, Round 1, 500 points, the pistol at 8/32; a 150 s run with a scripted pad held 59 to 60 presents a second in the map, with one stub reached (`XCustomSetAction`) and no fault | **verified** as far as that: no zombie was seen killed and the points did not change | `pc-zombies-kino-start-sheet.png`, `pc-zombies-kino.log` |
+| Resume Game (the continue) after the fix below: Operation 40's bar, then in play five minutes in (the pad walks), no stall; from there the console's `devmap vorkuta` loads the second level ("Escape Vorkuta, Step 1: Secure the keys", the fight drawn right) and its save is written; 60 presents a second | **verified**; the level's own end into the next was not played (`changelevel` is no console command here) | `pc-cuba-continue-after-fix-sheet.png`, `pc-cuba-play-5min-after-fix-sheet.png`, `pc-vorkuta-from-cuba-sheet.png`, `pc-save-continue-vorkuta.log` |
+| A new save from `devmap cuba`, 420 s | **verified**: no stall, 58 to 60 presents a second (before the fix four runs of six stalled, between 90 and 300 s) |
+| Zombies, Kino der Toten from the launcher's level (`MW2_CONTENT_LEVEL=zombie_theater`, no pad): the title starts the map by itself 23 s in. Zombies come, hit and kill the player (Game Over, "You Survived 1 Round", the game starts again); with the knife and a turning pad the points went 500, 890, 1020 with bodies on the floor and an Insta-Kill picked up | **verified**: kills. **Open**: a second round and a purchase were not reached (`god` and `demigod` did not keep the player alive) | `pc-zombies-kino-kills-sheet.png`, `pc-zombies-kino-launcher-level.log` |
 | Zombies from the main menu's entry, "Five", Dead Ops Arcade | **open**: not run |
-| Multiplayer | **open**: `bo1mp.exe` was run once, while a campaign run had the screen: it swapped 154 frames in 40 s and none reached its window. Not run again alone, so nothing is known of it |
+| Multiplayer alone: the menu at 58 to 60 presents a second (Xbox LIVE, Local, Options, Main Menu) | **verified** that far. **Open**: Xbox LIVE and Local cannot be chosen (the cursor passes over them), and `devmap mp_nuked` ends in `Com_Error: XBOXLIVE_MUSTLOGIN` from sub_82255C10: the local client's entry in the table at `830F2E00` has not its first bit (sub_8234A698); `xsigninlocal` did not set it. The dvars `bot_enemies`, `bot_friends`, `bot_difficulty` and the test client's connect line are in the image, untried | `pc-mp-menu-sheet.png` |
 | Sound | **open**: this PC had no playback device |
 
 ### Known faults, in order of weight
 
-1. **The campaign stalls after a save.** Seen three times: the title stops
-   swapping frames, with every guest thread in its job queue's allocation
-   (sub_82546210 from sub_82546470, the queue's add) and the allocator's
-   failure print (sub_825431F8): the job queue's 8 MB heap ("TL_MemAlloc
-   support", sub_82342230) has run out. The queue normally adds about a
-   million jobs a second, re-queued render jobs, without growing. The three:
-   after `devmap cuba` wrote a new save; after Resume Game, 45 s into the
-   level; after "Retry Save" on the dialog below, where the process was gone
-   rather than stalled. With "Resume without saving" a 200 s run of the
-   level never stalled. Not explained (`pc-cuba-resume-stall.log`,
-   `pc-cuba-stall-backtraces.txt`).
-2. **A level started with `devmap` over an existing profile asks "Save Device
+1. **The campaign stalled after a save: fixed.** The job queue's free nodes
+   come from an 8 MB bump heap ("TL_MemAlloc support", sub_82342230), whose
+   header lies at the start of the memory the title reserves. Half a second
+   into the start the header's first word, the kind of heap (0), was 3:
+   every later allocation went to another kind's function and came back
+   empty, and the first time the queue's 160 free nodes ran out (90 to 300 s
+   into a level) its threads span in sub_82546210 for ever. The reservation
+   was at a multiple of 4 KB (`862A4000`); at a multiple of 64 KB, as the
+   console makes them, the word stays 0 (`runtime/kernel/memory.cpp`, for
+   this title only). **Verified**: the rows above. **Open**: what wrote the
+   3 was not found (not the job system's start, sub_823A1348, nor the
+   functions after the 3.6 MB block is handed to sub_82549910).
+2. **Pixel shaders with fetch opcode 25** (the horizontal gradients for a
+   later fetch) are not translated: the campaign's and Kino's logs name it
+   (24 lines in the logs kept), and those shaders' draws are skipped. **Open**.
+3. **A level started with `devmap` over an existing profile asks "Save Device
    Selected: Retry Save / Resume without saving / Quit without saving"**
    after a notice that saves overwrite. Not seen on the menu's Resume Game.
-3. **One run of Kino der Toten ended without a word** as the pad began to
+4. **One run of Kino der Toten ended without a word** as the pad began to
    move, the log file's last lines lost with it; the same script with the
    log on the console ran its 150 s. Not reproduced.
 
 ### `setup\setup.cmd -Game bo1`, `setup/setup.sh --game bo1`
 
-Both have the game's entries (the counts above). **Open**: neither was run;
-the builds here were made by hand with the same commands.
+**Verified** for Windows' PowerShell: `setup\setup.ps1 -Game bo1 -Iso ...
+-Build android -Dev -Suffix .bo1` checks both executables, recompiles (116
+and 125 files, 190 and 207 jump tables, 8 errors each as expected), builds
+both game libraries and the app, and with `-Install -PushIso -Device`
+installs them and copies the disc image (4 min 30 s the first time, 2 min
+41 s of it the copy). **Open**: `setup.sh` and `-Build pc` were not run.
 
 ### Android (`com.bo1.recomp`, the `bo1` flavour)
 
-Written and **not built**: the flavour, its resources in fourteen languages,
-the kit's entry (`kitGames`, the two hashes above), the multiplayer's
-library in `cmake/android.cmake`. The launcher has no Zombies entry and no
-Bots for it. `config/abi/bo1` and `bo1mp` are **not recorded** (the Android
-configure records them), so the app's build fails until they are. No phone
-was asked for and nothing was run on one.
+Built: the flavour, its resources in fourteen languages, the kit's entry,
+both libraries; `config/abi/bo1` and `bo1mp` are recorded (bo1
+`0f43188b5e31`, bo1mp `0922943fb3ce`). The launcher's Zombies entry starts
+Kino der Toten (`zombie_theater`) through the campaign's executable; there
+are no Bots.
+
+| | AYN Thor | Retroid Pocket Flip 2 |
+|---|---|---|
+| The first-run screens and the campaign's menu | **verified** (`thor-menu-sheet.png`) | not run |
+| Operation 40 (`devmap cuba`): the bar, then in play | **verified**: 110.3 frames a second over 130 s of play, the slowest two seconds 76.9 (`thor-cuba-sheet.png`, `thor-cuba.log`) | not run |
+| Kino der Toten from the launcher's level | **verified**: 115.6 frames a second over 74 s of play, the slowest two seconds 93.6; the zombies killed the player (Game Over) (`thor-kino-sheet.png`, `thor-kino.log`) | not run |
+
+The Thor's runs were started as the visual checks start one (the two
+executables and the preferences put there, the image in Download), not
+through the app's own setup screens. The Flip 2 was held by the release
+gate until this bring-up stopped.
 
 ## Open, in order
 
-1. The stall after a save (above): which job fills the queue's heap.
-2. The multiplayer alone: first frames, a System Link match, bots (IW's test
-   clients: two of the multiplayer's entries match Modern Warfare 3's).
-3. The campaign played: Operation 40 past the bar, a second level.
-4. Zombies played (kills, points, a door), "Five", and the launcher's entry
-   (`MW2_CONTENT_LEVEL`, as `runtime/waw_zombies.cpp` does for World at War).
-5. `setup.ps1 -Game bo1`, the ABI records, the app, then the Retroid Pocket
-   Flip 2 and the AYN Thor.
+1. The multiplayer's local client (above): what marks it signed in, then a
+   System Link match and the title's own bots (`bot_enemies`).
+2. The Retroid Pocket Flip 2 (the image on its memory card), and the app's
+   own setup on both phones.
+3. Zombies: a second round and a purchase, "Five", Dead Ops Arcade.
+4. Fetch opcode 25; what wrote the heap's header.
+5. Modern Warfare 3's and Black Ops III's shaders through both translators.
 6. `T_R_VideoSizes` (this engine keeps the sizes in a global, 16-bit) for the
    phones' frame sizes; Bink's three; the title update and the downloads.
