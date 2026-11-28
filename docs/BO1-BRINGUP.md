@@ -143,7 +143,7 @@ What the runtime needed beside the table:
 | Resume Game (the continue) after the fix below: Operation 40's bar, then in play five minutes in (the pad walks), no stall; from there the console's `devmap vorkuta` loads the second level ("Escape Vorkuta, Step 1: Secure the keys", the fight drawn right) and its save is written; 60 presents a second | **verified**; the level's own end into the next was not played (`changelevel` is no console command here) | `pc-cuba-continue-after-fix-sheet.png`, `pc-cuba-play-5min-after-fix-sheet.png`, `pc-vorkuta-from-cuba-sheet.png`, `pc-save-continue-vorkuta.log` |
 | A new save from `devmap cuba`, 420 s | **verified**: no stall, 58 to 60 presents a second (before the fix four runs of six stalled, between 90 and 300 s) |
 | Zombies, Kino der Toten from the launcher's level (`MW2_CONTENT_LEVEL=zombie_theater`): the title starts the map by itself 23 s in. With `god` sent once the player has spawned ("godmode ON"; sent while the level loads it does nothing, which is why it "did not help" before) and the knife (`rthumb`), rounds 1, 2 and 3 were played: the round marks read II, then III, the points 500, 1290, 1430, 2130, 2190 (a barrier rebuilt) | **verified**: rounds 2 and 3. **Open**: no purchase. Quick Revive stands lit at the left end of the lobby's counter; four runs steered at it by the pad's script did not reach it (the zombies stand in the way, `notarget` does not stop them, `noclip` flew through the floor), so the machine was never asked | `pc-zombies-kino-round3-god-sheet.png`, `pc-zombies-kino-rounds.log` |
-| Kino's darkness | **open**, narrowed. The level is drawn with the exposure the title's own code works out (sub_825854C8: the exposure volume the player stands in, or the world's default; sub_82585688 hands it to the frame and writes it to `r_exposureValue`). Measured by the frames' mean brightness against `r_exposureTweak 1` and set values, the lobby's is about 1.25 (0.5: 0.8, 1: 4.5, 1.5: 10, 2: 16.6, 3: 32, 4: 48; the title's own: 7.2). With `r_exposureValue 3` the lobby looks as the console's does. "Five" and Dead Ops Arcade are not dark, nor is the campaign. Not found: why 1.25. `set zombiemode 1` before the level changes nothing. Seen twice with `r_exposureTweak 1` sent as the level fades in: the renderer sat 15 and 30 s in one draw (`Draw_EnsurePipeline`, `Draw_ShaderFor`) while a second title's run held the processor; not seen otherwise | `pc-zombies-kino-exposure-sheet.png` |
+| Kino's darkness | **fixed, verified on Windows**; the phones not run again. It was never the exposure: the level's is the map's own (the world's default 1.234; its five exposure volumes, 1.5 and 2, lie elsewhere; `exposure/zombie_theater.xpo` is not on the disc and the table keeps the title's defaults; `vision/zombie_theater.vision` loads; the display's ramp is the title's at `r_gamma 1`), all read out of a run. The scene is drawn into an 8_8_8_8_GAMMA surface, which holds the console's piecewise curve, and the grading pass reads its copy back through a fetch that says `gamma` (signs 3 3 3 0 at `19840000`): this runtime undid that with an sRGB view, which returns the dark half up to three times darker (linear 0.01 as 0.003). Now the copy is sampled as stored and the program undoes the piecewise curve (`bindings::kPiecewiseReadBack`, this title only; the other titles read theirs as before, and have the same difference in principle). Same frame, mean brightness of 255: the scene 27 before and after, the graded frame 16.4 to 30.6, the presented frame 8.5 to 18.6; the walls and the balcony are there. All 8,448 modules of the 639 dumped shaders pass `spirv-val` with it. **Open**: no console capture was at hand to lay beside it | `pc-kino-before-after.png`, `pc-kino-gamma-readback-before-after-sheet.png` |
 | "Five" (`MW2_CONTENT_LEVEL=zombie_pentagon`) and Dead Ops Arcade (`zombietron`) | **verified** to start: "Five" in the war room, round 1, 500 points, the pistol in hand; Dead Ops Arcade's title card, then the island from above, the right stick fires, the score 300, then 1,799. Neither was played further; from the main menu's own Zombies entry: **open** | `pc-five-and-dead-ops-arcade-sheet.png`, `pc-five.log`, `pc-dead-ops-arcade.log` |
 | Multiplayer: the menu (Xbox LIVE, Local, Options, Main Menu), Local's Split Screen and System Link, the notice before System Link and its list of matches; Split Screen's Start Match loads Array (Team Deathmatch) and the player spawns; from System Link's screen `devmap mp_nuked` loads Nuketown: Choose a Team, a class, the player spawns, walks, turns and fires (30/90 to 9/90), the scoreboard; 58 to 60 presents a second | **verified**. What was missing: the console never starts this executable first, the campaign's `startMultiplayer` does, leaving 992 bytes of launch data (a 9 first, a 1 last; read out of a campaign run, `MW2_LAUNCH_DATA`). Without them the title takes no controller for its player (the menu's entries could not be chosen, `XBOXLIVE_MUSTLOGIN` from sub_82255C10). A start without launch data is now given them (`XamLoaderGetLaunchData`, `runtime/kernel/misc.cpp`). Then Nuketown ended in "Out of memory" and a restart of the title: its 422 MB pool (sub_823EAEE8) asks `MmQueryAddressProtect` as Call of Duty 4's does and is now answered the same way (`runtime/kernel/memory.cpp`) | `pc-mp-nuketown-systemlink-bots-sheet.png`, `pc-mp-nuketown-systemlink-bots.log` |
 | Multiplayer bots: the title's own (Combat Training's), `MW2_BOTS=<n>` (`runtime/bo1_bots.cpp`, with `MW2_BOT_SKILL`, `MW2_BOT_TEAMS`, the level from `MW2_CONTENT_LEVEL` or Nuketown): the match is started from the console's lines as the title starts (`xblive_basictraining 1`, `bot_friends`, `bot_enemies`, `bot_difficulty`, `systemlink 1`, `makeLocalClientActive`, `map`). `MW2_BOTS=7`: Nuketown, three bots with the player and four against ([3arc] names), they move and kill (a killcam of the player's death, the scoreboard 300 to 100) | **verified** on Windows. A match from Split Screen's menu has no bots whatever the dvars say. The app's Bots entry is switched on for this title (`Title.hasBots`), **not built or run** | `pc-mp-bots-launcher-sheet.png`, `pc-mp-bots-launcher.log` |
@@ -276,14 +276,25 @@ found: the app, its files and the image removed.
 
 ## Open, in order
 
-1. Kino's exposure (why about 1.25 where 3 looks right), and a purchase
-   there with a pad in hand.
-2. Modern Warfare 3, Advanced Warfare and Black Ops III under
-   `MW2_RESERVE_GUARD` and their shaders through both translators (their
-   fastfiles are not zlib where `extract_shaders.py` looks, or encrypted);
-   whether World at War ever writes the 32 KB it commits past a block.
+1. A purchase in Kino with a pad in hand and round 4 (one try: the walk to
+   the counter stalled in `Draw_EnsurePipeline` while another title was
+   being compiled on the same PC); a campaign level's own end.
+2. **Black Ops III writes past a reservation too**: its zombies under
+   `MW2_RESERVE_GUARD` (240 s, the run showed no frame and was ended) had 2
+   bytes written 2 and 3 bytes past the 704 KB reserved from 826DF16C, the
+   pattern Black Ops showed at 4 KB. Its behaviour is not changed here; it
+   wants this title's 64 KB tried and a run that plays. Its shaders through
+   both translators, and whether World at War ever writes the 32 KB it
+   commits past a block: not done. Done since: Modern Warfare 3 (`map london`, 200 s: 2
+   reservations, nothing written or committed past one; 6,736 shaders
+   written as the level loads them by `MW2_DUMP_SHADERS`, 86,768
+   translations, old and new translators the same line for line) and
+   Advanced Warfare (`map seoul`, 200 s: 3 reservations, nothing past one;
+   154 shaders drawn with, 2,072 translations, the same).
 3. Zombies from the main menu's own entry; "Five" and Dead Ops Arcade
-   played; setup's question without a keyboard.
+   played; the piecewise read-back for the other titles. Done since:
+   `setup.ps1` with no keyboard takes its defaults
+   (`tests/setup_noninteractive_test.py`).
 4. Xbox LIVE's menu (a profile on Live, `MW2_LIVE`), two machines on System
    Link, hosting from the title's own menus with bots.
 5. `T_R_VideoSizes` (this engine keeps the sizes in a global, 16-bit) for the
