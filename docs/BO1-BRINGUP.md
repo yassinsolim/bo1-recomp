@@ -6,10 +6,11 @@ was done and what has been seen to work. A statement is **verified** (run,
 with what was seen), **derived** (read out of the executable, not run) or
 **open**. On Windows the campaign saves, continues and loads a second level,
 and Kino der Toten is played from the launcher's level to its third round;
-the multiplayer plays a Split Screen and a System Link match and one with the
-title's own bots. The app was built by setup and ran on the AYN Thor before
-the multiplayer's fixes, and has not been built since; the Retroid Pocket
-Flip 2 was not reached.
+"Five" and Dead Ops Arcade start; the multiplayer plays a Split Screen and a
+System Link match and one with the title's own bots. On the AYN Thor and the
+Retroid Pocket Flip 2 the app, built by setup, was set up from the disc image
+on its own screens and ran the menu, Operation 40, Kino der Toten and a
+Nuketown match with the Bots setting's bots.
 
 Nothing from the disc is in the repository: `bo1/`, `ppc_bo1/`, `ppc_bo1_mp/`
 and the switch tables are git-ignored (`tools/check_no_game_files.py`).
@@ -141,8 +142,9 @@ What the runtime needed beside the table:
 | Resume Game from the menu loads the save and Operation 40 (`cuba`): the briefing movie, then the bar scene drawn right | **verified** | `pc-cuba-resume-bar-sheet.png` |
 | Resume Game (the continue) after the fix below: Operation 40's bar, then in play five minutes in (the pad walks), no stall; from there the console's `devmap vorkuta` loads the second level ("Escape Vorkuta, Step 1: Secure the keys", the fight drawn right) and its save is written; 60 presents a second | **verified**; the level's own end into the next was not played (`changelevel` is no console command here) | `pc-cuba-continue-after-fix-sheet.png`, `pc-cuba-play-5min-after-fix-sheet.png`, `pc-vorkuta-from-cuba-sheet.png`, `pc-save-continue-vorkuta.log` |
 | A new save from `devmap cuba`, 420 s | **verified**: no stall, 58 to 60 presents a second (before the fix four runs of six stalled, between 90 and 300 s) |
-| Zombies, Kino der Toten from the launcher's level (`MW2_CONTENT_LEVEL=zombie_theater`): the title starts the map by itself 23 s in. With `god` sent once the player has spawned ("godmode ON"; sent while the level loads it does nothing, which is why it "did not help" before) and the knife (`rthumb`), rounds 1, 2 and 3 were played: the round marks read II, then III, the points 500, 1290, 1430, 2130, 2190 (a barrier rebuilt) | **verified**: rounds 2 and 3. **Open**: no purchase (Quick Revive stands lit in the lobby at 500; the run that walked to it was ended by the test harness); the level is far darker than it should be, frames were read brightened three times | `pc-zombies-kino-round3-god-sheet.png`, `pc-zombies-kino-rounds.log` |
-| Zombies from the main menu's entry, "Five", Dead Ops Arcade | **open**: not run |
+| Zombies, Kino der Toten from the launcher's level (`MW2_CONTENT_LEVEL=zombie_theater`): the title starts the map by itself 23 s in. With `god` sent once the player has spawned ("godmode ON"; sent while the level loads it does nothing, which is why it "did not help" before) and the knife (`rthumb`), rounds 1, 2 and 3 were played: the round marks read II, then III, the points 500, 1290, 1430, 2130, 2190 (a barrier rebuilt) | **verified**: rounds 2 and 3. **Open**: no purchase. Quick Revive stands lit at the left end of the lobby's counter; four runs steered at it by the pad's script did not reach it (the zombies stand in the way, `notarget` does not stop them, `noclip` flew through the floor), so the machine was never asked | `pc-zombies-kino-round3-god-sheet.png`, `pc-zombies-kino-rounds.log` |
+| Kino's darkness | **open**, narrowed. The level is drawn with the exposure the title's own code works out (sub_825854C8: the exposure volume the player stands in, or the world's default; sub_82585688 hands it to the frame and writes it to `r_exposureValue`). Measured by the frames' mean brightness against `r_exposureTweak 1` and set values, the lobby's is about 1.25 (0.5: 0.8, 1: 4.5, 1.5: 10, 2: 16.6, 3: 32, 4: 48; the title's own: 7.2). With `r_exposureValue 3` the lobby looks as the console's does. "Five" and Dead Ops Arcade are not dark, nor is the campaign. Not found: why 1.25. `set zombiemode 1` before the level changes nothing. Seen twice with `r_exposureTweak 1` sent as the level fades in: the renderer sat 15 and 30 s in one draw (`Draw_EnsurePipeline`, `Draw_ShaderFor`) while a second title's run held the processor; not seen otherwise | `pc-zombies-kino-exposure-sheet.png` |
+| "Five" (`MW2_CONTENT_LEVEL=zombie_pentagon`) and Dead Ops Arcade (`zombietron`) | **verified** to start: "Five" in the war room, round 1, 500 points, the pistol in hand; Dead Ops Arcade's title card, then the island from above, the right stick fires, the score 300, then 1,799. Neither was played further; from the main menu's own Zombies entry: **open** | `pc-five-and-dead-ops-arcade-sheet.png`, `pc-five.log`, `pc-dead-ops-arcade.log` |
 | Multiplayer: the menu (Xbox LIVE, Local, Options, Main Menu), Local's Split Screen and System Link, the notice before System Link and its list of matches; Split Screen's Start Match loads Array (Team Deathmatch) and the player spawns; from System Link's screen `devmap mp_nuked` loads Nuketown: Choose a Team, a class, the player spawns, walks, turns and fires (30/90 to 9/90), the scoreboard; 58 to 60 presents a second | **verified**. What was missing: the console never starts this executable first, the campaign's `startMultiplayer` does, leaving 992 bytes of launch data (a 9 first, a 1 last; read out of a campaign run, `MW2_LAUNCH_DATA`). Without them the title takes no controller for its player (the menu's entries could not be chosen, `XBOXLIVE_MUSTLOGIN` from sub_82255C10). A start without launch data is now given them (`XamLoaderGetLaunchData`, `runtime/kernel/misc.cpp`). Then Nuketown ended in "Out of memory" and a restart of the title: its 422 MB pool (sub_823EAEE8) asks `MmQueryAddressProtect` as Call of Duty 4's does and is now answered the same way (`runtime/kernel/memory.cpp`) | `pc-mp-nuketown-systemlink-bots-sheet.png`, `pc-mp-nuketown-systemlink-bots.log` |
 | Multiplayer bots: the title's own (Combat Training's), `MW2_BOTS=<n>` (`runtime/bo1_bots.cpp`, with `MW2_BOT_SKILL`, `MW2_BOT_TEAMS`, the level from `MW2_CONTENT_LEVEL` or Nuketown): the match is started from the console's lines as the title starts (`xblive_basictraining 1`, `bot_friends`, `bot_enemies`, `bot_difficulty`, `systemlink 1`, `makeLocalClientActive`, `map`). `MW2_BOTS=7`: Nuketown, three bots with the player and four against ([3arc] names), they move and kill (a killcam of the player's death, the scoreboard 300 to 100) | **verified** on Windows. A match from Split Screen's menu has no bots whatever the dvars say. The app's Bots entry is switched on for this title (`Title.hasBots`), **not built or run** | `pc-mp-bots-launcher-sheet.png`, `pc-mp-bots-launcher.log` |
 | Sound | **open**: this PC had no playback device |
@@ -169,23 +171,56 @@ What the runtime needed beside the table:
    `86224000` ended at `862A4000`, exactly where the job heap's began, and it
    wrote its blocks' headers there (FB, E2, 9F, 05 at `862A4002`). It counts
    on the kernel's 64 KB: the fault was this runtime's answer, and the 64 KB
-   is the fix, not a way round. **Open**: the other titles still reserve at
-   4 KB, with the same library heap in them; none was examined.
+   is the fix, not a way round.
+   **The other titles, checked** with `MW2_RESERVE_GUARD` (64 KB of pattern
+   behind every reservation, read again twice a second; `=4096` on Black Ops
+   shows its fault again: 2 bytes written 2 and 3 bytes past the 512 KB
+   heap reserved from 824D2BE4). The same library heap is in all of them:
+   the reserve with `0x60002000` (heap, 64 KB pages) in Modern Warfare 3,
+   World at War, Black Ops III and Advanced Warfare's multiplayer, with
+   `0x20002000` in Modern Warfare 2, Call of Duty 4 and Advanced Warfare's
+   campaign (**derived** from the recompiled code). Each title built from
+   this branch's runtime at its own 4 KB and run under the guard on Windows
+   (`reserve-guard-other-titles.txt`):
+
+   | Title, run | Reservations, ends off 64 KB | Written past an end | Commits past an end |
+   |---|---|---|---|
+   | Modern Warfare 2 multiplayer, Rust with 6 bots, 170 s | 6, 6 | none | none |
+   | Call of Duty 4 multiplayer, Shipment by System Link, 150 s | 10, 8 | none | none |
+   | World at War campaign, Semper Fi, 170 s | 9, 9 | none | 153: every 64 KB block reserved from 8237C6F4 (`0x20102000`) is committed from the next 64 KB line, 32 KB past its end |
+   | Black Ops at 4 KB, Operation 40, 75 s | | the heap's 2 bytes | the same pattern from 824D0F74, 28 or 12 KB past |
+   | Modern Warfare 3, Advanced Warfare, Black Ops III | not run: the first two did not find their game folders in this test, Black Ops III does not link on this branch | | |
+
+   So no released title was seen to write past a reservation; World at War
+   commits past its 64 KB blocks as Black Ops does, which at 4 KB puts the
+   block's upper 32 KB in the next allocation's memory if it is ever written
+   (no write was seen in the pattern in that run). Their behaviour is not
+   changed here. The shaders those three runs drew with (348, 114 and 269)
+   translate the same before and after as well.
 2. **Fetch opcodes 25 and 26** (setGradientH, setGradientV: the gradients a
    later fetch uses) are translated (`shader_translator.cpp`: two variables
    in a program that has either, and `Grad` on the fetches that ask for the
-   registers'). Old and new translators, every device mode, on every shader
-   the fastfiles hold (`tools/extract_shaders.py`'s search): Modern Warfare
-   2, 48,736 shaders (736,792 translations), 2 differ; Call of Duty 4, 7,441
-   (108,776), none differs; World at War, 8,666 (122,400), 11 differ; Black
-   Ops' 453 from a Kino run, none. Every one that differs failed before
-   with "fetch opcode 25" or 26 and translates now; no other line changed.
-   Black Ops' logs named opcode 25 at the menu, in Nuketown and in the
-   campaign before, and the bots' Nuketown run after names none. **Open**:
-   Modern Warfare 3's fastfiles did not open with that search (no zlib
-   stream where the others have one) and Advanced Warfare and Black Ops III
-   were not dumped again; no frame was compared side by side; the new
-   modules were not put through spirv-val or a driver beyond the run above.
+   registers'). **No released title's shader changes.** The comparison made
+   first was on a bad corpus: `tools/extract_shaders.py` took the first
+   window after a shader's header that decoded, and what it wrote was mostly
+   not shaders (48,340 of Modern Warfare 2's 48,736 ran less than nine
+   tenths of their own dwords; the 2 and the 11 that "began to translate" ran
+   6 to 18 dwords of 139 to 448). The tool now reads the microcode where the
+   header's own table says it is, in the program that streams before the
+   object (the rule of `launcher/zone/shaders.cpp`), and takes it only when
+   its control flow runs all of it: 85,969 of Modern Warfare 2's 85,969
+   headers, 18,153 of Call of Duty 4's, 20,492 of World at War's. Old and
+   new translators, every device mode, on those: Modern Warfare 2, 14,637
+   shaders (228,448 translations); Call of Duty 4, 2,391 (36,712); World at
+   War, 3,688 (52,896): **no line differs**, and none names opcode 25 or 26
+   (what fails in both is the unbound vertex shaders' "vertex format 0", and
+   16 "depth export 61"). So no draw of those titles is drawn that was
+   skipped, and there are no frames to compare. Black Ops, 639 shaders from
+   a run of Operation 40 and of Nuketown with bots (`MW2_DUMP_SHADERS`):
+   eight pixel shaders use the gradients, failed before and translate now
+   in all 16 modes, and all 128 modules pass `spirv-val --target-env
+   vulkan1.1` (SPIRV-Tools v2022.4, the NDK's). The other titles' shaders
+   from runs: see the table under the first fault's check below.
 3. **A level started with `devmap` over an existing profile asks "Save Device
    Selected: Retry Save / Resume without saving / Quit without saving"**
    after a notice that saves overwrite. Not seen on the menu's Resume Game.
@@ -197,40 +232,58 @@ What the runtime needed beside the table:
 ### `setup\setup.cmd -Game bo1`, `setup/setup.sh --game bo1`
 
 **Verified** for Windows' PowerShell: `setup\setup.ps1 -Game bo1 -Iso ...
--Build android -Dev -Suffix .bo1` checks both executables, recompiles (116
-and 125 files, 190 and 207 jump tables, 8 errors each as expected), builds
-both game libraries and the app, and with `-Install -PushIso -Device`
-installs them and copies the disc image (4 min 30 s the first time, 2 min
-41 s of it the copy). **Open**: `setup.sh` and `-Build pc` were not run.
+-Title both -Build android -Dev -Suffix .bo1 -Yes -NoInstall` checks both
+executables, builds both game libraries and the app (4 min 16 s with the
+recompiled code there). Run from a shell with no keyboard and without
+`-Title` or `-Yes` it stops at its first question ("You cannot call a method
+on a null-valued expression", `Choose`): **open**, the script takes that for
+an interactive run. **Open**: `-Build pc`.
+
+**Verified** under WSL (Ubuntu 24.04, a fresh clone of this branch):
+`bash setup/setup.sh --game bo1 --iso ... --dev --suffix .bo1 --sdk
+/opt/android-sdk --no-install --yes --jobs 12` reads both executables out of
+the image, clones and builds XenonRecomp, recompiles (116 and 125 files, 190
+and 207 jump tables, 8 errors each, as expected), builds both game libraries
+(the same ABI records, bo1 `0f43188b5e31`, bo1mp `0922943fb3ce`) and the app:
+5 min 26 s, 6.3 GB of memory at its fullest. Its APKs were not put on a
+phone; the phones ran the ones PowerShell's setup built.
 
 ### Android (`com.bo1.recomp`, the `bo1` flavour)
 
 Built: the flavour, its resources in fourteen languages, the kit's entry,
 both libraries; `config/abi/bo1` and `bo1mp` are recorded (bo1
 `0f43188b5e31`, bo1mp `0922943fb3ce`). The launcher's Zombies entry starts
-Kino der Toten (`zombie_theater`) through the campaign's executable; there
-are no Bots.
+Kino der Toten (`zombie_theater`) through the campaign's executable; Bots
+sets how many of the title's own bots the multiplayer starts Nuketown with.
+
+Both phones through the app's own screens: the app found the disc image
+(Download on the Thor, the SD card's root on the Flip 2), "Use this file",
+"Continue without DLC", "Ready to play" (`thor-setup-*.png`,
+`flip-setup-*.png`); then each entry of the main screen, the pad from
+`MW2_INPUT_SCRIPT`. Frames a second over the seconds of play, the slowest
+two seconds in brackets:
 
 | | AYN Thor | Retroid Pocket Flip 2 |
 |---|---|---|
-| The first-run screens and the campaign's menu | **verified** (`thor-menu-sheet.png`) | not run |
-| Operation 40 (`devmap cuba`): the bar, then in play | **verified**: 110.3 frames a second over 130 s of play, the slowest two seconds 76.9 (`thor-cuba-sheet.png`, `thor-cuba.log`) | not run |
-| Kino der Toten from the launcher's level | **verified**: 115.6 frames a second over 74 s of play, the slowest two seconds 93.6; the zombies killed the player (Game Over) (`thor-kino-sheet.png`, `thor-kino.log`) | not run |
+| Play: the first-run screens and the campaign's menu | 103.4 over 52 s (87.4) | 48.4 over 52 s (43.9), held by the graphics chip |
+| Play, then Operation 40 (`devmap cuba`): the briefing, the bar, in play | 109.5 over 100 s (85.2) | 57.9 over 101 s (45.8), held to 60, the scene at 92% |
+| Zombies: Kino der Toten, `god`, the knife; 500 to 1,150 points on the Thor | 116.2 over 108 s (78.7) | 59.6 over 109 s (56.5) |
+| Bots set to 6, then Multiplayer: Nuketown, Team Deathmatch, the score running (800 to 1,000 on the Thor, 700 to 800 on the Flip 2) | 113.7 over 213 s (96.3) | 59.3 over 211 s (52.6) |
 
-The Thor's runs were started as the visual checks start one (the two
-executables and the preferences put there, the image in Download), not
-through the app's own setup screens. The Flip 2 was held by the release
-gate until this bring-up stopped.
+All **verified** (`thor-appsetup-*`, `flip-appsetup-*`: a sheet and a log
+each). Kino is as dark on the phones as on Windows. Both phones were left as
+found: the app, its files and the image removed.
 
 ## Open, in order
 
-1. The app: build it with these changes (`setup.ps1 -Game bo1 -Build
-   android`; the ABI records may want making again), then both phones through
-   the app's own setup, a System Link match and the Bots entry there.
-2. Zombies: a purchase (Quick Revive in the lobby), "Five", Dead Ops Arcade;
-   why Kino is so dark.
-3. Modern Warfare 3's, Advanced Warfare's and Black Ops III's shaders through
-   both translators; the gradient fetches' frames beside the console's.
+1. Kino's exposure (why about 1.25 where 3 looks right), and a purchase
+   there with a pad in hand.
+2. Modern Warfare 3, Advanced Warfare and Black Ops III under
+   `MW2_RESERVE_GUARD` and their shaders through both translators (their
+   fastfiles are not zlib where `extract_shaders.py` looks, or encrypted);
+   whether World at War ever writes the 32 KB it commits past a block.
+3. Zombies from the main menu's own entry; "Five" and Dead Ops Arcade
+   played; setup's question without a keyboard.
 4. Xbox LIVE's menu (a profile on Live, `MW2_LIVE`), two machines on System
    Link, hosting from the title's own menus with bots.
 5. `T_R_VideoSizes` (this engine keeps the sizes in a global, 16-bit) for the
