@@ -271,30 +271,82 @@ two seconds in brackets:
 | Bots set to 6, then Multiplayer: Nuketown, Team Deathmatch, the score running (800 to 1,000 on the Thor, 700 to 800 on the Flip 2) | 113.7 over 213 s (96.3) | 59.3 over 211 s (52.6) |
 
 All **verified** (`thor-appsetup-*`, `flip-appsetup-*`: a sheet and a log
-each). Kino is as dark on the phones as on Windows. Both phones were left as
-found: the app, its files and the image removed.
+each). Kino was as dark on the phones as on Windows in those runs. Both
+phones were left as found: the app, its files and the image removed.
+
+**Kino with the read-back fix, on the Thor** (the app of this branch after
+its rebase, the game library as built before: its record is unchanged; the
+image in Download, the executables pushed; no `god`): the lobby's walls, the
+banners and the counter are there where the earlier frames were black but
+for the lamps (`thor-kino-gamma-fix-sheet.png`, the two older frames under
+the four new), 116.0 frames a second over 94 s of play, the slowest two
+seconds 82.0 (`thor-kino-gamma-fix.log`); the player, standing, was down in
+round 1. The Flip 2 was not run again. The Thor was left as found.
+
+## Done since, with what was seen
+
+- **A purchase in Kino, and round 6** (Windows, nothing else heavy running;
+  `pc-kino-olympia-bought.png`, `pc-kino-round4.png`, `pc-kino-later.png`,
+  `pc-kino-purchase-round6.log`). The map's entities were read out of the
+  running game's memory (the wall weapons, the perk machines, the doors and
+  the box with their origins), and `setviewpos -350 -1265 130 180` stands the
+  player at the Olympia's chalk outline: "Hold X to buy Olympia [Cost: 500]",
+  X held, the points 500 to 0, the Olympia in hand (2/38), the prompt then
+  "Weapon [500], Ammo [250], Upgraded Ammo [4500]". With `god`, the knife
+  and the trigger while turning: round 4 at 5,208 points some minutes
+  after, round 6 at 8,090 with a Double Points taken, 56.3 presents a second
+  over the run, the longest frame 3.4 s once; **no stall in
+  `Draw_EnsurePipeline`** in the ten minutes. A teleport to Quick Revive's
+  origin put the player outside the map; no perk was bought.
+- **Black Ops III's write past its reservation: the writer and what it
+  hits** (its zombies from the disc image, Shadows of Evil played to Game
+  Over; a local measurement build, nothing of it here). The 704 KB
+  reservation from 826DF16C is the console library's heap being made
+  (sub_826DEE20). With the page behind it read-only the first write faults
+  at `862EB002` in **sub_826DEAB8, called by sub_826DFCE8** (the heap's
+  commit of more pages under its allocate) from sub_82613F10 on the main
+  thread at start: it rounds to 64 KB in absolute addresses and writes a
+  block header's two bytes there. Without the guard the reservation is
+  `8622B000` to `862DB000` and the two bytes change at `862DB002` (00 02,
+  then 03 33 in another run); what lies there is the 512 KB block of the
+  **"Stream" thread's stack** (ExCreateThread, thread 2, a 96 KB stack), at
+  its lowest address, which the thread reaches only with its stack full: in
+  use, not seen to be read. Reserved at multiples of 64 KB (the
+  measurement's switch) the guard reports nothing in 170 s of the same
+  play. **Proposed**: Black Ops III beside Black Ops in
+  `NtAllocateVirtualMemory`'s 64 KB; not done here, its layout and the Thor
+  want a run with it.
+- **Which released titles read a gamma surface's copy back linearised**
+  (what `kPiecewiseReadBack` is about). It is not in the shaders: the fetch
+  constant of the draw says `gamma`, so the dumps cannot be counted; a
+  local build counted the binds in 250 s of a campaign level each, from
+  the disc images. Modern Warfare 3 (`london`): 10,584 binds and more, 7
+  pixel-shader translations, one copy (256x150); Modern Warfare 2
+  (`roadkill`): over 18,000 binds, 7 translations, two copies (256x150 and
+  1024x600); Call of Duty 4 (`bog_a`) and Advanced Warfare (`seoul`): none.
+  In both that have it one translation makes the first ten thousand binds
+  before the level is played and the rest come in play. So Modern Warfare
+  2 and 3 have Black Ops' difference at a quarter-size copy (the glow's, by
+  its size: not established); theirs are unchanged, and a change there
+  wants their pictures compared first.
 
 ## Open, in order
 
-1. A purchase in Kino with a pad in hand and round 4 (one try: the walk to
-   the counter stalled in `Draw_EnsurePipeline` while another title was
-   being compiled on the same PC); a campaign level's own end.
-2. **Black Ops III writes past a reservation too**: its zombies under
-   `MW2_RESERVE_GUARD` (240 s, the run showed no frame and was ended) had 2
-   bytes written 2 and 3 bytes past the 704 KB reserved from 826DF16C, the
-   pattern Black Ops showed at 4 KB. Its behaviour is not changed here; it
-   wants this title's 64 KB tried and a run that plays. Its shaders through
-   both translators, and whether World at War ever writes the 32 KB it
-   commits past a block: not done. Done since: Modern Warfare 3 (`map london`, 200 s: 2
-   reservations, nothing written or committed past one; 6,736 shaders
-   written as the level loads them by `MW2_DUMP_SHADERS`, 86,768
-   translations, old and new translators the same line for line) and
-   Advanced Warfare (`map seoul`, 200 s: 3 reservations, nothing past one;
-   154 shaders drawn with, 2,072 translations, the same).
+1. **A campaign level's own end.** U.S.D.D. (`devmap pentagon`) ended in
+   `Com_Error: ran out of voice states` (sub_82464740: all 222 of the
+   sound's voice states taken) twenty seconds into the level, on this PC
+   with no playback device; whether it happens with sound is open
+   (`pc-pentagon-voice-states.log`). A level's start points come from the
+   script (`maps_utility::add_start()`; Operation 40's memory has the names
+   `alley`, `bar`, `drive`, `plane`), but `set start plane` before
+   `devmap cuba` started the level at the bar all the same: how a start
+   point is chosen here is open, and no level was played to its end.
+2. Black Ops III at 64 KB (above); whether World at War ever writes the
+   32 KB it commits past a block; Black Ops III's shaders through both
+   translators.
 3. Zombies from the main menu's own entry; "Five" and Dead Ops Arcade
-   played; the piecewise read-back for the other titles. Done since:
-   `setup.ps1` with no keyboard takes its defaults
-   (`tests/setup_noninteractive_test.py`).
+   played; a perk bought; Kino on the Flip 2 with the read-back fix; the
+   piecewise read-back for Modern Warfare 2 and 3.
 4. Xbox LIVE's menu (a profile on Live, `MW2_LIVE`), two machines on System
    Link, hosting from the title's own menus with bots.
 5. `T_R_VideoSizes` (this engine keeps the sizes in a global, 16-bit) for the
