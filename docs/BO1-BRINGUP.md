@@ -147,7 +147,7 @@ What the runtime needed beside the table:
 | "Five" (`MW2_CONTENT_LEVEL=zombie_pentagon`) and Dead Ops Arcade (`zombietron`) | **verified** to start: "Five" in the war room, round 1, 500 points, the pistol in hand; Dead Ops Arcade's title card, then the island from above, the right stick fires, the score 300, then 1,799. Neither was played further; from the main menu's own Zombies entry: **open** | `pc-five-and-dead-ops-arcade-sheet.png`, `pc-five.log`, `pc-dead-ops-arcade.log` |
 | Multiplayer: the menu (Xbox LIVE, Local, Options, Main Menu), Local's Split Screen and System Link, the notice before System Link and its list of matches; Split Screen's Start Match loads Array (Team Deathmatch) and the player spawns; from System Link's screen `devmap mp_nuked` loads Nuketown: Choose a Team, a class, the player spawns, walks, turns and fires (30/90 to 9/90), the scoreboard; 58 to 60 presents a second | **verified**. What was missing: the console never starts this executable first, the campaign's `startMultiplayer` does, leaving 992 bytes of launch data (a 9 first, a 1 last; read out of a campaign run, `MW2_LAUNCH_DATA`). Without them the title takes no controller for its player (the menu's entries could not be chosen, `XBOXLIVE_MUSTLOGIN` from sub_82255C10). A start without launch data is now given them (`XamLoaderGetLaunchData`, `runtime/kernel/misc.cpp`). Then Nuketown ended in "Out of memory" and a restart of the title: its 422 MB pool (sub_823EAEE8) asks `MmQueryAddressProtect` as Call of Duty 4's does and is now answered the same way (`runtime/kernel/memory.cpp`) | `pc-mp-nuketown-systemlink-bots-sheet.png`, `pc-mp-nuketown-systemlink-bots.log` |
 | Multiplayer bots: the title's own (Combat Training's), `MW2_BOTS=<n>` (`runtime/bo1_bots.cpp`, with `MW2_BOT_SKILL`, `MW2_BOT_TEAMS`, the level from `MW2_CONTENT_LEVEL` or Nuketown): the match is started from the console's lines as the title starts (`xblive_basictraining 1`, `bot_friends`, `bot_enemies`, `bot_difficulty`, `systemlink 1`, `makeLocalClientActive`, `map`). `MW2_BOTS=7`: Nuketown, three bots with the player and four against ([3arc] names), they move and kill (a killcam of the player's death, the scoreboard 300 to 100) | **verified** on Windows. A match from Split Screen's menu has no bots whatever the dvars say. The app's Bots entry is switched on for this title (`Title.hasBots`), **not built or run** | `pc-mp-bots-launcher-sheet.png`, `pc-mp-bots-launcher.log` |
-| Sound | **open**: this PC had no playback device |
+| Sound | **verified** after the fix below (Sound): the mix written out with `MW2_AUDIO_DUMP` is not silent; heard by nobody on this PC, which has no playback device | `pc-sound-first-frames.log` |
 
 ### Known faults, in order of weight
 
@@ -329,22 +329,58 @@ round 1. The Flip 2 was not run again. The Thor was left as found.
   glow's, and those two have `kPiecewiseReadBack` since
   ([rendering.md](rendering.md#gamma)).
 
+- **Sound: there was none, on any device.** Every log of this title, the
+  phones' too, ended "N callbacks, 0 frames submitted". Its XAudio2 (XDK
+  11626) registers a render callback that begins by loading its object from
+  where its argument points (sub_8251AEA8: `lwz r3,0(r3)`, then a branch to
+  sub_8251ACD8) and registers the object itself as the context, as Advanced
+  Warfare's and Black Ops III's do: handed the context, the callback waited
+  on "events" read out of the object's table of functions and never took a
+  frame. The driver now hands it the address of a word that holds the
+  context (`runtime/apu/audio.cpp`, this title beside those two; the other
+  titles' path is the same text as before). **Verified** on Windows: 11,249
+  frames of 11,249 callbacks in 60 s, the dumped mix at 0.02 to 0.09 RMS;
+  on the Flip 2: 112,519 of 112,519 in 600 s, 30 dropped, AAudio low latency.
+- **The campaign's "ran out of voice states" was the same fault.** The
+  title's "Sound Mix" thread (sub_8245EAA8) mixes six blocks ahead and then
+  waits for the callback to take one; with no frame ever taken it ran twelve
+  passes and stopped, nothing released a voice's state, and a level with
+  enough sounds used all 222. With sound it ran 22,280 passes in a minute
+  and the states in use stay under 30.
+- **A campaign level's own end, into the next.** U.S.D.D. (`devmap
+  pentagon`, the pad held forward) played to its end and loaded Executive
+  Order by itself (`level: flashpoint`, its briefing, then "Infiltrate
+  Baikonur Cosmodrome" in play): **verified** on Windows
+  (`pc-pentagon-level-end-to-flashpoint-sheet.png`,
+  `pc-flashpoint-after-pentagon-sheet.png`, the log of the same name) and on
+  the Flip 2 at 58.6 frames a second over 480 s of play, the slowest two
+  seconds 36.7 (`flip-pentagon-level-end-sheet.png`,
+  `flip-pentagon-level-end-sound.log`). The Thor: not run.
+- **"Five" and Dead Ops Arcade played** (Windows). "Five" with `god`, the
+  trigger and the knife: 500 to 3,520 points over five minutes, the round
+  marks counting up, a Double Points and an Insta-Kill taken
+  (`pc-five-played-sheet.png`). Dead Ops Arcade with the two sticks: the
+  score 1,234 to 2,950 and "Round 1 is Complete"; the script did not walk to
+  an exit, so no second round (`pc-dead-ops-arcade-played-sheet.png`).
+  With sound the title's opening movie plays for about a minute before a
+  level started by `MW2_CONTENT_LEVEL` loads (63 s; 23 s before), unless
+  Start is pressed. The app's Zombies entry now asks which of the three.
+- **Kino on the Flip 2 with the read-back fix and sound**: the lobby's walls
+  are there, 500 to 1,860 points, 59.6 frames a second over 145 s, the
+  slowest two seconds 56.5 (`flip-kino-sound-gamma-fix-sheet.png`).
+
 ## Open, in order
 
-1. **A campaign level's own end.** U.S.D.D. (`devmap pentagon`) ended in
-   `Com_Error: ran out of voice states` (sub_82464740: all 222 of the
-   sound's voice states taken) twenty seconds into the level, on this PC
-   with no playback device; whether it happens with sound is open
-   (`pc-pentagon-voice-states.log`). A level's start points come from the
-   script (`maps_utility::add_start()`; Operation 40's memory has the names
-   `alley`, `bar`, `drive`, `plane`), but `set start plane` before
-   `devmap cuba` started the level at the bar all the same: how a start
-   point is chosen here is open, and no level was played to its end.
+1. **The release's device checks, not done**: the app's own build of the game
+   code on a phone (only setup's on a PC was installed), the three `bo1-*`
+   scenarios of `tools/visualqa`, and every frame rate on the Thor since the
+   sound fix. A level's start points (`set start plane` did nothing) are
+   open as before.
 2. Black Ops III at 64 KB (above); whether World at War ever writes the
    32 KB it commits past a block; Black Ops III's shaders through both
    translators.
-3. Zombies from the main menu's own entry; "Five" and Dead Ops Arcade
-   played; a perk bought; Kino on the Flip 2 with the read-back fix.
+3. Zombies from the main menu's own entry; Dead Ops Arcade past its first
+   round; a perk bought.
 4. Xbox LIVE's menu (a profile on Live, `MW2_LIVE`), two machines on System
    Link, hosting from the title's own menus with bots.
 5. `T_R_VideoSizes` (this engine keeps the sizes in a global, 16-bit) for the

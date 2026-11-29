@@ -1,0 +1,21 @@
+Call of Duty: Black Ops for Android v0.1.0
+
+The first release. The app builds the game on your device from your own Xbox 360 disc image (the USA/Europe disc of 2010, no title update).
+
+New
+- Set up the game in the app: pick your disc's .iso, build the game, play. The game plays from the .iso where it is.
+- The campaign: levels load, save, and lead into the next.
+- Zombies from the disc: Kino der Toten, "Five" and Dead Ops Arcade, chosen from the Zombies entry.
+- Multiplayer with the game's own bots (the Bots entry), Split Screen and System Link.
+- Sound, graphics presets, touch controls, Log as a file, Report a problem, updates from this repository.
+- Our Discord: https://yassin.app/discord
+
+Known issues
+- The app's own build of the game on a phone was not tried for this game before release; tell us how it goes.
+- The game's opening movie plays for about a minute before Zombies or a bots match starts; press Start to skip it.
+- "Five" and Dead Ops Arcade were played on a PC build only.
+- No Xbox LIVE, no title update, no map packs.
+- Only two devices were tested (AYN Thor, Retroid Pocket Flip 2).
+- The first minutes stutter while shaders compile.
+
+Official downloads are only on GitHub Releases. Never share the game code you build: it contains the game. Unofficial fan project, not affiliated with Activision, Treyarch or Microsoft.
