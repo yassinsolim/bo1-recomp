@@ -395,13 +395,26 @@ round 1. The Flip 2 was not run again. The Thor was left as found.
   from `adb shell input keyevent 108` did not skip it; the scripted pad's
   Start does. The setup's third step offers "Add my DLC" for a game whose
   downloads this port does not support.
+- **The same checks on the AYN Thor** (29 November 2026). The disc image in
+  Downloads found by itself; the build tools updated 2 to 3; both libraries
+  built on the phone in 233.7 s (bo1: 18.8 s recompiling, 91.5 s compiling;
+  bo1mp: 19.6 and 103.1; the battery at most 30.0 C), the same two codes;
+  the campaign started at 118 frames a second in its opening movie
+  (`thor-release-ondevice-build-report.txt`,
+  `thor-release-app-campaign-started.png`). `tools/visualqa`:
+  `bo1-zombies` PASS at 114.9 over 113 s (the slowest two seconds 95.7),
+  `bo1-campaign` PASS at 100.8 over 124 s (53.4; a pacing warning, 3 of 79
+  seconds slow after the first visit, the slowest 45 frames of 120),
+  `bo1-bots` PASS at 109.1 over 188 s (79.4)
+  (`thor-visualqa-bo1-*-report.txt`). Sound in all three: a frame for every
+  callback, 33 to 56 dropped. "Five" and Dead Ops Arcade were not run on
+  the Thor. Both phones were left as found, the build tools put back to 2.
 
 ## Open, in order
 
-1. **The release's device checks on the Thor, not done**: the app's own
-   build there, the three `bo1-*` scenarios, and every frame rate on it since
-   the sound fix. A level's start points (`set start plane` did nothing) are
-   open as before.
+1. Operation 40's frame rate in the street (the Thor 100.8 of 120 with a
+   second at 45, the Flip 2 55.6 of 60 with two seconds at 37.0). A level's
+   start points (`set start plane` did nothing) are open as before.
 2. Black Ops III at 64 KB (above); whether World at War ever writes the
    32 KB it commits past a block; Black Ops III's shaders through both
    translators.

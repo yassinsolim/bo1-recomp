@@ -38,7 +38,8 @@ You need your own *Black Ops* disc as an `.iso` file (7.8 GB), on the device
    Zombies) and the multiplayer are built together. The first time, Android
    asks to allow notifications and to install the app's build tools: the
    screen says what to tap. Keep the charger in; you can leave the app.
-   *On a Retroid Pocket Flip 2 the build took 6 minutes 34 seconds.*
+   *Measured: 3 minutes 54 seconds on an AYN Thor, 6 minutes 34 seconds on a
+   Retroid Pocket Flip 2.*
 4. **Play.** Tap **CONTINUE WITHOUT DLC** (this port plays the disc's own
    content), then **PLAY**. The game's first start asks for the brightness,
    the sound and the screen margins before its menu: that is the game.
@@ -97,7 +98,7 @@ and attach that file.
 | Device | Tested? | Measured in Black Ops |
 |---|---|---|
 | Retroid Pocket Flip 2 (Snapdragon 865, Adreno 650, 60 Hz) | **yes** | With sound, the project's recorded checks: Kino der Toten 59.6 FPS over 113 s, Operation 40 55.6 over 124 s (slowest two seconds 37.0), Nuketown with six bots 59.4 over 185 s. "Five" 59.5, Dead Ops Arcade 59.6. U.S.D.D. to its end 58.6 over 480 s (36.7) |
-| AYN Thor (Snapdragon 8 Gen 2, Adreno 740, 120 Hz) | **yes, but not since the sound fix** | Without sound: Operation 40 109.5 FPS, Kino der Toten 116.0, Nuketown with six bots 113.7. Not measured again with sound |
+| AYN Thor (Snapdragon 8 Gen 2, Adreno 740, 120 Hz) | **yes** | With sound, the recorded checks: Kino der Toten 114.9 FPS over 113 s (slowest two seconds 95.7), Operation 40 100.8 over 124 s (53.4), Nuketown with six bots 109.1 over 188 s (79.4) |
 | Any other Snapdragon (Adreno 6xx, 7xx, 8xx) | no | Unknown |
 | Mali, Xclipse, PowerVR | no | Unknown |
 
@@ -113,22 +114,23 @@ frames and stalls.
 | | | Seen |
 |---|---|---|
 | Sound | ✅ | Flip 2: a frame of sound for every one asked for (112,519 in 600 s, 30 dropped). Earlier builds of this port were silent |
-| Campaign: the menus, New Game, Operation 40 | ✅ | Flip 2: the briefing, the bar and the street, recorded and checked, no fault found. Thor (before the sound fix) |
+| Campaign: the menus, New Game, Operation 40 | ✅ | Thor and Flip 2: the briefing, the bar and the street, recorded and checked, no fault found |
 | Campaign: a level's end into the next | ✅ | Flip 2 and PC: U.S.D.D. played to its end, Executive Order loaded by itself and played |
 | Saves, Resume Game | ✅ | PC only: the save written, Resume Game loads it |
-| Zombies: Kino der Toten | ✅ | Flip 2: recorded and checked, no fault found, 59.6 FPS. PC: a wall weapon bought, round 6 |
+| Zombies: Kino der Toten | ✅ | Thor and Flip 2: recorded and checked, no fault found, 114.9 and 59.6 FPS. PC: a wall weapon bought, round 6 |
 | Zombies: "Five" | ✅ | Flip 2, from the app's Zombies entry: 500 to 900 points at 59.5 FPS over 90 s, with a test command that kept the player alive. PC: 500 to 3,520 points |
 | Zombies: Dead Ops Arcade | ✅ | Flip 2, from the app's Zombies entry: the first round completed, 59.6 FPS over 84 s. PC the same |
-| Multiplayer with bots (the game's own, from **BOTS**) | ✅ | Flip 2: Team Deathmatch on Nuketown with six bots, recorded and checked, no fault found. Thor (before the sound fix) |
+| Multiplayer with bots (the game's own, from **BOTS**) | ✅ | Thor and Flip 2: Team Deathmatch on Nuketown with six bots, recorded and checked, no fault found |
 | Split Screen, System Link | ⚠️ | PC only: a Split Screen match and a System Link match start and play |
-| Setting up from the disc image in the app | ✅ | Flip 2, the release-signed app freshly installed: the disc on the SD card found by itself, the game built on the phone in 6 min 34 s (394 s: 51 s recompiling, 343 s compiling), "Ready", the campaign started; "Five" and Dead Ops Arcade started from the Zombies entry with that code |
+| Setting up from the disc image in the app | ✅ | Thor and Flip 2, the release-signed app freshly installed: the disc image (in Downloads, on the SD card) found by itself, the game built on the phone in 3 min 54 s and 6 min 34 s, the campaign started. On the Flip 2 "Five" and Dead Ops Arcade started from the Zombies entry with that code |
 
 ## Known limits
 
 This is a first release. What has **not** been shown:
 
-- **The AYN Thor was not run again since sound works**: its numbers are
-  from silent builds, and the app's own build of the game was not run on it.
+- **Operation 40 does not hold the Thor's 120**: 100.8 FPS on average, 53.4
+  in its slowest two seconds, and one second of 45 frames in the street.
+- **"Five" and Dead Ops Arcade were run on the Flip 2 only.**
 - **No level was played from start to finish by a person.** One short level
   was played to its end by a script; most of the fifteen were never opened.
 - **Operation 40 on the Flip 2 dips**: 55.6 FPS on average, 37.0 in its
