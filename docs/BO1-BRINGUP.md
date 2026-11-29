@@ -458,12 +458,34 @@ round 1. The Flip 2 was not run again. The Thor was left as found.
     113 s, `bo1-campaign` PASS at 56.7 over 124 s (the slowest two seconds
     42.1), `bo1-bots` PASS at 59.3 over 185 s
     (`flip-930189e-visualqa-bo1-*-report.txt`).
+  - *The AYN Thor's gates on this commit.* The same: two steps, the disc
+    image in Downloads found by itself, built on the phone in 232.4 s (bo1:
+    18.7 s recompiling, 90.9 s compiling; bo1mp: 19.7 and 102.4; the
+    battery at most 30.0 C), the campaign started at 119 frames a second in
+    its opening movie. From the release app's Zombies entry, in its own
+    log: "Five" in play at 116.3 over 60 s (the slowest two seconds 73.4),
+    Dead Ops Arcade's first round completed at 118.1 over 60 s (103.7).
+    `tools/visualqa`: `bo1-zombies` PASS at 115.9 over 113 s (103.9),
+    `bo1-campaign` PASS at 106.9 over 124 s (75.3), `bo1-bots` PASS at
+    114.2 over 188 s (75.7); no file of drive D: not found; a frame of
+    sound for every callback, 23 to 58 dropped
+    (`thor-930189e-*`). Operation 40 at 120: the menu's room at 97 frames
+    a second (the chip 6.8 ms a frame); in the level 39 of 111 seconds are
+    under 108, 5 of them compiling, 22 of the others with the renderer's
+    thread over the 8.3 ms a frame that 120 allows (up to 10.8 ms).
+    Twice in one install: the level at 109.3 with 40 slow
+    seconds, then at 114.6 with 19, none of them compiling, the renderer's
+    thread at 6.6 to 8.6 ms (`thor-operation-40-*-visit.log`). Both phones
+    were left as found, the build tools put back to 2.
 
 ## Open, in order
 
-1. Operation 40's frame rate in the street (the Thor 100.8 of 120 with a
-   second at 45, the Flip 2 55.6 of 60 with two seconds at 37.0). A level's
-   start points (`set start plane` did nothing) are open as before.
+1. Operation 40 at 120 on the Thor: the renderer's thread in the street
+   (6.6 to 10.8 ms a frame, 8.3 allowed; re-reading textures is the
+   largest known part of it, above), and the main menu's room on both
+   phones (the Flip 2 46 of 60, the Thor 97 of 120). First-visit compiling
+   is every port's. A level's start points (`set start plane` did nothing)
+   are open as before.
 2. Black Ops III at 64 KB (above); whether World at War ever writes the
    32 KB it commits past a block; Black Ops III's shaders through both
    translators.
