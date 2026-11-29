@@ -209,8 +209,8 @@ std::shared_ptr<ReadVolume> ReadVolume::OpenDisc(const std::string& source, std:
         volume->entries_.try_emplace(Key(file.name.substr(0, file.name.find('/'))), folder);
     }
 #if defined(BO3_TITLE) || defined(BO1_TITLE)
-// (Black Ops is given the files further down as well [not checked on its
-// disc].)
+// (Black Ops is given the files further down as well: its disc has
+// none.)
     // Black Ops III's disc keeps its sound banks two folders down
     // (snd\en\<bank>): the files further down are here too.
     for (const auto& file : listing->DeepFiles()) volume->entries_[Key(file.name)] = Entry{ file.size, file.offset };
