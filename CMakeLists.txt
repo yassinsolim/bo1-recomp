@@ -693,6 +693,8 @@ elseif(MW2_TITLE STREQUAL "cod4mp")
     set(playlists_path "${CMAKE_SOURCE_DIR}/relay/playlists_cod4.info")
 elseif(MW2_TITLE STREQUAL "awmp" OR MW2_TITLE STREQUAL "awmp17")
     set(playlists_path "${CMAKE_SOURCE_DIR}/relay/playlists_aw.info")
+elseif(MW2_TITLE STREQUAL "bo3" OR MW2_TITLE STREQUAL "bo3zm")
+    set(playlists_path "${CMAKE_SOURCE_DIR}/relay/playlists_bo3.info")
 # Its campaign executable reads the same file for Zombies.
 elseif(MW2_TITLE STREQUAL "bo1mp" OR MW2_TITLE STREQUAL "bo1")
     set(playlists_path "${CMAKE_SOURCE_DIR}/relay/playlists_bo1.info")
