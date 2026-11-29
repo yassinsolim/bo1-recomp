@@ -51,8 +51,11 @@ object Dlc {
     /** A package in the dlc folder. */
     class Package(val file: File, val header: Header)
 
-    /** Every game's app takes its player's packs. */
-    const val offered: Boolean = true
+    /**
+     * Whether this game's app takes its player's packs: where it does not,
+     * neither the setup nor the main screen asks for them (Setup.afterBuild).
+     */
+    val offered: Boolean = !Title.isBo1
 
     /** The dlc folder: beside the game folder, wherever that is. */
     fun folder(context: Context): File {
