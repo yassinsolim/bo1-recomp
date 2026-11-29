@@ -282,8 +282,9 @@ All notable changes to the Modern Warfare 2 Android native recompilation project
   at the first hit and faded back as the blur did, with or without
   pipelines compiling. Such a resolve is now a half-size copy of the
   surface that is there (`runtime/gpu/vulkan/renderer_resolve.cpp`). On
-  Windows: the hit is the red blur and the room stays visible; not run on
-  a phone ([docs/BO1-BRINGUP.md](docs/BO1-BRINGUP.md)).
+  Windows and on the AYN Thor: the hit is the red blur and the room stays
+  visible (the Thor's Kino run skipped one resolve where the owner's log
+  has 6,720) ([docs/BO1-BRINGUP.md](docs/BO1-BRINGUP.md)).
 - **Setup and the installer accept the same Modern Warfare 3 disc.** The app's
   check of a disc took both packagings of the campaign executable
   (`d90bc8d9…`, executable version 22, the bring-up's, and `e94de720…`, the
