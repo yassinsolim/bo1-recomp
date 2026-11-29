@@ -1,25 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Black Ops' emblem: the project's reticle ring and ticks around a
-     chevron, so it never reads as the other apps' bars on the same home screen. Same geometry rules as the main one:
-     everything sits inside the adaptive icon's 66 dp safe circle. The ring
-     and ticks take icon_accent (red for this title, build.gradle.kts). -->
+<!-- BO1: the name on a black stencil bar across olive. Everything inside the 66 dp safe circle.
+     Written by tools/app_icons.py: change the script and run it again, not this file. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- the ring -->
     <path
-        android:pathData="M54,27a27,27 0,1 1,0 54a27,27 0,1 1,0 -54z"
-        android:strokeColor="@color/icon_accent"
-        android:strokeWidth="3.2"
-        android:fillColor="#00000000" />
-    <!-- the ticks: north, south, west, east, each crossing the ring -->
-    <path
-        android:fillColor="@color/icon_accent"
-        android:pathData="M52.4,22h3.2v9h-3.2z M52.4,77h3.2v9h-3.2z M22,52.4h9v3.2h-9z M77,52.4h9v3.2h-9z" />
-    <!-- a chevron, centred -->
-    <path
-        android:fillColor="#ECEFF2"
-        android:pathData="M54,42l11,20h-5.5l-5.5,-10l-5.5,10h-5.5z" />
+        android:fillColor="#FFF6EC"
+        android:pathData="M32.71,44L41.57,44L39.88,48.1L36.81,48.1ZM41.57,44L45.38,47.81L41.29,49.51L39.88,48.1ZM45.38,47.81L45.38,53.19L41.29,51.49L41.29,49.51ZM45.38,53.19L42.52,56.05L40.83,51.95L41.29,51.49ZM42.52,56.05L32.71,56.05L36.81,51.95L40.83,51.95ZM32.71,56.05L32.71,44L36.81,48.1L36.81,51.95ZM32.71,51.95L43.67,51.95L41.97,56.05L36.81,56.05ZM43.67,51.95L46.52,54.81L42.43,56.51L41.97,56.05ZM46.52,54.81L46.52,59.71L42.43,58.02L42.43,56.51ZM46.52,59.71L42.24,64L40.54,59.9L42.43,58.02ZM42.24,64L32.71,64L36.81,59.9L40.54,59.9ZM32.71,64L32.71,51.95L36.81,56.05L36.81,59.9ZM53.76,44L58.52,44L56.83,48.1L55.46,48.1ZM58.52,44L63.29,48.76L59.19,50.46L56.83,48.1ZM63.29,48.76L63.29,59.24L59.19,57.54L59.19,50.46ZM63.29,59.24L58.52,64L56.83,59.9L59.19,57.54ZM58.52,64L53.76,64L55.46,59.9L56.83,59.9ZM53.76,64L49,59.24L53.1,57.54L55.46,59.9ZM49,59.24L49,48.76L53.1,50.46L53.1,57.54ZM49,48.76L53.76,44L55.46,48.1L53.1,50.46ZM70.24,44L74.33,44L74.33,64L70.24,64ZM70.24,44L70.25,49.12L65.76,52.17L65.76,47.05Z" />
 </vector>
