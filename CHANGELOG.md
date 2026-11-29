@@ -268,6 +268,19 @@ All notable changes to the Modern Warfare 2 Android native recompilation project
   built before the change presented 31 to 33 frames a second in its menus
   behind another window, and 60 once the same request was made for that
   process from outside (two runs each way).
+- **Black Ops: the screen no longer goes black at a hit (private).** The
+  title halves a picture by resolving a surface drawn with one sample a
+  pixel as a multisampled one (4x at half the pitch): the graded scene, for
+  the blur a first hit lays over the screen, and every frame the surface
+  its glow starts from. A surface here is an image per sample count, so the
+  resolve found none and was skipped ("resolve of a surface never drawn
+  into", 6,720 times in the owner's Thor log), and the blur was of a
+  texture nothing had written: Kino der Toten went black for about a second
+  at the first hit and faded back as the blur did, with or without
+  pipelines compiling. Such a resolve is now a half-size copy of the
+  surface that is there (`runtime/gpu/vulkan/renderer_resolve.cpp`). On
+  Windows: the hit is the red blur and the room stays visible; not run on
+  a phone ([docs/BO1-BRINGUP.md](docs/BO1-BRINGUP.md)).
 - **Setup and the installer accept the same Modern Warfare 3 disc.** The app's
   check of a disc took both packagings of the campaign executable
   (`d90bc8d9…`, executable version 22, the bring-up's, and `e94de720…`, the
