@@ -26,10 +26,12 @@ GAMES = [
     ('mw2', 'MW2', 'Call of Duty: Modern Warfare 2', 'mw2-recomp', (110, 190, 232)),
     ('cod4', 'CoD4', 'Call of Duty 4: Modern Warfare', 'cod4-recomp', (150, 214, 120)),
     ('aw', 'AW', 'Call of Duty: Advanced Warfare', 'aw-recomp', (226, 120, 100)),
+    ('bo1', 'BO1', 'Call of Duty: Black Ops', 'bo1-recomp', (196, 92, 74)),
 ]
 
 # The frame rates a game's README measured, where they are not the line below.
 FPS = {
+    'bo1': 'AYN Thor 110-116 FPS   ·   Retroid Pocket Flip 2 56-60 FPS',
 }
 
 

@@ -368,13 +368,39 @@ round 1. The Flip 2 was not run again. The Thor was left as found.
 - **Kino on the Flip 2 with the read-back fix and sound**: the lobby's walls
   are there, 500 to 1,860 points, 59.6 frames a second over 145 s, the
   slowest two seconds 56.5 (`flip-kino-sound-gamma-fix-sheet.png`).
+- **The first release's device checks on the Flip 2** (29 November 2026,
+  the release-signed `.b1r` app, a fresh install). The disc image on the SD
+  card was found by itself; **Build the game** asked to update the build
+  tools (2 to 3) and built both libraries on the phone in 394.4 s (bo1:
+  24.9 s recompiling, 165.0 s compiling; bo1mp: 26.0 and 177.5; 239 files,
+  eight compilers at once, the battery at most 33.7 C), with the codes a PC
+  builds (`bo1 0f43188b5e31`, `bo1mp 0922943fb3ce`); the launcher said
+  Ready and the campaign started (`flip-release-ondevice-build-report.txt`,
+  `flip-release-app-launcher-ready.png`). From the Zombies entry's list
+  "Five" and Dead Ops Arcade started with that code; the release app takes
+  no switches, so their frame rates are from the debug app started the same
+  way, with `god` and a scripted pad: "Five" 500 to 900 points at 59.5
+  frames a second over 90 s, Dead Ops Arcade "Round 1 is Complete" at 59.6
+  over 84 s (`flip-five-dead-ops-from-picker-sheet.png`, the logs of the
+  same names). `tools/visualqa`: `bo1-zombies` PASS at 59.6 over 113 s,
+  `bo1-campaign` PASS at 55.6 over 124 s (the slowest two seconds 37.0,
+  30% of the time under 54), `bo1-bots` PASS at 59.4 over 185 s
+  (`flip-visualqa-bo1-*-report.txt`). The two campaign scenarios press
+  Start three times first: without it the opening movie runs a minute
+  (`devmap` queued at 59.7 s, at 14 s with it), "Five" is in play at 155 s
+  and Operation 40's script ends on "Unable to Write to Default Save
+  Device" (seen on Windows), because its presses land in the movie. The
+  movie is the game's own (the documents, the two logos, the numbers
+  station), as a console plays it at every start: it is left. A key event
+  from `adb shell input keyevent 108` did not skip it; the scripted pad's
+  Start does. The setup's third step offers "Add my DLC" for a game whose
+  downloads this port does not support.
 
 ## Open, in order
 
-1. **The release's device checks, not done**: the app's own build of the game
-   code on a phone (only setup's on a PC was installed), the three `bo1-*`
-   scenarios of `tools/visualqa`, and every frame rate on the Thor since the
-   sound fix. A level's start points (`set start plane` did nothing) are
+1. **The release's device checks on the Thor, not done**: the app's own
+   build there, the three `bo1-*` scenarios, and every frame rate on it since
+   the sound fix. A level's start points (`set start plane` did nothing) are
    open as before.
 2. Black Ops III at 64 KB (above); whether World at War ever writes the
    32 KB it commits past a block; Black Ops III's shaders through both

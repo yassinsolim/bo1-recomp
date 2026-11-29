@@ -11,9 +11,8 @@ New
 - Our Discord: https://yassin.app/discord
 
 Known issues
-- The app's own build of the game on a phone was not tried for this game before release; tell us how it goes.
-- The game's opening movie plays for about a minute before Zombies or a bots match starts; press Start to skip it.
-- "Five" and Dead Ops Arcade were played on a PC build only.
+- Zombies from the app's entry start with the game's own opening movie, a minute long; Start on a controller skips it.
+- Operation 40 on a Retroid Pocket Flip 2 dips under 60 (55.6 FPS on average).
 - No Xbox LIVE, no title update, no map packs.
 - Only two devices were tested (AYN Thor, Retroid Pocket Flip 2).
 - The first minutes stutter while shaders compile.
