@@ -882,6 +882,11 @@
 
 #define MW2_TITLE_NAME  "WaW campaign"
 #define T_ENTRY_POINT   0x82384158u          // the XEX header's ENTRY_POINT
+// Cooperative and Nazi Zombies are this executable's, with Xbox LIVE and
+// System Link menus of their own: it has a network link when an online
+// service started (kernel/net.cpp), and its lobbies are the multiplayer's.
+#define T_COOP_ONLINE 1
+#define T_IW3_LIVE 1
 
 // the engine
 // The function with the most callers (341) that leaves by longjmp; (code,
@@ -983,6 +988,20 @@
 // available at this time" without either): online/demonware.cpp answers both.
 #define T_DW_LOBBY 1
 #define T_DW_WAD "online_mp_"
+// Its Find Match search passes eight numbers (0x800B, 0x800A, the playlist
+// as 6, 0xC, 0x10000014 and three more properties) where the title has set
+// two of them by the time it lists a lobby, 0xC and 0x10000014: Live's
+// query compared what its servers were told to, and here a listing without
+// a number that is asked for is refused, so two copies in one playlist
+// never found each other. Only those two are compared, and a listing
+// carries both (kernel/xam.cpp); the playlist is not among them, so a
+// search finds a lobby of any playlist and plays what its host chose.
+#define T_SEARCH_COMPARES 0x0000000Cu, 0x10000014u
+// Before it joins a lobby it found it probes the host and reads what the
+// host offers its probes (XNetQosListen; 824ED548 parses it, and without it
+// takes the lobby for unreachable and hosts one of its own): the probe goes
+// to the host itself (kernel/net.cpp).
+#define T_QOS_DATA 1
 
 // the engine
 // The function with the most callers (394) that leaves by longjmp; (code,
