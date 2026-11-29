@@ -703,6 +703,92 @@
 #define T_AimAssist_UpdateInput 82108970   // (input, output)
 #define T_DATA_AimAssistState     0x828372B0u
 #define T_AIMASSIST_FOV_SCALE     T_AIM_TURN_RATE_SCALE
+#elif defined(BO1_TITLE) && defined(BO1_TITLE_MP)
+
+#define MW2_TITLE_NAME  "BO1 multiplayer"
+#define T_ENTRY_POINT   0x82536390u          // the XEX header's ENTRY_POINT
+
+// the engine
+// The function with the most callers (394) that leaves by longjmp; (code,
+// format, ...): r5 to r10 are the variadic arguments it stores first.
+#define T_Com_Error            8234B680
+// (localClientNum, text): Modern Warfare 3's and Advanced Warfare's, matched
+// once with their size (tools/port_hooks.py, 276 bytes).
+#define T_Cbuf_AddText         823481C0
+
+// the D3D9 library (XDK 11626, the link-time-optimised build). The one caller
+// of VdSwap.
+#define T_D3D_Present          82145CC8
+// MW2's sub_820B9800, matched once with its size (180 bytes).
+#define T_D3D_ArenaWait        82135BA8
+// The device structure, from the flip packet writer (sub_82145790), which
+// reads 10900, the present interval, 12028, 10900 and 10941.
+#define T_DEV_PresentInterval  13808u
+#define T_DEV_ProgressBlock    10896u
+// The streamed images' moves, done by the GPU with a memory export
+// (image_move.cpp): the one function with the export's 0x4B021A01
+// (`lis r9,19202; ori r20,r9,6657`), which draws every move of a queue
+// (sub_82615CD0 calls it); the queue is its r27.
+#define T_Image_FlushMoveQueue 826342C0
+#define T_DATA_ImageMoveQueue  0x8453CFA8u
+
+// the kernel's data imports: the image's own import records, found by their
+// (library, ordinal) words 0x000100AD, 0x00010059 and 0x00010193, each present once
+#define T_DATA_TimeStampBundlePtr 0x820007D4u   // the KeTimeStampBundle import record
+#define T_DATA_DebugMonitorPtr    0x820009A0u   // the KeDebugMonitorData import record
+#define T_DATA_ModuleHandlePtr    0x820007B8u   // the XexExecutableModuleHandle import record
+
+// Not derived for this title: the code that reads each of these checks for zero.
+#define T_DATA_DeviceTable        0u
+#define T_DATA_ClientStates       0u
+#define T_CLIENT_STRIDE           0u
+#define T_CLIENT_VALID            0u
+#define T_CLIENT_ORIGIN           0u
+#define T_CLIENT_ANGLES           0u
+
+#elif defined(BO1_TITLE)
+
+#define MW2_TITLE_NAME  "BO1 campaign"
+#define T_ENTRY_POINT   0x824DBDB8u          // the XEX header's ENTRY_POINT
+
+// the engine
+// The function with the most callers (373) that leaves by longjmp; (code,
+// format, ...): r5 to r10 are the variadic arguments it stores first.
+#define T_Com_Error            82332180
+// (localClientNum, text): Modern Warfare 3's and Advanced Warfare's, matched
+// once with their size (tools/port_hooks.py, 276 bytes).
+#define T_Cbuf_AddText         8232EA30
+
+// the D3D9 library (XDK 11626), not the link-time-optimised build in this
+// executable. The one caller of VdSwap.
+#define T_D3D_Present          824B4F60
+// (device, position, sequence): Black Ops III's, matched once with its size
+// (152 bytes); the first load is [device+10896].
+#define T_D3D_ArenaWait        824A5938
+// The device structure, from the flip packet writer (sub_824B4B30), which
+// reads 10900, the present interval, 12028, 10900 and 10941.
+#define T_DEV_PresentInterval  13808u
+#define T_DEV_ProgressBlock    10896u
+// The streamed images' moves, done by the GPU with a memory export
+// (image_move.cpp): the one function with the export's 0x4B021A01
+// (`lis r9,19202; ori r20,r9,6657`), which draws every move of a queue
+// (sub_825B1518 calls it); the queue is its r27.
+#define T_Image_FlushMoveQueue 825D0700
+#define T_DATA_ImageMoveQueue  0x83FCEF08u
+
+// the kernel's data imports: the image's own import records, found by their
+// (library, ordinal) words 0x000100AD, 0x00010059 and 0x00010193, each present once
+#define T_DATA_TimeStampBundlePtr 0x820007C4u   // the KeTimeStampBundle import record
+#define T_DATA_DebugMonitorPtr    0x8200099Cu   // the KeDebugMonitorData import record
+#define T_DATA_ModuleHandlePtr    0x820007A8u   // the XexExecutableModuleHandle import record
+
+// Not derived for this title: the code that reads each of these checks for zero.
+#define T_DATA_DeviceTable        0u
+#define T_DATA_ClientStates       0u
+#define T_CLIENT_STRIDE           0u
+#define T_CLIENT_VALID            0u
+#define T_CLIENT_ORIGIN           0u
+#define T_CLIENT_ANGLES           0u
 
 #elif defined(COD4_TITLE) && defined(COD4_TITLE_MP)
 
@@ -2413,6 +2499,10 @@
 #define T_TITLE_ID             0x41560914u
 #define T_NET_TAG              "AW1"
 #define T_NET_NAME             "awrecomp"
+#elif defined(BO1_TITLE)
+#define T_TITLE_ID             0x41560855u
+#define T_NET_TAG              "BO1"
+#define T_NET_NAME             "bo1recomp"
 #elif defined(COD4_TITLE)
 #define T_TITLE_ID             0x415607E6u
 #define T_NET_TAG              "CD4"

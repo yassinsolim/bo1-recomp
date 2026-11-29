@@ -127,9 +127,20 @@ PPC_FUNC(__imp__NtAllocateVirtualMemory)
     // end + 2). It does so in Shadows of Evil, The Giant and a match on
     // Combine; at 64 KB the guard sees nothing written past any reservation
     // in any of them (docs/BO3-BRINGUP.md).
+    // And Black Ops counts on it: with its 8 MB "TL_MemAlloc support" heap at
+    // a multiple of 4 KB only, the first word of the heap's header (the kind
+    // of heap, 0) was 3 half a second into the start, every later allocation
+    // from it came back empty
+    // and the job queue span in its allocation the first time its list of
+    // free nodes ran out, minutes into a level (docs/BO1-BRINGUP.md). What
+    // wrote there, by a write watch on the word: the console library's own
+    // heap (sub_824D2E68 and sub_824D2530, under the title's allocator
+    // sub_8239D790), whose 512 KB reservation at 86224000 ended at 862A4000,
+    // where the job heap's began: it writes its blocks' headers past the end
+    // of a reservation that does not end on 64 KB.
     // So this is the kernel's answer made the console's, not a way round the
     // title. The other titles keep the 4 KB they were tested with.
-#ifdef BO3_TITLE
+#if defined(BO3_TITLE) || defined(BO1_TITLE)
     constexpr uint32_t kGranularity = 0x10000;
 #else
     constexpr uint32_t kGranularity = 0x1000;
@@ -205,7 +216,10 @@ PPC_FUNC(__imp__MmFreePhysicalMemory)
 }
 
 // MmGetPhysicalAddress is in video.cpp, next to the Vd* calls that consume it.
-#ifdef COD4_TITLE
+#if defined(COD4_TITLE) || defined(BO1_TITLE)
+// (Black Ops' pool, sub_823EAEE8 in its multiplayer, is answered as Call of
+// Duty 4's: with the constant answer its 422 MB pool ran out loading
+// Nuketown, "Out of memory" and a restart.)
 // Call of Duty 4's physical memory pool (PMem_Alloc, sub_82188600) asks what
 // the page it is about to hand out is protected as, and where the answer is
 // not the kind it was asked for (read-write, or write-combined for what the
