@@ -68,16 +68,19 @@ namespace vk::bindings
     // through an sRGB view instead, the dark half comes back darker -- a
     // linear 0.01 as 0.003, 0.05 as 0.033, 0.25 as 0.21 -- at every such hop.
     // With this on the copy is sampled as it is stored and the program undoes
-    // the curve. Off, a title reads its copies through the sRGB view: the
-    // released titles' pictures were made and checked that way, and theirs is
-    // a change to be looked at title by title.
-    // On for Black Ops, which grades its whole scene through such a copy:
-    // Kino der Toten, most of which is that dark, lost its walls
-    // (docs/BO1-BRINGUP.md).
-#ifdef BO1_TITLE
-    constexpr bool kPiecewiseReadBack = true;
-#else
+    // the curve (pwl_gamma.h). Off, a title reads its copies through the sRGB
+    // view.
+    //
+    // On for Modern Warfare 2 and 3, whose glow is blurred through such
+    // copies, a quarter the scene's size and nearly all of them dark: the two
+    // blur passes read back 0.93 and 0.82 of the light that was drawn, and the
+    // glow's soft edge, which is its dark values, a third (docs/rendering.md).
+    // Off for Call of Duty 4 and Advanced Warfare, which bind no such copy
+    // (a campaign level of each), and for the titles nobody has looked at.
+#if defined(COD4_TITLE) || defined(AW_TITLE) || defined(BO3_TITLE)
     constexpr bool kPiecewiseReadBack = false;
+#else
+    constexpr bool kPiecewiseReadBack = true;
 #endif
 
     // Set 2: the frame arena as an array of dwords, where the constant blocks
