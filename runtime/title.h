@@ -721,6 +721,12 @@
 
 #define MW2_TITLE_NAME  "BO1 multiplayer"
 #define T_ENTRY_POINT   0x82536390u          // the XEX header's ENTRY_POINT
+// Signed in to Live it logs on to the publisher's DemonWare lobby before its
+// Xbox LIVE menu, and fetches one archive there, online_mp_<language>.wad,
+// with the playlists in it ("The Call of Duty: Black Ops server is not
+// available at this time" without either): online/demonware.cpp answers both.
+#define T_DW_LOBBY 1
+#define T_DW_WAD "online_mp_"
 
 // the engine
 // The function with the most callers (394) that leaves by longjmp; (code,
@@ -808,6 +814,9 @@
 
 #define MW2_TITLE_NAME  "CoD4 multiplayer"
 #define T_ENTRY_POINT   0x82103AC8u          // the XEX header's ENTRY_POINT
+// Its Xbox LIVE lobbies need a Find Match search asked again and the skill
+// read answered (kernel/xam.cpp).
+#define T_IW3_LIVE 1
 
 // The campaign's entries below, each found in this executable by the
 // campaign function's own instructions: the same sequence of opcodes, matched
