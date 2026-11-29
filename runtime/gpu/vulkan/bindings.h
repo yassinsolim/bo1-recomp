@@ -71,7 +71,14 @@ namespace vk::bindings
     // the curve. Off, a title reads its copies through the sRGB view: the
     // released titles' pictures were made and checked that way, and theirs is
     // a change to be looked at title by title.
+    // On for Black Ops, which grades its whole scene through such a copy:
+    // Kino der Toten, most of which is that dark, lost its walls
+    // (docs/BO1-BRINGUP.md).
+#ifdef BO1_TITLE
+    constexpr bool kPiecewiseReadBack = true;
+#else
     constexpr bool kPiecewiseReadBack = false;
+#endif
 
     // Set 2: the frame arena as an array of dwords, where the constant blocks
     // are, and what the draw's vertex fetches read: a vertex fetch constant

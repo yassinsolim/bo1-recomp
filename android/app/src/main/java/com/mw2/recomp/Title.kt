@@ -81,11 +81,28 @@ enum class Title(val library: String, val executable: String) {
          */
         val isBo3: Boolean = BuildConfig.APPLICATION_ID.startsWith("com.bo3.")
 
+        /**
+         * com.waw.recomp*, Call of Duty: World at War, which goes Call of
+         * Duty 4's way: the disc's version alone; its campaign's executable
+         * has Nazi Zombies too, which the launcher starts (MainActivity,
+         * the Zombies entry; docs/WAW-BRINGUP.md).
+         */
+        val isWaw: Boolean = BuildConfig.APPLICATION_ID.startsWith("com.waw.")
+
+        /**
+         * com.bo1.recomp*, Call of Duty: Black Ops, which goes the same way:
+         * the disc's version alone; its campaign's executable has Zombies
+         * too (docs/BO1-BRINGUP.md).
+         */
+        val isBo1: Boolean = BuildConfig.APPLICATION_ID.startsWith("com.bo1.")
+
         /** The title's number, which a disc's executables carry: what tells this game's disc from another's (DiscImage.kind). */
         val titleId: Long = when {
             isBo3 -> 0x4156091DL
             isAw -> 0x41560914L
             isCod4 -> 0x415607E6L
+            isWaw -> 0x4156081CL
+            isBo1 -> 0x41560855L
             isMw3 -> 0x415608CBL
             else -> 0x41560817L
         }
@@ -112,7 +129,8 @@ enum class Title(val library: String, val executable: String) {
         val hasBots: Boolean = MULTIPLAYER.carried && BuildConfig.MW2_TU == "tu0" && !isBo3
 
         /** Modern Warfare 2, either version of it. */
-        val isMw2: Boolean = !isMw3 && !isCod4 && !isAw && !isBo3
+        val isMw2: Boolean = !isMw3 && !isCod4 && !isAw && !isBo3 && !isWaw
+        val isMw2: Boolean = !isMw3 && !isCod4 && !isAw && !isBo3 && !isBo1
 
         /**
          * Detail at distance (MW2_LOD_BIAS): the hook is in Modern Warfare
