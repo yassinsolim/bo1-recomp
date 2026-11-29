@@ -38,8 +38,7 @@ You need your own *Black Ops* disc as an `.iso` file (7.8 GB), on the device
    Zombies) and the multiplayer are built together. The first time, Android
    asks to allow notifications and to install the app's build tools: the
    screen says what to tap. Keep the charger in; you can leave the app.
-   *How long this takes on a phone has not been measured for this game yet;
-   see Known limits.*
+   *On a Retroid Pocket Flip 2 the build took 6 minutes 34 seconds.*
 4. **Play.** Tap **CONTINUE WITHOUT DLC** (this port plays the disc's own
    content), then **PLAY**. The game's first start asks for the brightness,
    the sound and the screen margins before its menu: that is the game.
@@ -97,46 +96,47 @@ and attach that file.
 
 | Device | Tested? | Measured in Black Ops |
 |---|---|---|
-| Retroid Pocket Flip 2 (Snapdragon 865, Adreno 650, 60 Hz) | **yes** | With sound: U.S.D.D. to its end 58.6 FPS over 480 s (slowest two seconds 36.7); Kino der Toten 59.6 over 145 s (56.5). Before the sound fix: Operation 40 57.9, Nuketown with six bots 59.3 |
+| Retroid Pocket Flip 2 (Snapdragon 865, Adreno 650, 60 Hz) | **yes** | With sound, the project's recorded checks: Kino der Toten 59.6 FPS over 113 s, Operation 40 55.6 over 124 s (slowest two seconds 37.0), Nuketown with six bots 59.4 over 185 s. "Five" 59.5, Dead Ops Arcade 59.6. U.S.D.D. to its end 58.6 over 480 s (36.7) |
 | AYN Thor (Snapdragon 8 Gen 2, Adreno 740, 120 Hz) | **yes, but not since the sound fix** | Without sound: Operation 40 109.5 FPS, Kino der Toten 116.0, Nuketown with six bots 113.7. Not measured again with sound |
 | Any other Snapdragon (Adreno 6xx, 7xx, 8xx) | no | Unknown |
 | Mali, Xclipse, PowerVR | no | Unknown |
 
 ## What works
 
-Measured on 28 November 2026 with the app's defaults, a test build of this
-version set up from the disc image on each phone, driven by a scripted
-controller. "PC" is the same code built for Windows.
+Measured on 28 and 29 November 2026 with the app's defaults, a test build of
+this version set up from the disc image on each phone, driven by a scripted
+controller. "PC" is the same code built for Windows. The recorded checks are
+the project's own ([docs/visualqa.md](docs/visualqa.md)): a run is recorded
+and every frame is looked at for flicker, blocks, missing ground, black
+frames and stalls.
 
 | | | Seen |
 |---|---|---|
 | Sound | ✅ | Flip 2: a frame of sound for every one asked for (112,519 in 600 s, 30 dropped). Earlier builds of this port were silent |
-| Campaign: the menus, New Game, Operation 40 | ✅ | Thor and Flip 2 (before the sound fix) |
+| Campaign: the menus, New Game, Operation 40 | ✅ | Flip 2: the briefing, the bar and the street, recorded and checked, no fault found. Thor (before the sound fix) |
 | Campaign: a level's end into the next | ✅ | Flip 2 and PC: U.S.D.D. played to its end, Executive Order loaded by itself and played |
 | Saves, Resume Game | ✅ | PC only: the save written, Resume Game loads it |
-| Zombies: Kino der Toten | ✅ | Flip 2: 500 to 1,860 points at 59.6 FPS. PC: a wall weapon bought, round 6 |
-| Zombies: "Five" | ⚠️ | PC only: 500 to 3,520 points with a test command that kept the player alive |
-| Zombies: Dead Ops Arcade | ⚠️ | PC only: the first round completed |
-| Multiplayer with bots (the game's own, from **BOTS**) | ✅ | Thor and Flip 2 (before the sound fix): Team Deathmatch on Nuketown with six bots |
+| Zombies: Kino der Toten | ✅ | Flip 2: recorded and checked, no fault found, 59.6 FPS. PC: a wall weapon bought, round 6 |
+| Zombies: "Five" | ✅ | Flip 2, from the app's Zombies entry: 500 to 900 points at 59.5 FPS over 90 s, with a test command that kept the player alive. PC: 500 to 3,520 points |
+| Zombies: Dead Ops Arcade | ✅ | Flip 2, from the app's Zombies entry: the first round completed, 59.6 FPS over 84 s. PC the same |
+| Multiplayer with bots (the game's own, from **BOTS**) | ✅ | Flip 2: Team Deathmatch on Nuketown with six bots, recorded and checked, no fault found. Thor (before the sound fix) |
 | Split Screen, System Link | ⚠️ | PC only: a Split Screen match and a System Link match start and play |
-| Setting up from the disc image in the app | ⚠️ | Thor and Flip 2: the disc found and accepted, "Ready to play", with game code built on a PC. The app's own build on the phone was not run |
+| Setting up from the disc image in the app | ✅ | Flip 2, the release-signed app freshly installed: the disc on the SD card found by itself, the game built on the phone in 6 min 34 s (394 s: 51 s recompiling, 343 s compiling), "Ready", the campaign started; "Five" and Dead Ops Arcade started from the Zombies entry with that code |
 
 ## Known limits
 
 This is a first release. What has **not** been shown:
 
-- **The app's own build of the game on a phone was never run for this
-  game.** Every test so far used game code built on a PC by `setup`. The
-  same build works for the other four ports; for this one it is unproven,
-  and its time is unknown.
-- **The AYN Thor was not run again since sound works**, and the project's
-  visual checks (flicker, missing ground, black frames) were not run on
-  either phone.
+- **The AYN Thor was not run again since sound works**: its numbers are
+  from silent builds, and the app's own build of the game was not run on it.
 - **No level was played from start to finish by a person.** One short level
   was played to its end by a script; most of the fifteen were never opened.
-- **"Five" and Dead Ops Arcade were only played on a PC**, never on a phone.
-- **The game's opening movie plays for about a minute** before Zombies or a
-  bots match starts from the app's entries; press Start to skip it.
+- **Operation 40 on the Flip 2 dips**: 55.6 FPS on average, 37.0 in its
+  slowest two seconds, under 54 for 30% of the time.
+- **Zombies from the app's entry start with the game's opening movie**, a
+  minute long, as the game starts on a console; Start on a controller skips
+  it (the map then loads 14 s after the start, not 60). "Five" then plays
+  its own opening scene. A bots match loads at once.
 - **A level started over an existing save asks "Save Device Selected"**:
   choose Retry Save.
 - **No Xbox LIVE, no title update, no map packs or later Zombies maps.**

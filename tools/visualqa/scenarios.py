@@ -177,16 +177,20 @@ SUITE = [
              "World at War, Nazi Zombies, Nacht der Untoten: the first rounds", combat_from=86),
     Scenario("waw-bots", "waw", "MULTIPLAYER", 170, _LOCAL_MATCH + "mp_dome" + _BOTS_JOIN, _INTO_MATCH, _MATCH_PLAY,
              "World at War, Dome: empty, then six bots", combat_from=_MATCH_FIGHT),
-    # Black Ops. Operation 40 opens on its briefing and the bar, and the fight in the street follows:
-    # the A presses are the first run's screens and the notice that saves overwrite.
-    Scenario("bo1-campaign", "bo1", "CAMPAIGN", 190, "30:devmap cuba;100:god", "22:a,26:a,75:a,80:a", 110,
+    # Black Ops. The Start presses skip the game's opening movie, a minute long with sound, as a player
+    # would: the times after them are counted from a start without it. Operation 40 opens on its
+    # briefing and the bar, and the fight in the street follows: the A presses are the first run's
+    # screens and the notice that saves overwrite.
+    Scenario("bo1-campaign", "bo1", "CAMPAIGN", 190, "30:devmap cuba;100:god",
+             "8:start,11:start,14:start,22:a,26:a,75:a,80:a", 110,
              "Black Ops, Operation 40: the bar and the street", combat_from=110),
     # Zombies start by the launcher's level, as the app's Zombies entry starts them; the title loads
     # the map by itself about twenty seconds in.
-    Scenario("bo1-zombies", "bo1", "CAMPAIGN", 160, "68:god", "", 72,
+    Scenario("bo1-zombies", "bo1", "CAMPAIGN", 160, "68:god", "8:start,11:start,14:start", 72,
              "Black Ops, Kino der Toten: the lobby and the first rounds", combat_from=72,
              options={"MW2_CONTENT_LEVEL": "zombie_theater"}),
     # The title's own bots (Combat Training's) are in the match from its start: there is no calm part.
+    # The multiplayer loads the match at once, with no movie before it.
     Scenario("bo1-bots", "bo1", "MULTIPLAYER", 200, "", "60:a,66:a,72:a,78:a,84:a,90:a,96:a,102:a,108:a,114:a", 125,
              "Black Ops, Nuketown: Team Deathmatch with six of the title's bots", combat_from=125,
              options={"MW2_BOTS": "6"}),
