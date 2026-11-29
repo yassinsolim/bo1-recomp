@@ -31,7 +31,7 @@ GAMES = [
 
 # The frame rates a game's README measured, where they are not the line below.
 FPS = {
-    'bo1': 'AYN Thor 101-115 FPS   ·   Retroid Pocket Flip 2 56-60 FPS',
+    'bo1': 'AYN Thor 107-116 FPS   ·   Retroid Pocket Flip 2 57-60 FPS',
 }
 
 
