@@ -393,8 +393,8 @@ round 1. The Flip 2 was not run again. The Thor was left as found.
   movie is the game's own (the documents, the two logos, the numbers
   station), as a console plays it at every start: it is left. A key event
   from `adb shell input keyevent 108` did not skip it; the scripted pad's
-  Start does. The setup's third step offers "Add my DLC" for a game whose
-  downloads this port does not support.
+  Start does. The setup's third step offered "Add my DLC" for a game whose
+  downloads this port does not support (gone since: below).
 - **The same checks on the AYN Thor** (29 November 2026). The disc image in
   Downloads found by itself; the build tools updated 2 to 3; both libraries
   built on the phone in 233.7 s (bo1: 18.8 s recompiling, 91.5 s compiling;
@@ -409,6 +409,55 @@ round 1. The Flip 2 was not run again. The Thor was left as found.
   (`thor-visualqa-bo1-*-report.txt`). Sound in all three: a frame for every
   callback, 33 to 56 dropped. "Five" and Dead Ops Arcade were not run on
   the Thor. Both phones were left as found, the build tools put back to 2.
+- **The release checks again, on `android` with World at War's deep-file
+  index, and three things left open** (29 November 2026, `930189e`).
+  - *No map packs asked for.* `Dlc.offered` is false for this app: the
+    setup is two steps ("Step 1 of 2", "Step 2 of 2", then Done) and the
+    main screen has no Add DLC (`Setup.afterBuild`, `Setup.steps`,
+    `SetupStepsTest`; `flip-930189e-setup-step-*.png`,
+    `flip-930189e-launcher-no-add-dlc.png`).
+  - *The deep-file index changes nothing here.* The disc has 98 files, 96
+    at its root and two in `$SystemUpdate`; none is further down than a
+    folder. No file of drive D: was "not found" in any run, before the
+    index or with it.
+  - *Sound, from the mix* (`MW2_AUDIO_DUMP`, six channels, the Flip 2,
+    the debug app with the same code): Operation 40 150 s at -19.8 dBFS,
+    Kino 133 s at -22.6, Nuketown with bots 135 s at -24.7; nothing at
+    full scale, no value that is not a number, spectral flatness 0.0004,
+    0.0018 and 0.0005 (white noise about 0.5), lag-1 autocorrelation 0.96
+    to 0.98. faster-whisper (large-v3-turbo) is sure of 33 segments of
+    speech in Operation 40 (182 words) and 4 in Kino (its opening
+    narration, 58 words). In the bots match its voice detector passes
+    nothing of the stereo mix; on the centre channel alone, without the
+    detector, it writes the announcer's lines (the mode's name, the lead
+    taken, a spy plane). A frame submitted for every callback, 3 to 15
+    dropped (`flip-930189e-sound-bo1-*.log`, `*.wav`).
+  - *Operation 40's dips* (the Flip 2, `MW2_REPORT_SECONDS`). The 124 s the
+    scenario counts are 13 s of the main menu's room, before `devmap cuba`,
+    and 111 s of the level. The room runs at 46 frames a second with the
+    graphics chip at 17.9 ms a frame while the scene is narrowed to 76 to
+    92% of its width: the chip's limit, in a menu. In the level 12
+    seconds are under 54; 7 of them are seconds in which pipelines are
+    compiled for the first time, the other 5 are in the street's fight
+    (860 to 3,200 draws, the renderer's thread at 12 to 19 ms a frame).
+    The same scenario twice in one install, the shader and pipeline caches
+    kept: the level at 59.2 frames a second with 6 slow seconds, all of
+    them compiling, then at 60.2 with 1 (`flip-operation-40-first-visit.log`,
+    `flip-operation-40-second-visit.log`). So: first-visit compiling, which
+    every port has and a second visit does not, and a menu the Adreno 650
+    does not draw at 60. One lead: re-reading textures is 4.7 ms of the
+    renderer's 11.9 ms a frame here, more than in the five other ports'
+    campaign scenarios on this phone (1.5 to 3.9 ms). Nothing cheap to
+    change was found; nothing was changed.
+  - *The Flip 2's gates on this commit.* The release-signed app freshly
+    installed, the disc image on the SD card found by itself, built on the
+    phone in 398.9 s (the same two codes), the campaign started; "Five" in
+    play and Dead Ops Arcade's first round completed from the release
+    app's Zombies entry (59.6 frames a second over 60 s in the release
+    app's own log). `tools/visualqa`: `bo1-zombies` PASS at 59.8 over
+    113 s, `bo1-campaign` PASS at 56.7 over 124 s (the slowest two seconds
+    42.1), `bo1-bots` PASS at 59.3 over 185 s
+    (`flip-930189e-visualqa-bo1-*-report.txt`).
 
 ## Open, in order
 
