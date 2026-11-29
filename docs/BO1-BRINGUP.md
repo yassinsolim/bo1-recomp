@@ -325,9 +325,9 @@ round 1. The Flip 2 was not run again. The Thor was left as found.
   1024x600); Call of Duty 4 (`bog_a`) and Advanced Warfare (`seoul`): none.
   In both that have it one translation makes the first ten thousand binds
   before the level is played and the rest come in play. So Modern Warfare
-  2 and 3 have Black Ops' difference at a quarter-size copy (the glow's, by
-  its size: not established); theirs are unchanged, and a change there
-  wants their pictures compared first.
+  2 and 3 have Black Ops' difference at a quarter-size copy. It is the
+  glow's, and those two have `kPiecewiseReadBack` since
+  ([rendering.md](rendering.md#gamma)).
 
 ## Open, in order
 
@@ -344,8 +344,7 @@ round 1. The Flip 2 was not run again. The Thor was left as found.
    32 KB it commits past a block; Black Ops III's shaders through both
    translators.
 3. Zombies from the main menu's own entry; "Five" and Dead Ops Arcade
-   played; a perk bought; Kino on the Flip 2 with the read-back fix; the
-   piecewise read-back for Modern Warfare 2 and 3.
+   played; a perk bought; Kino on the Flip 2 with the read-back fix.
 4. Xbox LIVE's menu (a profile on Live, `MW2_LIVE`), two machines on System
    Link, hosting from the title's own menus with bots.
 5. `T_R_VideoSizes` (this engine keeps the sizes in a global, 16-bit) for the
