@@ -24,6 +24,7 @@ body:
         - MW2 (Modern Warfare 2)
         - CoD4 (Call of Duty 4)
         - AW (Advanced Warfare)
+        - BO1 (Black Ops)
     validations:
       required: true
   - type: input

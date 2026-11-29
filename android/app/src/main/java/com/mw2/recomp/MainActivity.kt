@@ -221,9 +221,9 @@ class MainActivity : AppCompatActivity() {
         zombiesButton.setOnClickListener {
             select(zombiesButton)
             showDetail(getString(R.string.entry_zombies), getString(R.string.zombies_detail))
-            // Black Ops' Kino der Toten is a level of its campaign's executable.
+            // Black Ops' three are levels of its campaign's executable: the player picks one.
             if (Title.isBo1) {
-                if (Title.CAMPAIGN.installed(prefs.gameDirectory)) startGame(Title.CAMPAIGN, level = "zombie_theater")
+                if (Title.CAMPAIGN.installed(prefs.gameDirectory)) pickZombies()
                 return@setOnClickListener
             }
             if (Title.MULTIPLAYER.installed(prefs.gameDirectory)) startGame(Title.MULTIPLAYER, TitleUpdate.zombiesLaunchData)
@@ -901,6 +901,16 @@ class MainActivity : AppCompatActivity() {
         val directory = prefs.driverDirectory
         if (directory.isEmpty()) return getString(R.string.driver_system)
         return File(directory).name
+    }
+
+    /** Black Ops' Zombies entry: the disc's three, each a level of the campaign's executable; a console lists the last two once unlocked. */
+    private fun pickZombies() {
+        val levels = listOf("Kino der Toten" to "zombie_theater", "\"Five\"" to "zombie_pentagon", "Dead Ops Arcade" to "zombietron")
+        AlertDialog.Builder(this)
+            .setTitle(R.string.entry_zombies)
+            .setItems(levels.map { it.first }.toTypedArray()) { _, which -> startGame(Title.CAMPAIGN, level = levels[which].second) }
+            .setNegativeButton(R.string.cancel, null)
+            .show()
     }
 
     private fun startGame(title: Title, launchData: String = "", level: String = "") {

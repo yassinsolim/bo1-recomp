@@ -389,16 +389,16 @@ android {
         // Call of Duty: Black Ops, the same shape: the campaign's library with
         // Zombies (libbo1.so) and the multiplayer's (libbo1mp.so), without the
         // recompiled code, which is in the player's own game package
-        // (com.bo1.recomp.game). The disc's version only; a bring-up,
-        // published nowhere (docs/BO1-BRINGUP.md).
+        // (com.bo1.recomp.game). The disc's version only (docs/BO1-BRINGUP.md).
         create("bo1") {
             dimension = "title"
             applicationId = bo1ApplicationId
             resValue("string", "app_name", "CoD: Black Ops" + if (appSuffix.isEmpty()) "" else " ($appSuffix)")
             // The frontend's red, and a chevron (src/bo1/res/drawable).
             resValue("color", "icon_accent", "#B3261E")
-            // No public repository: the app finds no release to update from.
-            buildConfigField("String", "UPDATE_REPO", "\"\"")
+            // Its own repository's releases carry this app, without the
+            // recompiled code (.github/workflows/android-release-bo1.yml).
+            buildConfigField("String", "UPDATE_REPO", "\"yassinsolim/bo1-recomp\"")
             if (gameSplit) buildConfigField("String", "GAME_PACKAGE", "\"$bo1ApplicationId.game\"")
             manifestPlaceholders["gamePackage"] = "$bo1ApplicationId.game"
             buildConfigField("String", "LIBRARY_SP", "\"bo1\"")
