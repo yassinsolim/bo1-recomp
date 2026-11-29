@@ -12,8 +12,8 @@ New
 
 Known issues
 - Zombies from the app's entry start with the game's own opening movie, a minute long; Start on a controller skips it.
-- Operation 40 dips under the screen's rate: 100.8 FPS on an AYN Thor (120 Hz), 55.6 on a Retroid Pocket Flip 2.
-- No Xbox LIVE, no title update, no map packs.
+- Operation 40 dips under the screen's rate the first time it is played: 106.9 FPS on an AYN Thor (120 Hz), 56.7 on a Retroid Pocket Flip 2.
+- No Xbox LIVE, no title update, no map packs (the app does not ask for them).
 - Only two devices were tested (AYN Thor, Retroid Pocket Flip 2).
 - The first minutes stutter while shaders compile.
 
