@@ -44,6 +44,18 @@
 // some 530 by 300 in the middle of 1280 by 720, whether the view was the
 // runtime's or the title's own cg_fov. T_FX_PlayOnTag's hook makes such a
 // sprite as much larger as the view is wider, each time its effect is played.
+//
+// Black Ops has neither a cull zoom of its own nor an aim assist function for
+// the view's scale. Its level of detail takes the view's tangent as it is
+// drawn (a wider view brings the coarser meshes nearer by as much as it
+// makes a model smaller on the screen, the title's own rule for a sight's
+// zoom), which is left to it. The turn rate's scale is written in the middle
+// of the aim assist's update of a client's targets, (local client, origin,
+// angles, tan(half the width), tan(half the height)): that is
+// T_AimAssist_FovScale there, the state found from the client
+// (T_DATA_AimStates) and written only while the state is in use
+// (T_AIM_STATE_ACTIVE). T_CG_SetViewFov is its CG_CalcFov, (local client,
+// an angle or 0 for T_CG_ViewFov's).
 #include <ppc_recomp_shared.h>
 #include "title.h"
 #include "env.h"
@@ -63,7 +75,7 @@ namespace
     constexpr double kWidest = 120.0;
     constexpr double kTitleMost = 170.0;    // T_CG_ViewFov's own upper bound
 
-#ifdef T_CG_CullZoom
+#if defined(T_CG_CullZoom) || defined(T_CG_ViewFov)
     // The view over the console's; 0 until the switch has been read.
     std::atomic<double> g_scale{ 0.0 };
 
@@ -88,7 +100,7 @@ namespace
 
 bool live::SetFieldOfView([[maybe_unused]] double degrees)
 {
-#ifdef T_CG_CullZoom
+#if defined(T_CG_CullZoom) || defined(T_CG_ViewFov)
     g_scale.store(Given(degrees), std::memory_order_relaxed);
     return true;
 #else
@@ -175,12 +187,22 @@ GUEST_HOOK(T_CG_SetViewFov)
 }
 
 // (the aim assist's state, tan(half the view's height)); Advanced Warfare's
-// has the local client before the state.
+// has the local client before the state. With T_DATA_AimStates the function
+// is (local client, .., .., tan(half the width), tan(half the height)) and
+// writes the scale only into a state in use.
 GUEST_HOOK(T_AimAssist_FovScale)
 {
+#ifdef T_DATA_AimStates
+    const uint32_t state = T_DATA_AimStates + ctx.r3.u32 * T_AIM_STATE_STRIDE;
+    const double tangent = ctx.f2.f64;
+    const bool written = PPC_LOAD_U8(state + T_AIM_STATE_ACTIVE) != 0;
+#else
     const uint32_t state = ctx.T_AIM_STATE_REGISTER.u32;
     const double tangent = ctx.f1.f64;
+    const bool written = true;
+#endif
     GUEST_ORIG(T_AimAssist_FovScale)(ctx, base);
+    if (!written) return;
     if (Scale() == 1.0) return;
     // The hip's half angle is read back from what the title has just kept,
     // the tangent over tan(that half) * 0.75: it is 65 degrees times
