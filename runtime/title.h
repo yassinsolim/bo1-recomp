@@ -302,6 +302,10 @@
 #define T_DATA_DebugMonitorPtr    0x82000A20u   // the KeDebugMonitorData import record
 #define T_DATA_ModuleHandlePtr    0x820008A8u   // the XexExecutableModuleHandle import record
 
+// Unlocks (bo3_unlock_all.cpp): the multiplayer's below, matched once with
+// its size (108 bytes).
+#define T_Unlock_AllItemsUnlocked 821C9168
+
 // Not derived for this title: the code that reads each of these checks for zero.
 #define T_DATA_DeviceTable        0u
 #define T_DATA_ClientStates       0u
@@ -414,6 +418,18 @@
 #define T_DATA_TimeStampBundlePtr 0x820008ECu   // the KeTimeStampBundle import record
 #define T_DATA_DebugMonitorPtr    0x82000A2Cu   // the KeDebugMonitorData import record
 #define T_DATA_ModuleHandlePtr    0x820008B4u   // the XexExecutableModuleHandle import record
+
+// Unlocks (bo3_unlock_all.cpp, MW2_UNLOCK_ALL). sub_821C90C0 is the title's
+// "is everything unlocked" (the Lua AreAllItemsUnlocked and AreAllItemsFree,
+// sub_825DA188 in the table at 82B2E594, are it): it answers whether the
+// four bits at 0x3C000 of the session's word at 83E6EE14 are 3, and no when
+// the dvar at 83E6E6B8 is set and the one at 83E6E648 is not. Its thirty
+// callers are the checks of an item (sub_821C9A20: IsItemLocked,
+// sub_821C9AF8; IsItemPurchased, sub_821CBB38), of an attachment
+// (sub_821CCC88), of a weapon option, which a camouflage and a reticle are
+// (sub_821CDF68), the script's isItemLocked (sub_823C93A8), an item's cost
+// and the "new" marks.
+#define T_Unlock_AllItemsUnlocked 821C90C0
 
 // Not derived for this title: the code that reads each of these checks for zero.
 #define T_DATA_DeviceTable        0u
@@ -813,6 +829,31 @@
 #define T_DATA_DebugMonitorPtr    0x820009A0u   // the KeDebugMonitorData import record
 #define T_DATA_ModuleHandlePtr    0x820007B8u   // the XexExecutableModuleHandle import record
 
+// Unlocks (bo1_unlock_all.cpp, MW2_UNLOCK_ALL). The title has four dvars
+// that make everything usable, each a bool with the cheat flag (0x80), off:
+// sub_82196008 registers allItemsUnlocked ("Allows all items to be purchased
+// in the Black Market" is the next one's text) and allItemsPurchased, and
+// sub_82175F18 allEmblemsUnlocked and allEmblemsPurchased ("Allows all
+// emblem icons and layers to be purchased"); the pointers they return are
+// kept at the addresses below. The item checks read them beside systemlink
+// (82966750), the dvar at 829829EC and ui_items_no_cost (83634A44), any of
+// which answers the same: sub_8218F608 "is everything unlocked",
+// sub_8218EE00 "is everything bought", sub_8218E4D0 (rank, prestige, item)
+// and sub_8218E590 (controller, item). A dvar's type is at +0x10 (0 a bool)
+// and its value, latched value and reset value at +0x18, +0x28 and +0x38
+// (sub_823E1D20 reads the first).
+#define T_Unlock_RegisterItemDvars       82196008
+#define T_Unlock_RegisterEmblemDvars     82175F18
+#define T_DATA_AllItemsUnlockedDvar      0x82819060u
+#define T_DATA_AllItemsPurchasedDvar     0x82819054u
+#define T_DATA_AllEmblemsUnlockedDvar    0x827E0DC4u
+#define T_DATA_AllEmblemsPurchasedDvar   0x827E2E48u
+#define T_DVAR_TYPE                      0x10u
+#define T_DVAR_TYPE_BOOL                 0u
+#define T_DVAR_VALUE                     0x18u
+#define T_DVAR_LATCHED                   0x28u
+#define T_DVAR_RESET                     0x38u
+
 // Not derived for this title: the code that reads each of these checks for zero.
 #define T_DATA_DeviceTable        0u
 #define T_DATA_ClientStates       0u
@@ -894,6 +935,36 @@
 #define T_DVAR_INT_VALUE        0x18u
 #define T_SAFE_AREA_LANGUAGE_KEPT 13u
 #define T_SAFE_AREA_WHOLE_SCREEN "set safeAreaTweakable_horizontal 1;set safeAreaTweakable_vertical 1;setupviewport"
+
+// Unlocks (bo1_unlock_all.cpp, MW2_UNLOCK_ALL). The menus list a mission
+// while mis_01 reaches it (an int, 0 to 50, which sub_8234C538 registers),
+// "Five" while zombiefive_discovered is set and Dead Ops Arcade while
+// zombietron_discovered is (bools that sub_82332E20 registers); the menu
+// terminal's `3ARC UNLOCK` (sub_82180FA8) sets them to 30, 1 and 1 and has
+// the profile written. Seen with the three set from the console: fifteen
+// missions and the two maps listed.
+//   T_Dvar_FindByHash (hash): the dvar of a name's hash (sub_82375AC8:
+//     5381, times 33 plus each lower-case character), which every by-name
+//     accessor calls; a dvar's hash is at +8, its type at +0x10 (0 a bool,
+//     5 an int) and its value at +0x18.
+//   T_Dvar_SetVariant (dvar, value in r4 and r5, source): what every typed
+//     and by-name setter ends in (sixteen callers).
+//   T_GamerProfile_UpdateDvarsFromProfile and _UpdateProfileFromDvars: the
+//     users of the strings of those names; the second reads the dvars by
+//     name (sub_823C06A0) and is what `updategamerprofile` runs.
+//   T_Scr_GetDvar, _GetDvarInt, _GetDvarFloat: the server script's
+//     builtins of those names (the table at 82639D98).
+#define T_Dvar_FindByHash                     823937F8
+#define T_Dvar_SetVariant                     82393448
+#define T_GamerProfile_UpdateDvarsFromProfile 823C12F8
+#define T_GamerProfile_UpdateProfileFromDvars 823C1808
+#define T_Scr_GetDvar                         822A05D0
+#define T_Scr_GetDvarInt                      822A0788
+#define T_Scr_GetDvarFloat                    822A07E0
+#define T_DVAR_TYPE                           0x10u
+#define T_DVAR_TYPE_BOOL                      0u
+#define T_DVAR_TYPE_INT                       5u
+#define T_DVAR_VALUE                          0x18u
 
 // Not derived for this title: the code that reads each of these checks for zero.
 #define T_DATA_DeviceTable        0u
