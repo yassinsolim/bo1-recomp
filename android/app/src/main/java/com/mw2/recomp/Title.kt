@@ -127,7 +127,7 @@ enum class Title(val library: String, val executable: String) {
          * online, with Xbox LIVE menus of their own: that run is given the
          * network the multiplayer is (GameActivity, MW2_NETWORK).
          */
-        val coopOnline: Boolean = false
+        val coopOnline: Boolean = isBo1
 
         /**
          * Detail at distance (MW2_LOD_BIAS): the hook is in Modern Warfare
