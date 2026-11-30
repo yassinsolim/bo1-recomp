@@ -38,20 +38,19 @@
 #include <ppc_recomp_shared.h>
 #include "title.h"
 #include "log.h"
+#include "unlock_raised.h"
+#include "unlock_switch.h"
 
 #include <cstdint>
-#include <cstdlib>
 
 #if defined(BO1_TITLE)
 
 namespace
 {
-    // The switch every title shares: on unless it is exactly "0".
     bool UnlockAll()
     {
         static const bool on = [] {
-            const char* text = std::getenv("MW2_UNLOCK_ALL");
-            const bool value = !(text && text[0] == '0' && text[1] == 0);
+            const bool value = unlock::Enabled();
             if (value) LOGI("unlock: MW2_UNLOCK_ALL: everything reads as unlocked; nothing is saved");
             else LOGI("unlock: MW2_UNLOCK_ALL=0: everything is unlocked as it is earned");
             return value;
@@ -100,15 +99,15 @@ GUEST_HOOK(T_Unlock_RegisterEmblemDvars)
 
 namespace
 {
+    // { name, { what the terminal's `3ARC UNLOCK` sets, what the player has } }
     struct Gate
     {
         const char* name;
-        uint32_t unlocked;      // what the terminal's `3ARC UNLOCK` sets
+        unlock::Raised book;
         uint32_t dvar = 0;      // the guest's dvar, once it is registered
         uint32_t type = 0;
-        uint32_t earned = 0;    // what the player has
     };
-    Gate g_gates[] = { { "mis_01", 30 }, { "zombiefive_discovered", 1 }, { "zombietron_discovered", 1 } };
+    Gate g_gates[] = { { "mis_01", { 30 } }, { "zombiefive_discovered", { 1 } }, { "zombietron_discovered", { 1 } } };
 
     // The title's hash of a dvar's name (sub_82375AC8).
     uint32_t Hash(const char* name)
@@ -118,29 +117,30 @@ namespace
         return hash;
     }
 
-    uint32_t Value(uint8_t* base, const Gate& gate)
+    int32_t Value(uint8_t* base, const Gate& gate)
     {
-        return gate.type == T_DVAR_TYPE_BOOL ? PPC_LOAD_U8(gate.dvar + T_DVAR_VALUE) : PPC_LOAD_U32(gate.dvar + T_DVAR_VALUE);
+        return gate.type == T_DVAR_TYPE_BOOL ? PPC_LOAD_U8(gate.dvar + T_DVAR_VALUE)
+                                             : int32_t(PPC_LOAD_U32(gate.dvar + T_DVAR_VALUE));
     }
 
-    void Store(uint8_t* base, const Gate& gate, uint32_t value)
+    void Store(uint8_t* base, const Gate& gate, int32_t value)
     {
         if (gate.type == T_DVAR_TYPE_BOOL) PPC_STORE_U8(gate.dvar + T_DVAR_VALUE, uint8_t(value));
-        else PPC_STORE_U32(gate.dvar + T_DVAR_VALUE, value);
+        else PPC_STORE_U32(gate.dvar + T_DVAR_VALUE, uint32_t(value));
     }
 
     // The three dvars hold what the menus are to read...
     void Raise(uint8_t* base)
     {
         for (const Gate& gate : g_gates)
-            if (gate.dvar && int32_t(gate.earned) < int32_t(gate.unlocked)) Store(base, gate, gate.unlocked);
+            if (gate.dvar) Store(base, gate, gate.book.Shown());
     }
 
     // ...or what the player has.
     void Lower(uint8_t* base)
     {
         for (const Gate& gate : g_gates)
-            if (gate.dvar) Store(base, gate, gate.earned);
+            if (gate.dvar) Store(base, gate, gate.book.earned);
     }
 
     // Finds the dvars that are registered by now; what one holds then is the
@@ -158,9 +158,9 @@ namespace
             if (!dvar || (type != T_DVAR_TYPE_BOOL && type != T_DVAR_TYPE_INT)) continue;
             gate.type = type;
             gate.dvar = dvar;
-            gate.earned = Value(base, gate);
-            LOGI("unlock: %s is %u in the profile and reads as %u in the menus", gate.name, gate.earned,
-                 int32_t(gate.earned) < int32_t(gate.unlocked) ? gate.unlocked : gate.earned);
+            gate.book.Found([&] { return Value(base, gate); }, [&](int32_t value) { Store(base, gate, value); });
+            LOGI("unlock: %s is %d in the profile and reads as %d in the menus", gate.name, gate.book.earned,
+                 gate.book.Shown());
         }
     }
 }
@@ -173,14 +173,11 @@ GUEST_HOOK(T_Dvar_SetVariant)
         for (Gate& gate : g_gates)
             if (gate.dvar && gate.dvar == ctx.r3.u32) written = &gate;
     if (!written) { GUEST_ORIG(T_Dvar_SetVariant)(ctx, base); return; }
-    // The write is judged against what the player has (a value that does not
-    // change is not a write to the title), and what it leaves is the player's.
-    Store(base, *written, written->earned);
-    GUEST_ORIG(T_Dvar_SetVariant)(ctx, base);
-    const uint32_t now = Value(base, *written);
-    if (now != written->earned) LOGI("unlock: %s is now %u in the profile", written->name, now);
-    written->earned = now;
-    Raise(base);
+    const int32_t was = written->book.earned;
+    written->book.Written([&] { return Value(base, *written); },
+                          [&](int32_t value) { Store(base, *written, value); },
+                          [&] { GUEST_ORIG(T_Dvar_SetVariant)(ctx, base); });
+    if (written->book.earned != was) LOGI("unlock: %s is now %d in the profile", written->name, written->book.earned);
 }
 
 GUEST_HOOK(T_GamerProfile_UpdateDvarsFromProfile)
