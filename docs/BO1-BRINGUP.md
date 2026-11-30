@@ -286,6 +286,22 @@ round 1. The Flip 2 was not run again. The Thor was left as found.
 
 ## Done since, with what was seen
 
+- **Dead soldiers lie down** (Windows, `devmap cuba`, the three policemen
+  killed in the bar; `pc-cuba-bar-corpses-before.png`, `-after.png`). They
+  stood where they died in their model's bind pose: the figures taken for
+  Woods and Bowman, who leave by the door animated. A corpse's body is the
+  ragdoll's to pose (its animation tree holds the face's `f_death_v6` and
+  nothing for the body), and the pose's controllers (sub_821AB308) hand
+  the skeleton to the ragdoll (sub_823438B0) only where the pose's
+  ragdoll "handle" is above zero as a signed number. The handle is the
+  ragdoll body's address, in memory from `NtAllocateVirtualMemory`: below
+  0x80000000 on the console, at 0x862DA07C here, so never above zero (four
+  more places ask the same way). Black Ops' virtual memory is now where
+  the console's is, 0x40000000 to 0x60000000, committed as it is handed
+  out (`guest::kVirtualBase`, `kernel::AllocateVirtual`); the body is at
+  0x401AA07C and the policemen lie on the floor. The other titles'
+  memory is as it was: the five files preprocess to the same text for
+  each of them. Not run: the multiplayer, a phone.
 - **A purchase in Kino, and round 6** (Windows, nothing else heavy running;
   `pc-kino-olympia-bought.png`, `pc-kino-round4.png`, `pc-kino-later.png`,
   `pc-kino-purchase-round6.log`). The map's entities were read out of the
