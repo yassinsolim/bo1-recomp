@@ -60,6 +60,26 @@ read for facts and nothing of it was copied: it recompiles the executables
 as **title update 11** makes them (19,554 functions for the campaign and
 Zombies, 21,820 for the multiplayer), where this bring-up uses the disc's.
 
+Another public port is T5Jool, Joolace/T5-Jool---Black-Ops-Recomp
+(<https://github.com/Joolace/T5-Jool---Black-Ops-Recomp>, read at `8dadc83`,
+30 November 2026). It is not a recompilation of the console's executables:
+since its 0.10 it is OpenBLOPS-NX (HDErick, NaGaa95), source reconstructed
+from the Windows game (its asserts name `C:\projects_pc\cod\codsrc\...`),
+built 64-bit for Linux and Android, with Direct3D 9 through DXVK and an
+OpenGL ES backend, and it plays the Windows game's `zone` and `main`
+folders converted once to a 64-bit layout. Its `LICENSE` is the GPL-3.0,
+but the engine's source is made from the game's executable and it carries
+`binkw32.dll`, the Steam SDK and NVAPI libraries: **nothing of it was
+copied and nothing of it may be**, as this repository holds no code made
+from a game. It was read for facts. It was not run: it cannot read an Xbox
+360 disc and no Windows copy of the game is on this PC. Its fixes are
+nearly all faults of the 64-bit reconstruction (a pointer kept in 32 bits,
+an object never constructed), which a recompiled executable does not have.
+What it has that this port lacked or lacks: a field of view setting (done
+below, our own way), the downloaded Zombies maps, a lowest graphics preset
+made of the title's own settings, and a page of the achievements earned
+(the last three under Open).
+
 ## Recompiling
 
 XenonRecomp at the pinned commit `ddd128bc` with `patches/xenonrecomp-mw2.patch`
@@ -286,6 +306,32 @@ round 1. The Flip 2 was not run again. The Thor was left as found.
 
 ## Done since, with what was seen
 
+- **The field of view** (`MW2_FOV`, `runtime/field_of_view.cpp`; the app's
+  Field of view setting). This port had none: the app sent `cg_fov`, which
+  the console takes in a level started with `devmap` (Kino der Toten from
+  the Zombies entry: the view widens) and not in one started with `map`
+  (Nuketown with the title's bots: `cg_fov 100` 150 s in, the view the
+  same; `pc-cg_fov-console-nuketown-kino-sheet.png`), and which the
+  campaign's scripts walk. Now the view is the runtime's in both
+  executables: `T_CG_ViewFov` (CG_GetViewFov, the one reader of
+  `cg_fovScale`: `82170B38`, multiplayer `821AD760`) answers its angle
+  times `MW2_FOV / 65`, never above 170; `T_CG_SetViewFov` (CG_CalcFov,
+  `82170F78`, `821ADB00`) has the sensitivity scale it keeps (cg `+0xA9584`,
+  `+0x5CF2C`) put back to the hip's 1; and the aim assist's update of a
+  client's targets (`82137608`, `82166400`), which keeps the pad's turn
+  rate scale at state `+172`, has that put back too, only in a state in
+  use (the title writes no other). The level of detail takes the view's
+  tangent as drawn (`8258B030`), the title's own rule, and is left to it.
+  **Seen on Windows** at 65 and at 100: Operation 40's briefing and bar
+  (`pc-fov-operation40-65-sheet.png`, `-100-sheet.png`), Kino der Toten's
+  lobby (`pc-fov-kino-65-100.png`), Nuketown with six bots, wide again
+  after a death and a respawn (`pc-fov-nuketown-65-100-sheet.png`,
+  `-100-after-death-sheet.png`). In Kino at 100 both scales read 1.0 from
+  the hip (`pc-fov-kino-100-scales.log`), and the first eight frames of a
+  full turn of the stick add the same angles at 65 and at 100 (0.68, 1.02,
+  1.26, 1.70, 2.04, 2.22, 2.71, 3.06 degrees). `ctest`:
+  `field-of-view-bo1`, `field-of-view-bo1mp`. Down a sight the view is the
+  sight's times the same ratio, so a sight magnifies less at a wider view.
 - **Dead soldiers lie down** (Windows, `devmap cuba`, the three policemen
   killed in the bar; `pc-cuba-bar-corpses-before.png`, `-after.png`). They
   stood where they died in their model's bind pose: the figures taken for
@@ -514,3 +560,28 @@ round 1. The Flip 2 was not run again. The Thor was left as found.
    on System Link, hosting from the title's own menus with bots.
 5. `T_R_VideoSizes` (this engine keeps the sizes in a global, 16-bit) for the
    phones' frame sizes; Bink's three; the title update and the downloads.
+6. What T5Jool has and this port does not (above), each our own way:
+   - **The downloaded Zombies maps and map packs.** They came as
+     downloads that need a title update (The disc, above). The way is
+     Advanced Warfare's
+     ([dlc.md](dlc.md#advanced-warfare-map-packs-and-exo-zombies)): the
+     player's own packages and update from the console's
+     `Content\0000000000000000\41560855`, the update applied to both
+     executables and those recompiled, the packages mounted, the app's
+     Add DLC step switched on for this title. `Z:\Xbox 360 DLC` has no
+     Black Ops folder (Advanced Warfare, Black Ops II, Black Ops III and
+     Modern Warfare 3 are there), so the first step is the owner's own
+     packages and update off the console. Nothing of it was looked at.
+   - **A lowest preset of the title's own settings.** The executables
+     register `sm_enable`, `r_dof_enable`, `fx_marks`, `r_lodScaleRigid`,
+     `r_lodScaleSkinned`, `r_dlightLimit` and `ragdoll_max_simulating`
+     (read out of `default.xex`). To do: which of them the console's build
+     obeys and which are cheat-protected, what each saves on the graphics
+     chip in the main menu's room (46 of 60 on the Flip 2) and in
+     Operation 40's street, then a Lowest entry in the app's presets that
+     sets them through the title's console after each level load.
+   - **Achievements.** The runtime has no code that names an achievement
+     (the executables import no achievement function of their own; the
+     write would be one of the XMsg requests, **not traced**). To do:
+     find the write, keep what is earned in the player's folder with the
+     date, show a line over the game, and list them in the app.

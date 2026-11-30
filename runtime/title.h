@@ -1245,6 +1245,21 @@
 #define T_DVAR_LATCHED                   0x28u
 #define T_DVAR_RESET                     0x38u
 
+// ---- field of view (field_of_view.cpp) ----
+// As the campaign's below, found the same way: cg_fov's pointer is at
+// 82911970, cg_fovScale's at 829116B0 (sub_821D9E70 stores both); cg is
+// [8290E4B8] + client * 0x6AE00, the aim assist's states are at 827CF260.
+#define T_CG_ViewFov           821AD760
+#define T_CG_SetViewFov        821ADB00
+#define T_DATA_CgArray            0x8290E4B8u
+#define T_CG_STRIDE               0x6AE00u
+#define T_CG_ZOOM_SENSITIVITY     0x5CF2Cu
+#define T_AimAssist_FovScale   82166400
+#define T_DATA_AimStates          0x827CF260u
+#define T_AIM_STATE_STRIDE        3760u
+#define T_AIM_STATE_ACTIVE        76u
+#define T_AIM_TURN_RATE_SCALE     172u
+
 // Not derived for this title: the code that reads each of these checks for zero.
 #define T_DATA_DeviceTable        0u
 #define T_DATA_ClientStates       0u
@@ -1356,6 +1371,40 @@
 #define T_DVAR_TYPE_BOOL                      0u
 #define T_DVAR_TYPE_INT                       5u
 #define T_DVAR_VALUE                          0x18u
+
+// ---- field of view (field_of_view.cpp) ----
+// Found from the settings' pointers, which sub_82410938 stores: cg_fov's at
+// 836E1748, cg_fovScale's at 836E154C, cg_fovMin's at 836523C4. cg_fov is
+// the scripts' (the campaign's cinematics walk it) and the disc's build has
+// no menu entry that writes cg_fov_default.
+//   T_CG_ViewFov     (local client): cg_fov, or the weapon's while aiming,
+//                    a turret's or a vehicle's; times cg_fovScale, never
+//                    under cg_fovMin. The one reader of cg_fovScale.
+//   T_CG_SetViewFov  (local client, angle): the one caller of T_CG_ViewFov,
+//                    which it asks when the angle is not above 0. It keeps
+//                    the view's two tangents and, at cg + 0xA9584,
+//                    tan(angle / 2) / tan(cg_fov / 2), the input's
+//                    sensitivity scale; cg is [836E01E8] + client * 0xCE520.
+//   T_AimAssist_FovScale (local client, origin, angles, tan(half the
+//                    width), tan(half the height)): the aim assist's update
+//                    of a client's targets, which begins by keeping
+//                    tan(half the height) * 2.0929 (one over tan(32.5
+//                    degrees) * 0.75) at state + 172, the pad's turn rate
+//                    scale, when the state's byte at + 76 says it is in use.
+//                    The states are at 8275C260, 3760 bytes a client.
+// The level of detail takes tan(half the height) * 2.1187 from the view as
+// drawn (sub_8258B030), so a wider view changes meshes nearer, as a sight's
+// zoom changes them farther: there is no cull zoom to hook.
+#define T_CG_ViewFov           82170B38
+#define T_CG_SetViewFov        82170F78
+#define T_DATA_CgArray            0x836E01E8u
+#define T_CG_STRIDE               0xCE520u
+#define T_CG_ZOOM_SENSITIVITY     0xA9584u
+#define T_AimAssist_FovScale   82137608
+#define T_DATA_AimStates          0x8275C260u
+#define T_AIM_STATE_STRIDE        3760u
+#define T_AIM_STATE_ACTIVE        76u
+#define T_AIM_TURN_RATE_SCALE     172u
 
 // Not derived for this title: the code that reads each of these checks for zero.
 #define T_DATA_DeviceTable        0u
