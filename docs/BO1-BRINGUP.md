@@ -332,6 +332,15 @@ round 1. The Flip 2 was not run again. The Thor was left as found.
   1.26, 1.70, 2.04, 2.22, 2.71, 3.06 degrees). `ctest`:
   `field-of-view-bo1`, `field-of-view-bo1mp`. Down a sight the view is the
   sight's times the same ratio, so a sight magnifies less at a wider view.
+  **Seen on the Retroid Pocket Flip 2** (a debug app of its own with the
+  game code built before this change, the app's Field of view at its 85:
+  the log has `MW2_FOV=85` and `fov: the view is 85 degrees`): the three
+  recorded checks pass, Kino der Toten at 59.3 frames a second over 113 s,
+  Operation 40 at 56.4 over 123 s, Nuketown with six bots at 59.4 over
+  186 s (`flip-fov85-bo1-*-report.txt`, `-game.log`), where the release's
+  table has 59.8, 56.7 and 59.3. Not seen: a level's scripted scenes
+  beyond Operation 40's bar and street at a wider view, the Thor, a player
+  with the pad.
 - **Dead soldiers lie down** (Windows, `devmap cuba`, the three policemen
   killed in the bar; `pc-cuba-bar-corpses-before.png`, `-after.png`). They
   stood where they died in their model's bind pose: the figures taken for
