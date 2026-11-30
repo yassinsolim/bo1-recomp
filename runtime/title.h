@@ -730,6 +730,10 @@
 
 #define MW2_TITLE_NAME  "WaW multiplayer"
 #define T_ENTRY_POINT   0x8238F5B0u          // the XEX header's ENTRY_POINT
+// Its Xbox LIVE lobbies are Call of Duty 4's (kernel/xam.cpp): a Find Match
+// search asked again, and the skill the host reads before it makes the teams
+// ("Making balanced teams" for good without an answer; seen with two copies).
+#define T_IW3_LIVE 1
 
 // The campaign's entries below. Cbuf_AddText, Com_Printf and R_VideoSizes
 // are the campaign's functions instruction for instruction, each matched
@@ -878,6 +882,11 @@
 
 #define MW2_TITLE_NAME  "WaW campaign"
 #define T_ENTRY_POINT   0x82384158u          // the XEX header's ENTRY_POINT
+// Cooperative and Nazi Zombies are this executable's, with Xbox LIVE and
+// System Link menus of their own: it has a network link when an online
+// service started (kernel/net.cpp), and its lobbies are the multiplayer's.
+#define T_COOP_ONLINE 1
+#define T_IW3_LIVE 1
 
 // the engine
 // The function with the most callers (341) that leaves by longjmp; (code,
@@ -973,6 +982,28 @@
 
 #define MW2_TITLE_NAME  "BO1 multiplayer"
 #define T_ENTRY_POINT   0x82536390u          // the XEX header's ENTRY_POINT
+// Signed in to Live it logs on to the publisher's DemonWare lobby before its
+// Xbox LIVE menu, and fetches one archive there, online_mp_<language>.wad,
+// with the playlists in it ("The Call of Duty: Black Ops server is not
+// available at this time" without either): online/demonware.cpp answers both.
+#define T_DW_LOBBY 1
+#define T_DW_WAD "online_mp_"
+#define T_DW_WAD_PLAYLISTS "playlists_mp.info"
+#define T_DW_WAD_CONTRACTS "contracts.info"
+// Its Find Match search passes eight numbers (0x800B, 0x800A, the playlist
+// as 6, 0xC, 0x10000014 and three more properties) where the title has set
+// two of them by the time it lists a lobby, 0xC and 0x10000014: Live's
+// query compared what its servers were told to, and here a listing without
+// a number that is asked for is refused, so two copies in one playlist
+// never found each other. Only those two are compared, and a listing
+// carries both (kernel/xam.cpp); the playlist is not among them, so a
+// search finds a lobby of any playlist and plays what its host chose.
+#define T_SEARCH_COMPARES 0x0000000Cu, 0x10000014u
+// Before it joins a lobby it found it probes the host and reads what the
+// host offers its probes (XNetQosListen; 824ED548 parses it, and without it
+// takes the lobby for unreachable and hosts one of its own): the probe goes
+// to the host itself (kernel/net.cpp).
+#define T_QOS_DATA 1
 
 // the engine
 // The function with the most callers (394) that leaves by longjmp; (code,
@@ -1016,6 +1047,21 @@
 
 #define MW2_TITLE_NAME  "BO1 campaign"
 #define T_ENTRY_POINT   0x824DBDB8u          // the XEX header's ENTRY_POINT
+// Zombies is this executable's, with an Xbox LIVE menu of its own, and it
+// has a network link when an online service started (kernel/net.cpp). It
+// goes online as the multiplayer does (above): the DemonWare logon, then one
+// archive, online_sp_<language>.wad, of which it reads playlists_sp.info and
+// motd-sp-<language>.txt (82480650 compares the names) and has no contracts.
+#define T_COOP_ONLINE 1
+#define T_DW_LOBBY 1
+#define T_DW_WAD "online_sp_"
+#define T_DW_WAD_PLAYLISTS "playlists_sp.info"
+// Its Find Match search passes seven numbers of which it has set one by the
+// time it lists a lobby, 0x10000014 (1138 here, 1038 in the multiplayer, so
+// neither finds the other's lobbies), and it probes a host as the
+// multiplayer does (above).
+#define T_SEARCH_COMPARES 0x10000014u
+#define T_QOS_DATA 1
 
 // the engine
 // The function with the most callers (373) that leaves by longjmp; (code,
@@ -1060,6 +1106,9 @@
 
 #define MW2_TITLE_NAME  "CoD4 multiplayer"
 #define T_ENTRY_POINT   0x82103AC8u          // the XEX header's ENTRY_POINT
+// Its Xbox LIVE lobbies need a Find Match search asked again and the skill
+// read answered (kernel/xam.cpp).
+#define T_IW3_LIVE 1
 
 // The campaign's entries below, each found in this executable by the
 // campaign function's own instructions: the same sequence of opcodes, matched
