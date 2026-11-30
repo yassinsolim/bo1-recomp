@@ -339,10 +339,13 @@ function(field_of_view_title name)
     if(WIN32)
         target_link_options(field-of-view-${name}-test PRIVATE -static)
     endif()
-    add_test(NAME field-of-view-${name} COMMAND field-of-view-${name}-test)
 endfunction()
 field_of_view_title(bo1 MW3_TITLE=1 BO1_TITLE=1)
 field_of_view_title(bo1mp MW3_TITLE=1 BO1_TITLE=1 BO1_TITLE_MP=1)
+# Registered here, not in the function: the workflow's count of add_test lines
+# is of lines, and a function's one line would register two checks.
+add_test(NAME field-of-view-bo1 COMMAND field-of-view-bo1-test)
+add_test(NAME field-of-view-bo1mp COMMAND field-of-view-bo1mp-test)
 
 if(WIN32)
     # The same rule the game is linked with: no C++ runtime beside the
