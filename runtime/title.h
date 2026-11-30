@@ -1127,7 +1127,12 @@
 #define T_MENU_NAME             0u
 #define T_SAFE_AREA_MENU        "first_time_safe_area_adjust"
 #define T_SAFE_AREA_NEXT        "first_time_mature_content_disable_warning"
-#define T_SAFE_AREA_NOT_IN_RUSSIAN 1
+// That language is the dvar loc_language, which sub_82358EE8 registers
+// (Dvar_RegisterInt, sub_823A26B8) and keeps at 83281E7C; an int dvar's
+// value is at +0x18 (+0x10 its type, 5). In Russian the screen is left.
+#define T_DATA_SafeAreaLanguageDvar 0x83281E7Cu
+#define T_DVAR_INT_VALUE        0x18u
+#define T_SAFE_AREA_LANGUAGE_KEPT 13u
 #define T_SAFE_AREA_WHOLE_SCREEN "set safeAreaTweakable_horizontal 1;set safeAreaTweakable_vertical 1;setupviewport"
 
 // Not derived for this title: the code that reads each of these checks for zero.
