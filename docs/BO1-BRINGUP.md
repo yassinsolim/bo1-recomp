@@ -338,9 +338,33 @@ round 1. The Flip 2 was not run again. The Thor was left as found.
   recorded checks pass, Kino der Toten at 59.3 frames a second over 113 s,
   Operation 40 at 56.4 over 123 s, Nuketown with six bots at 59.4 over
   186 s (`flip-fov85-bo1-*-report.txt`, `-game.log`), where the release's
-  table has 59.8, 56.7 and 59.3. Not seen: a level's scripted scenes
-  beyond Operation 40's bar and street at a wider view, the Thor, a player
-  with the pad.
+  table has 59.8, 56.7 and 59.3.
+  **Seen on the AYN Thor** (30 Nov 2026, a debug app of its own, the same
+  three recorded checks at the app's 85 and with `MW2_FOV=100`, all six
+  pass): Operation 40 at 102.6 and 104.5 frames a second, Kino der Toten
+  at 115.7 and 115.8, Nuketown with six bots at 110.3 and 111.9
+  (`thor-fov-operation40-85-over-100.png`, `-zombies-`, `-bots-`).
+  **The campaign's scripted scenes at a wider view** (Windows, `devmap`,
+  each level's opening at 100, some beside 65 or at the app's widest,
+  110; `pc-fov-*-opening-100.png`, `pc-fov-vorkuta-start-65-vs-100.png`,
+  `-kowloon-interrogation-65-vs-110.png`, `-pow-roulette-100-vs-110.png`,
+  `-pentagon-65-vs-110.png`, `-wmd-sr71-65-vs-100.png`): the scenes
+  between missions (the interrogation room, the briefings) are films and
+  do not change; Operation 40's bar, Vorkuta's fight, U.S.D.D.'s
+  aeroplane and car, Numbers' interrogation, Payback's roulette,
+  Revelations' room, S.O.G.'s jeep, Executive Order, Rebirth, Victor
+  Charlie's helicopter, Project Nova, Crash Site, WMD's cockpit (its
+  visor is the same oval at 65) and Redemption's helicopter are wider and
+  whole: no arm ends in the picture, and at 110 the roulette shows the
+  player's own sleeves and chest joined. **One scene is wrong and is
+  open:** The Defector (`hue_city`) leaves the view rolled some fifteen
+  degrees after the swing through the window, for as long as the run
+  lasted, at 100 in three runs of three and never at 65 in three
+  (`pc-fov-hue_city-opening-100.png`). It is the view's own scale that
+  does it (T_CG_ViewFov's hook alone gives it; the turn rate's two
+  factors alone do not), by a path that was not found, so no scene is
+  given the console's view yet. Not seen: the levels past their first
+  two minutes, a player with the pad.
 - **Dead soldiers lie down** (Windows, `devmap cuba`, the three policemen
   killed in the bar; `pc-cuba-bar-corpses-before.png`, `-after.png`). They
   stood where they died in their model's bind pose: the figures taken for
@@ -581,14 +605,56 @@ round 1. The Flip 2 was not run again. The Thor was left as found.
      Black Ops folder (Advanced Warfare, Black Ops II, Black Ops III and
      Modern Warfare 3 are there), so the first step is the owner's own
      packages and update off the console. Nothing of it was looked at.
-   - **A lowest preset of the title's own settings.** The executables
-     register `sm_enable`, `r_dof_enable`, `fx_marks`, `r_lodScaleRigid`,
-     `r_lodScaleSkinned`, `r_dlightLimit` and `ragdoll_max_simulating`
-     (read out of `default.xex`). To do: which of them the console's build
-     obeys and which are cheat-protected, what each saves on the graphics
-     chip in the main menu's room (46 of 60 on the Flip 2) and in
-     Operation 40's street, then a Lowest entry in the app's presets that
-     sets them through the title's console after each level load.
+   - **A lowest preset of the title's own settings: done** (30 Nov 2026).
+     Each of the settings the executables register was given its other
+     value through the title's console on a Retroid Pocket Flip 2 (a debug
+     app of its own, the app's 85 degree view, sun shadows forced on and
+     the scene whole, the Turnip the app carries, a 60 Hz screen), seven
+     seconds off and seven on, twice over, the view standing still; the
+     figures are a second's means of the graphics chip's own time a frame
+     and the renderer's thread's, without the first two seconds after a
+     change. The street is Operation 40's in front of the bar (`devmap
+     cuba`, firing a burst every two and a half seconds); the menu room is
+     the main menu as it comes up, which the title's own console takes the
+     commands in without `devmap`. The room's camera drifts and the phone
+     warmed over the run (23.2 to 25.0 ms with everything on), so a
+     difference under about half a millisecond there, and 0.4 in the
+     street, is noise:
+
+     | Setting, off against on | Street: chip, thread (ms saved) | Menu room: chip, thread (ms saved) | The picture |
+     |---|---|---|---|
+     | `sm_enable 0` | 1.1 of 13.9, 1.2 of 6.3 (2544 draws to 1776) | 4.2 of 23.6, 0.8 of 7.1; 35.7 to 42.7 frames a second | the menu room's table is dark: the lamp over it lights it no more; the dark street shows no difference |
+     | `r_dof_enable 0` | 0.2, 0.0 | 1.5 of 23.2, -0.1; 36.0 to 37.9 frames a second | the screens on the room's far wall are sharp where they were blurred; the street has no blur either way |
+     | `fx_marks 0` | 0.4, 0.2 | -0.4, -0.3 | none seen |
+     | `r_lodScaleRigid 4` | -0.3, -2.1 (slower) | 0.4, 0.5 | none seen |
+     | `r_lodScaleSkinned 4` | 0.0, 0.2 | 0.7, 0.3 | none seen |
+     | `r_dlightLimit 0` | 0.3, 0.1 | -0.2, 0.0 | none seen |
+     | `ragdoll_max_simulating 0` | -0.1, 0.0 | 0.0, 0.6 | none seen (nobody died in view) |
+
+     So two of the seven help and the other five were left out: whether the
+     console's build obeys those five at all was not established, since the
+     log has no answer from the console and no picture changed.
+     The **Lowest** preset of the app (`GraphicsPresets.LOWEST`, Black Ops
+     only: `Title.hasDepthOfFieldSwitch`) is sun shadows Off
+     (`MW2_SHADOWS=0`), depth of field Off (`MW2_DOF=0`, new:
+     `gpu/d3d_hooks.cpp`, `live::SetDepthOfField`, with a row of its own on
+     the Advanced page and in the game's menu) and the 3D scene always
+     smaller (`MW2_SCENE_SHARE=70`), at the frame rate the device keeps. With
+     those three given at the start the menu room ran at 56.9 frames a
+     second with 13.8 ms of the chip a frame where it had 35.7 and 23.6,
+     and the street at 60 with 11.0 ms where it had 13.9 (that second
+     street view stood half behind a pillar, so it is not the same view).
+     Pictures: `flip-lowest-street-on-off.png`,
+     `flip-lowest-menu-room-on-off.png` (each setting on, then off),
+     `flip-lowest-menu-room-preset.png`, `-bar-preset.png`,
+     `-street-preset.png`. `GraphicsPresetsTest` (236 of the app's unit
+     tests pass). **Not seen:** the preset chosen by touch in the app on a
+     phone (both phones were taken by then); the Thor; Kino der Toten and
+     a match. On Windows `MW2_DOF=0` is said at the menu (`depth of field:
+     none` in the log) and Operation 40's bar, loaded after it, has the
+     men behind Woods sharp where they are blurred without it
+     (`pc-dof-operation40-bar-on-vs-MW2_DOF0.png`): a level's load does
+     not put it back.
    - **Achievements.** The runtime has no code that names an achievement
      (the executables import no achievement function of their own; the
      write would be one of the XMsg requests, **not traced**). To do:
