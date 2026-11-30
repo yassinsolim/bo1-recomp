@@ -356,15 +356,26 @@ round 1. The Flip 2 was not run again. The Thor was left as found.
   Charlie's helicopter, Project Nova, Crash Site, WMD's cockpit (its
   visor is the same oval at 65) and Redemption's helicopter are wider and
   whole: no arm ends in the picture, and at 110 the roulette shows the
-  player's own sleeves and chest joined. **One scene is wrong and is
-  open:** The Defector (`hue_city`) leaves the view rolled some fifteen
-  degrees after the swing through the window, for as long as the run
-  lasted, at 100 in three runs of three and never at 65 in three
-  (`pc-fov-hue_city-opening-100.png`). It is the view's own scale that
-  does it (T_CG_ViewFov's hook alone gives it; the turn rate's two
-  factors alone do not), by a path that was not found, so no scene is
-  given the console's view yet. Not seen: the levels past their first
-  two minutes, a player with the pad.
+  player's own sleeves and chest joined. **The Defector (`hue_city`) is
+  whole too**, where an earlier pass took the view for rolled some fifteen
+  degrees after the swing through the window. It is not rolled: the scene
+  hands the player a view that looks 10.7 degrees down, at 65 as at any
+  other angle, and a picture that looks down has its upright lines lean
+  outwards by the tangent of where they are across it times tan(10.7
+  degrees), which is 9 degrees at the edge of the console's picture, 17
+  at the edge of 100 and 20 at the edge of 110, and nothing in the
+  middle. Measured in two runs at 65, four at 100 and four at 110, each
+  with the view the title keeps (cg's angles, and the axes at cg + 0x8C130
+  that `sub_821CFA58` makes from them) logged after the scene: player
+  angles (10.7, -150.9, 0.0) in every run but one at 110 (-151.0), the
+  left axis with no height, a roll of 0.00 degrees; and the
+  middle of each wider frame, enlarged by the two tangents' ratio, lies on
+  the 65 frame turned by 0 degrees of the 41 tried from -20 to 20
+  (`pc-fov-hue_city-after-breach-65-100-110-same-view.png`). The stick
+  brought the view level at 100 and at 110 and the door, the shelves and
+  the pipes stood upright
+  (`pc-fov-hue_city-after-breach-100-110-levelled.png`). Not seen: the
+  levels past their first two minutes, a player with the pad.
 - **Dead soldiers lie down** (Windows, `devmap cuba`, the three policemen
   killed in the bar; `pc-cuba-bar-corpses-before.png`, `-after.png`). They
   stood where they died in their model's bind pose: the figures taken for
