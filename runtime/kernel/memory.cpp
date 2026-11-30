@@ -148,7 +148,12 @@ PPC_FUNC(__imp__NtAllocateVirtualMemory)
     // MW2_RESERVE_GUARD=4096 guards and reserves at 4 KB whatever the title.
     const bool guarded = Guarding();
     const uint32_t granularity = guarded && diag::Number("MW2_RESERVE_GUARD") == 0x1000 ? 0x1000 : kGranularity;
+#if defined(BO1_TITLE)
+    // Below 0x80000000, as the console's is (guest_memory.h).
+    uint32_t addr = kernel::AllocateVirtual(guarded ? size + kGuardBytes : size, granularity);
+#else
     uint32_t addr = kernel::AllocateGuest(guarded ? size + kGuardBytes : size, granularity);
+#endif
     if (!addr) { LOGW("NtAllocateVirtualMemory: out of guest heap (%u bytes)", size); ctx.r3.u64 = X_STATUS_NO_MEMORY; return; }
     if (guarded) { CheckGuards(); GuardReservation(addr, size, type, uint32_t(ctx.lr)); }
 
@@ -166,7 +171,11 @@ PPC_FUNC(__imp__NtFreeVirtualMemory)
     auto* sizePtr = GuestPtr<be32>(ctx.r4.u32);
     if (!(ctx.r5.u32 & X_MEM_RELEASE)) { ctx.r3.u64 = X_STATUS_SUCCESS; return; }
     if (Guarding()) { CheckGuards(); GuardRelease(*basePtr); }
+#if defined(BO1_TITLE)
+    ctx.r3.u64 = kernel::FreeVirtual(*basePtr) ? X_STATUS_SUCCESS : X_STATUS_INVALID_PARAMETER;
+#else
     ctx.r3.u64 = kernel::FreeGuest(*basePtr) ? X_STATUS_SUCCESS : X_STATUS_INVALID_PARAMETER;
+#endif
 }
 
 PPC_FUNC(__imp__NtQueryVirtualMemory)
@@ -175,10 +184,17 @@ PPC_FUNC(__imp__NtQueryVirtualMemory)
     auto* info = GuestPtr<be32>(ctx.r4.u32);
     if (info)
     {
+#if defined(BO1_TITLE)
+        info[0] = guest::kVirtualBase;                    // BaseAddress
+        info[1] = guest::kVirtualBase;                    // AllocationBase
+        info[2] = 0x04;                                   // AllocationProtect = PAGE_READWRITE
+        info[3] = guest::kVirtualEnd - guest::kVirtualBase; // RegionSize
+#else
         info[0] = guest::kHeapBase;                       // BaseAddress
         info[1] = guest::kHeapBase;                       // AllocationBase
         info[2] = 0x04;                                   // AllocationProtect = PAGE_READWRITE
         info[3] = guest::kHeapEnd - guest::kHeapBase;      // RegionSize
+#endif
         info[4] = 0x1000;                                 // State = MEM_COMMIT
         info[5] = 0x04;                                   // Protect
         info[6] = 0x20000;                                // Type = MEM_PRIVATE

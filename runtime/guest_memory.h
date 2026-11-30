@@ -46,6 +46,20 @@ namespace guest
     inline constexpr uint32_t kPhysicalEnd   = 0xC0000000u;
     inline constexpr uint32_t kApertureBase  = 0xC0000000u;   // the same memory again
 
+#if defined(BO1_TITLE)
+    // Black Ops' virtual memory (NtAllocateVirtualMemory) is where the
+    // console has it, below 0x80000000, and not in the general heap: the
+    // title keeps a ragdoll's body, a pointer into such memory, as its
+    // "handle" and asks whether there is one with a signed "handle > 0" (five
+    // places, the pose's controllers sub_821AB308 among them). With the body
+    // in the general heap the answer was no, the ragdoll never wrote the
+    // skeleton, and a dead soldier stood in his model's bind pose
+    // (docs/BO1-BRINGUP.md). The other titles keep the heap they were tested
+    // with.
+    inline constexpr uint32_t kVirtualBase   = 0x40000000u;
+    inline constexpr uint32_t kVirtualEnd    = 0x60000000u;
+#endif
+
     // Reserves the 4 GiB space and commits the regions above.
     uint8_t* Initialise();
     uint8_t* Base();

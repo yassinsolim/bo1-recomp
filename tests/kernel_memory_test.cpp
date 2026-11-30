@@ -135,8 +135,13 @@ namespace
         __imp__NtQueryVirtualMemory(ctx, guest::Base());
         assert(uint32_t(ctx.r3.u64) == X_STATUS_SUCCESS);
         auto* info = GuestPtr<be32>(kInfo);
+#if defined(BO1_TITLE)
+        assert(uint32_t(info[0]) == guest::kVirtualBase && uint32_t(info[1]) == guest::kVirtualBase);
+        assert(uint32_t(info[3]) == guest::kVirtualEnd - guest::kVirtualBase);
+#else
         assert(uint32_t(info[0]) == guest::kHeapBase && uint32_t(info[1]) == guest::kHeapBase);
         assert(uint32_t(info[3]) == guest::kHeapEnd - guest::kHeapBase);
+#endif
         assert(uint32_t(info[4]) == 0x1000);   // MEM_COMMIT
         assert(uint32_t(info[2]) == 0x04 && uint32_t(info[5]) == 0x04);   // PAGE_READWRITE
 
