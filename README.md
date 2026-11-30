@@ -151,8 +151,14 @@ This is a first release. What has **not** been shown:
   its own opening scene. A bots match loads at once.
 - **A level started over an existing save asks "Save Device Selected"**:
   choose Retry Save.
-- **No Xbox LIVE, no title update, no map packs or later Zombies maps.**
-  Online play between two devices was not tried.
+- **No title update, no map packs or later Zombies maps.**
+- **Online play was seen with one phone.** With the network set to a relay
+  (**Settings**, **Network**, **Online**), an AYN Thor and a PC met by Find
+  Match in a Team Deathmatch and in Zombies on Kino der Toten, as two PC
+  copies did. Two phones were not tried and no match was played to its end.
+  Find Match joins a lobby of any playlist: you play what its host chose.
+  With no network, Xbox LIVE's entries say why they cannot go online
+  ([docs/multiplayer.md](docs/multiplayer.md#black-ops-online-29-november-2026)).
 - **No performance reports** from this game yet, opt-in or otherwise.
 - **Only two devices have run it.** Anything that is not a Snapdragon with an
   Adreno GPU may not start at all.
