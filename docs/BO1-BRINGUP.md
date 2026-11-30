@@ -491,7 +491,9 @@ round 1. The Flip 2 was not run again. The Thor was left as found.
    translators.
 3. Zombies from the main menu's own entry; Dead Ops Arcade past its first
    round; a perk bought.
-4. Xbox LIVE's menu (a profile on Live, `MW2_LIVE`), two machines on System
-   Link, hosting from the title's own menus with bots.
+4. Online, Find Match plays a Team Deathmatch and Zombies through a relay
+   ([multiplayer.md](multiplayer.md#black-ops-online-29-november-2026)).
+   Open: a search that keeps to its playlist, private matches, two machines
+   on System Link, hosting from the title's own menus with bots.
 5. `T_R_VideoSizes` (this engine keeps the sizes in a global, 16-bit) for the
    phones' frame sizes; Bink's three; the title update and the downloads.
