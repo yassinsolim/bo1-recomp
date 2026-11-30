@@ -89,7 +89,7 @@ namespace
         Result b = Allocate(0, 0x2001, MEM_COMMIT | MEM_RESERVE);
         assert(b.status == X_STATUS_SUCCESS && b.size == 0x3000);
         assert(b.base >= a.base + a.size || b.base + b.size <= a.base);   // never overlap
-#ifdef BO3_TITLE
+#if defined(BO3_TITLE) || defined(BO1_TITLE)
         // Black Ops III's are at multiples of 64 KB, as the console makes them:
         // its console library's heap writes past a reservation's end otherwise.
         assert(a.base % 0x10000 == 0 && b.base % 0x10000 == 0);
