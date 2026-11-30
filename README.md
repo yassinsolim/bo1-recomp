@@ -173,7 +173,10 @@ everything", on by default); what you earn yourself is kept
 ## Graphics settings and touch controls
 
 **Settings → Graphics** has the same five presets as the other ports
-(Automatic, Battery saver, Balanced, Best looking, Custom) and an
+(Automatic, Battery saver, Balanced, Best looking, Custom), a sixth of its
+own, **Lowest** (no sun shadows, no depth of field, a smaller 3D scene: for
+a device the others are too much for; the main menu's room is darker under
+it, since the lamp over its table goes with its shadow), and an
 **Advanced…** page; in a game, **Menu → Graphics** has the same. No
 controller is needed: the stick at the bottom left moves, dragging on the
 right half of the screen looks, and **Menu → Edit controls** moves, resizes
