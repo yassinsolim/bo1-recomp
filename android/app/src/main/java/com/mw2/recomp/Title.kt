@@ -138,7 +138,7 @@ enum class Title(val library: String, val executable: String) {
          * network the multiplayer is (GameActivity, MW2_NETWORK).
          */
         val coopOnline: Boolean = isWaw
-        val coopOnline: Boolean = false
+        val coopOnline: Boolean = isBo1
 
         /**
          * Detail at distance (MW2_LOD_BIAS): the hook is in Modern Warfare
