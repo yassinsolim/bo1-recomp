@@ -108,7 +108,7 @@ class GameActivity : AppCompatActivity(), NativeListener {
      * it passes with cg_fov (tools/visualqa, aw-campaign).
      */
     private val fovIsRuntimes: Boolean
-        get() = isMw3Multiplayer || (Title.isAw && isMultiplayer)
+        get() = isMw3Multiplayer || (Title.isAw && isMultiplayer) || Title.isBo1
 
     /** What the other title left for this run (RunRequest), as hexadecimal. */
     private var launchData = ""
