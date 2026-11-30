@@ -21,6 +21,11 @@ namespace
 
     kernel::Heap g_heap{ "virtual", guest::kHeapBase, guest::kHeapEnd };
     kernel::Heap g_phys{ "physical", guest::kPhysicalBase, guest::kPhysicalEnd };
+#if defined(BO1_TITLE)
+    // Black Ops' virtual allocations, below 0x80000000 as on the console
+    // (guest_memory.h). Committed as they are handed out.
+    kernel::Heap g_virtual{ "user", guest::kVirtualBase, guest::kVirtualEnd };
+#endif
 
     // Whether something live in this arena covers `va`. FromPhysical needs
     // this to tell two arenas apart that answer to the same physical
@@ -309,12 +314,24 @@ uint32_t kernel::AllocateGuest(uint32_t size, uint32_t alignment) { return g_hea
 uint32_t kernel::AllocatePhysical(uint32_t size, uint32_t alignment) { return g_phys.Alloc(size, alignment); }
 bool     kernel::FreeGuest(uint32_t address) { return g_heap.Free(address); }
 bool     kernel::FreePhysical(uint32_t address) { return g_phys.Free(address); }
+#if defined(BO1_TITLE)
+uint32_t kernel::AllocateVirtual(uint32_t size, uint32_t alignment)
+{
+    const uint32_t address = g_virtual.Alloc(size, alignment);
+    if (address && !guest::Commit(address, size)) { g_virtual.Free(address); return 0; }
+    return address;
+}
+bool kernel::FreeVirtual(uint32_t address) { return g_virtual.Free(address); }
+#endif
 
 void kernel::ReportMemory()
 {
     if constexpr (!diag::kOn) return;
     g_heap.Report();
     g_phys.Report();
+#if defined(BO1_TITLE)
+    g_virtual.Report();
+#endif
     if (g_physicalCorrected)
         LOGI("memory: %llu physical addresses resolved to the virtual heap that the high"
              " water mark alone would have sent to the physical arena",

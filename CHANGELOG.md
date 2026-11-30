@@ -148,6 +148,14 @@ All notable changes to the Modern Warfare 2 Android native recompilation project
   progress on the setup's screen; the dirty-disc message says when an image
   was found identical, as the image is then not the cause
   ([android.md](docs/android.md#a-disc-read-error-dirty-disc)).
+- **Black Ops: dead soldiers lie down instead of standing in their bind
+  pose.** The title asks whether a pose has a ragdoll with a signed
+  "handle > 0", and the handle is the ragdoll body's address, in memory
+  from `NtAllocateVirtualMemory`: below 0x80000000 on the console, in the
+  general heap above it here, so the ragdoll never posed the skeleton.
+  Black Ops' virtual memory is now at 0x40000000, as the console's is; the
+  other titles keep their heap
+  ([docs/BO1-BRINGUP.md](docs/BO1-BRINGUP.md)).
 - **Rumble on the phone's vibrator follows the shot and holds through
   sustained fire (C0031).** The title sets the motors every frame. The app
   started a new 160 ms vibration for every change (24 for one M4 shot in
