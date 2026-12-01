@@ -27,7 +27,6 @@ object BuildOnline {
      * Only the published app has its game code built elsewhere, and a repository that says how.
      * Not Advanced Warfare's or Black Ops III's: setup/recomp-builder does not build those games.
      */
-    val offered: Boolean = GameLibrary.separate && BuildConfig.UPDATE_REPO.endsWith("-recomp") && !Title.isAw && !Title.isWaw && !Title.isBo3
     val offered: Boolean = GameLibrary.separate && BuildConfig.UPDATE_REPO.endsWith("-recomp") && !Title.isAw && !Title.isBo1 && !Title.isBo3
 
     /** mw3, mw2 or cod4: what the build calls the game, from the repository the app is published in. */

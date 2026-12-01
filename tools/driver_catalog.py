@@ -40,7 +40,6 @@ SCHEMA = 1
 KINDS = {"turnip", "qualcomm", "panvk"}
 VENDORS = {"adreno", "mali", "xclipse", "powervr"}
 RESULTS = {"good", "broken"}
-GAMES = {"*", "mw3", "mw2", "cod4", "aw", "bo3", "waw"}
 GAMES = {"*", "mw3", "mw2", "cod4", "aw", "bo3", "bo1"}
 # What the app takes a URL from (DriverCatalog.kt, allowedUrl): release assets
 # of GitHub repositories, over HTTPS.

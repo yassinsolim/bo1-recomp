@@ -1,15 +1,3 @@
-// World at War's Nazi Zombies from the launcher (MW2_CONTENT_LEVEL, as the
-// launcher names a map pack's level for Modern Warfare 3).
-//
-// The disc's menus offer Nacht der Untoten at the end of Mission Select, and
-// only once the campaign is finished: the list shows the missions up to the
-// profile's mis_01, and the zombies' entry from mis_01_unlock (15) on. The
-// entry itself does `devmap nazi_zombie_prototype`, and so does this, once
-// the title has started: the cue is the last command its start-up queues,
-// `splitscreencontrols`, after the common and the menus' fastfiles are loaded
-// and the profile is read (MW2_TRACE_CBUF shows the order). The profile's
-// progress is left as it is.
-//
 // Black Ops' Kino der Toten from the launcher (MW2_CONTENT_LEVEL, as the launcher
 // names a map pack's level for Modern Warfare 3): a level of the campaign's
 // executable, started by `devmap zombie_theater` at this title's cue (kCue below).
@@ -25,12 +13,10 @@
 #include <cstring>
 #include <string>
 
-#if defined(WAW_TITLE) && !defined(WAW_TITLE_MP)
 #if defined(BO1_TITLE) && !defined(BO1_TITLE_MP)
 
 namespace
 {
-    constexpr char kCue[] = "splitscreencontrols";
     // The main menu's own opening, the first command after the start-up's
     // configuration files and movies.
     constexpr char kCue[] = "cmd mlvl open main";

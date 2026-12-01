@@ -348,7 +348,7 @@ All notable changes to the Modern Warfare 2 Android native recompilation project
   only while the pad points neither up nor down, hat, stick or keys
   (`MenuPushTest`).
 - **A game played from its .iso file no longer loses the file and restarts
-  itself without end.** On the owner's AYN Thor, World at War 0.1.1-test kept
+  itself without end.** On the owner's AYN Thor, a test build kept
   opening and closing. Its runs had no `MW2_DISC_IMAGE` and no `disc image:`
   line, so D:\ was the game folder of two executables. Each run ended
   "Could not find zone 'D:\code_post_gfx.ff'", started itself again to show
@@ -464,7 +464,7 @@ All notable changes to the Modern Warfare 2 Android native recompilation project
   either way; `translate-shader --finite-position`, and the `vertex` variant of
   `tools/malioc_shaders.py`, give a Mali's module). Every other GPU gets the
   modules it had, word for word: every captured vertex shader of Modern
-  Warfare 2, Call of Duty 4, Advanced Warfare, Black Ops III and World at War
+  Warfare 2, Call of Duty 4, Advanced Warfare and Black Ops III
   translates to the same SPIR-V as before with the option off
   (`vertex-position` test for the option itself). Nobody here has a
   Mali-G610: what was checked is the module and PC runs with the option forced
@@ -700,9 +700,6 @@ All notable changes to the Modern Warfare 2 Android native recompilation project
   built before the change presented 31 to 33 frames a second in its menus
   behind another window, and 60 once the same request was made for that
   process from outside (two runs each way).
-- **World at War's multiplayer lost the match it hosted with no network**
-  (`EXE_LOSTCONNECTION`): its link reads as up, as Call of Duty 4's does
-  (`runtime/kernel/net.cpp`).
 - **Black Ops: the screen no longer goes black at a hit (private).** The
   title halves a picture by resolving a surface drawn with one sample a
   pixel as a multisampled one (4x at half the pitch): the graded scene, for

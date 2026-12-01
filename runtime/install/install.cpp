@@ -57,7 +57,6 @@ namespace
 #if defined(BO3_TITLE_ZM)
     constexpr const char* kXex = "default_zm.xex";
     constexpr const char* kSha256 = MW2_XEX_SHA256_MP;
-#elif defined(MW2_TITLE_MP) || defined(MW3_TITLE_MP) || defined(COD4_TITLE_MP) || defined(AW_TITLE_MP) || defined(WAW_TITLE_MP)
 #elif defined(MW2_TITLE_MP) || defined(MW3_TITLE_MP) || defined(COD4_TITLE_MP) || defined(AW_TITLE_MP) || defined(BO1_TITLE_MP)
     constexpr const char* kXex = "default_mp.xex";
     constexpr const char* kSha256 = MW2_XEX_SHA256_MP;
@@ -254,9 +253,6 @@ namespace
 #elif defined(COD4_TITLE)
     constexpr uint32_t kTitleId = 0x415607E6;
     constexpr const char* kTitleName = "Call of Duty 4: Modern Warfare";
-#elif defined(WAW_TITLE)
-    constexpr uint32_t kTitleId = 0x4156081C;
-    constexpr const char* kTitleName = "Call of Duty: World at War";
 #elif defined(BO1_TITLE)
     constexpr uint32_t kTitleId = 0x41560855;
     constexpr const char* kTitleName = "Call of Duty: Black Ops";
@@ -284,7 +280,6 @@ namespace
     // neither checked nor copied.
     constexpr bool kEveryTitleNeeded = false;
     constexpr Title kTitles[] = {
-#if defined(MW3_TITLE_MP) || defined(COD4_TITLE_MP) || defined(AW_TITLE_MP) || defined(WAW_TITLE_MP)
 #if defined(MW3_TITLE_MP) || defined(COD4_TITLE_MP) || defined(AW_TITLE_MP) || defined(BO1_TITLE_MP)
         { "default_mp.xex", MW2_XEX_SHA256_MP, MW2_DISC_SHA256_MP },
 #else
@@ -1164,7 +1159,6 @@ bool install::CompileShaders(const std::string& device, const std::string& why)
         return false;
     }
     LOGI("shaders: %s The launcher compiles them for device %s, then starts the game.", why.c_str(), device.c_str());
-#if defined(MW2_TITLE_MP) || defined(MW3_TITLE_MP) || defined(COD4_TITLE_MP) || defined(AW_TITLE_MP) || defined(WAW_TITLE_MP)
 #if defined(MW2_TITLE_MP) || defined(MW3_TITLE_MP) || defined(COD4_TITLE_MP) || defined(AW_TITLE_MP) || defined(BO1_TITLE_MP)
     const char* title = "multiplayer";
 #else
