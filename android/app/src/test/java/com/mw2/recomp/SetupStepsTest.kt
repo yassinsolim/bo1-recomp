@@ -52,4 +52,12 @@ class SetupStepsTest {
         if (BuildConfig.APPLICATION_ID.startsWith("com.bo1.")) assertEquals(false, Dlc.offered)
     }
 
+    // World at War's packs need its title update, which the port does not run (docs/WAW-BRINGUP.md).
+    @Test
+    fun worldAtWarTakesNoPacksAndHasTwoSteps() {
+        if (!BuildConfig.APPLICATION_ID.startsWith("com.waw.")) return
+        assertEquals(false, Dlc.offered)
+        assertEquals(2, Setup.STEPS)
+        assertEquals(2, Setup.number(Setup.Step.DONE))
+    }
 }

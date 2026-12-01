@@ -23,7 +23,7 @@
 #      Android: a package of its own with no screen, out/<game>-game.apk;
 #   5. downloads the published app, and installs both on a phone connected
 #      over USB, if asked (docs/game-library.md).
-# Everything it makes is in the git-ignored out/, mw3/ (mw2/, cod4/, aw/), ppc_*/
+# Everything it makes is in the git-ignored out/, mw3/ (mw2/, cod4/, aw/, waw/), ppc_*/
 # and XenonRecomp/ folders: it contains code made from your copy of the game
 # and is for your own devices only. Never upload or share it.
 # Re-runnable: finished steps are skipped. The Windows game is built by
@@ -210,6 +210,9 @@ case "$GAME" in
     cod4) GAME_NAME='Call of Duty 4: Modern Warfare'; GUIDE=docs/COD4-BRINGUP.md
          T_sp=(cod4 cod4 'campaign' default ppc_cod4 COD4.toml cod4_switch_tables.toml 76 181 9)
          T_mp=(cod4mp cod4mp 'multiplayer' default_mp ppc_cod4_mp COD4MP.toml cod4mp_switch_tables.toml 77 179 9) ;;
+    waw) GAME_NAME='Call of Duty: World at War'; GUIDE=docs/WAW-BRINGUP.md
+         T_sp=(waw waw 'campaign and Nazi Zombies' default ppc_waw WAW.toml waw_switch_tables.toml 90 265 0)
+         T_mp=(wawmp wawmp 'multiplayer' default_mp ppc_waw_mp WAWMP.toml wawmp_switch_tables.toml 86 244 0) ;;
     bo1) GAME_NAME='Call of Duty: Black Ops'; GUIDE=docs/BO1-BRINGUP.md
          T_sp=(bo1 bo1 'campaign and Zombies' default ppc_bo1 BO1.toml bo1_switch_tables.toml 116 190 8)
          T_mp=(bo1mp bo1mp 'multiplayer' default_mp ppc_bo1_mp BO1MP.toml bo1mp_switch_tables.toml 125 207 8) ;;
@@ -266,6 +269,7 @@ check_xex() {
     local rel=$T_DIR/$T_XEX.xex sha want
     case "$GAME" in
         cod4) (cd "$REPO" && python3 tools/check_cod4_xex.py "$rel") ;;
+        waw)  (cd "$REPO" && python3 tools/check_waw_xex.py "$rel") ;;
         bo1)  (cd "$REPO" && python3 tools/check_bo1_xex.py "$rel") ;;
         aw)   (cd "$REPO" && python3 tools/check_aw_xex.py "$rel") ;;
         mw3)  (cd "$REPO" && python3 tools/check_mw3_xex.py "$rel") ;;

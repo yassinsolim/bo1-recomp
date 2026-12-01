@@ -1234,6 +1234,7 @@ class MainActivity : AppCompatActivity() {
                         Title.isBo3 -> "bo3-recomp"
                         Title.isCod4 -> "cod4-recomp"
                         Title.isAw -> "aw-recomp"
+                        Title.isWaw -> "waw-recomp"
                         Title.isBo1 -> "bo1-recomp"
                         Title.both -> "mw2-recomp"
                         isMp() -> "multiplayer"

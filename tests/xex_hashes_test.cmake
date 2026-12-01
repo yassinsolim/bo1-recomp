@@ -87,6 +87,7 @@ capture(mw2_mp "${cmake}" "set\\(MW2_XEX_SHA256_MP \"([0-9a-f]+)\"\\)" "CMakeLis
 foreach(entry
         "mw2|default.xex|${mw2_sp}" "mw2mp|default_mp.xex|${mw2_mp}"
         "cod4|default.xex|${cod4_sp}" "cod4mp|default_mp.xex|${cod4_mp}"
+        "waw|default.xex|${waw_sp}" "wawmp|default_mp.xex|${waw_mp}"
         "bo1|default.xex|${bo1_sp}" "bo1mp|default_mp.xex|${bo1_mp}"
         "aw|default.xex|${aw_sp}" "awmp|default_mp.xex|${aw_mp}")
     string(REPLACE "|" ";" parts "${entry}")

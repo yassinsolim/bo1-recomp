@@ -253,6 +253,9 @@ namespace
 #elif defined(COD4_TITLE)
     constexpr uint32_t kTitleId = 0x415607E6;
     constexpr const char* kTitleName = "Call of Duty 4: Modern Warfare";
+#elif defined(WAW_TITLE)
+    constexpr uint32_t kTitleId = 0x4156081C;
+    constexpr const char* kTitleName = "Call of Duty: World at War";
 #elif defined(BO1_TITLE)
     constexpr uint32_t kTitleId = 0x41560855;
     constexpr const char* kTitleName = "Call of Duty: Black Ops";

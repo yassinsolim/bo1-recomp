@@ -21,6 +21,7 @@ DISC_IMAGES = {
     "mw3": ["mw3.iso", "Call of Duty - Modern Warfare 3.iso"],
     "cod4": ["Call of Duty 4 - Modern Warfare (USA, Europe).iso", "cod4.iso"],
     "aw": ["Call of Duty - Advanced Warfare (USA, Europe) (En,Fr,De,Es,It,Pl,Ru) (Game Disc).iso", "aw.iso"],
+    "waw": ["Call of Duty - World at War (USA, Europe).iso", "waw.iso"],
     "bo1": ["Call of Duty - Black Ops (USA, Europe).iso", "bo1.iso"],
 }
 
@@ -32,6 +33,9 @@ DISC_IMAGES = {
 # and the game is played from the Game Disc's image like the others.
 TEST_FILES = {
     "aw": "/sdcard/Download/visualqa-aw",
+    # World at War has no owner's app to read: its two executables (`waw/tu0/default.xex`,
+    # `default_mp.xex` of a set-up checkout) are pushed here once.
+    "waw": "/sdcard/Download/visualqa-waw",
     # Black Ops has no owner's app to read: the folder has its two executables
     # (`bo1/tu0/default.xex`, `default_mp.xex` of a set-up checkout) and no packages.
     "bo1": "/sdcard/Download/visualqa-bo1",
@@ -163,6 +167,16 @@ SUITE = [
              "20:down:0.07,22:down:0.07,24:a,38:down:0.07,40:a,54:a,100:a,106:a,112:a", 125,
              "Advanced Warfare, Solar in a private match, empty, the sun's shadows on", options={"MW2_SHADOWS": "1"},
              rest=12.0),
+    # Semper Fi opens with two and a half minutes the player is tied up for (the briefing, the camp,
+    # the rescue): the walk and the fight begin where the pad is given back.
+    Scenario("waw-campaign", "waw", "CAMPAIGN", 240, "34:devmap mak;176:god",
+             "8:start,12:a,16:start,20:start,24:start", 178,
+             "World at War, Semper Fi: the village after the rescue", combat_from=178),
+    Scenario("waw-zombies", "waw", "CAMPAIGN", 180, "34:devmap nazi_zombie_prototype;80:god",
+             "8:start,12:a,16:start,20:start,24:start", 86,
+             "World at War, Nazi Zombies, Nacht der Untoten: the first rounds", combat_from=86),
+    Scenario("waw-bots", "waw", "MULTIPLAYER", 170, _LOCAL_MATCH + "mp_dome" + _BOTS_JOIN, _INTO_MATCH, _MATCH_PLAY,
+             "World at War, Dome: empty, then six bots", combat_from=_MATCH_FIGHT),
     # Black Ops. The Start presses skip the game's opening movie, a minute long with sound, as a player
     # would: the times after them are counted from a start without it. Operation 40 opens on its
     # briefing and the bar, and the fight in the street follows: the A presses are the first run's

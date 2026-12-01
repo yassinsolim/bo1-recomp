@@ -59,6 +59,7 @@ val mpInstance = (findProperty("mpInstance") as String?)?.toIntOrNull()?.coerceI
 val mw3mpLibraries = layout.buildDirectory.dir("mw3mp-jni").get().asFile
 val mw2mpLibraries = layout.buildDirectory.dir("mw2mp-jni").get().asFile
 val cod4mpLibraries = layout.buildDirectory.dir("cod4mp-jni").get().asFile
+val wawmpLibraries = layout.buildDirectory.dir("wawmp-jni").get().asFile
 val bo1mpLibraries = layout.buildDirectory.dir("bo1mp-jni").get().asFile
 val awmpLibraries = layout.buildDirectory.dir("awmp-jni").get().asFile
 val bo3zmLibraries = layout.buildDirectory.dir("bo3zm-jni").get().asFile
@@ -76,6 +77,7 @@ val appSuffix = (findProperty("appSuffix") as String?).orEmpty()
 val mw3ApplicationId = "com.mw3.recomp$appSuffix"
 val mw2ApplicationId = "com.mw2.recomp$appSuffix"
 val cod4ApplicationId = "com.cod4.recomp$appSuffix"
+val wawApplicationId = "com.waw.recomp$appSuffix"
 val bo1ApplicationId = "com.bo1.recomp$appSuffix"
 val awApplicationId = "com.aw.recomp$appSuffix"
 val bo3ApplicationId = "com.bo3.recomp$appSuffix"
@@ -394,6 +396,34 @@ android {
                 }
             }
         }
+        // Call of Duty: World at War, the same shape: the campaign's library
+        // with Nazi Zombies (libwaw.so) and the multiplayer's (libwawmp.so),
+        // without the recompiled code, which is in the player's own game
+        // package (com.waw.recomp.game). The disc's version only
+        // (docs/WAW-BRINGUP.md).
+        create("waw") {
+            dimension = "title"
+            applicationId = wawApplicationId
+            names("WaW", "CoD: World at War")
+            // Its own repository's releases carry this app, without the
+            // recompiled code (.github/workflows/android-release-waw.yml).
+            buildConfigField("String", "UPDATE_REPO", "\"yassinsolim/waw-recomp\"")
+            if (gameSplit) buildConfigField("String", "GAME_PACKAGE", "\"$wawApplicationId.game\"")
+            manifestPlaceholders["gamePackage"] = "$wawApplicationId.game"
+            buildConfigField("String", "LIBRARY_SP", "\"waw\"")
+            buildConfigField("String", "LIBRARY_MP", "\"wawmp\"")
+            externalNativeBuild {
+                cmake {
+                    arguments += listOf(
+                        "-DMW2_TITLE=waw", "-DMW3_RECOMP_ONLY=ON", "-DMW3_LINK_PROBE=ON",
+                        "-DMW2_ONLINE=none", "-DMW2_BOTH_TITLES=ON",
+                        "-DMW2_MP_LIBRARY_DIRECTORY=${File(wawmpLibraries, "arm64-v8a").invariantSeparatorsPath}",
+                    )
+                    if (gameSplit) arguments += listOf("-DMW2_SPLIT=runtime")
+                    setting("MW2_LTO")?.let { arguments += listOf("-DMW2_LTO=$it") }
+                }
+            }
+        }
         // Call of Duty: Black Ops, the same shape: the campaign's library with
         // Zombies (libbo1.so) and the multiplayer's (libbo1mp.so), without the
         // recompiled code, which is in the player's own game package
@@ -563,6 +593,9 @@ android {
         }
         getByName("cod4") {
             jniLibs.srcDir(cod4mpLibraries)
+        }
+        getByName("waw") {
+            jniLibs.srcDir(wawmpLibraries)
         }
         getByName("bo1") {
             jniLibs.srcDir(bo1mpLibraries)
@@ -769,6 +802,16 @@ val kitGames = mapOf(
         ),
         // The two instructions the configuration replaces by calls (CMakeLists.txt).
         listOf("runtime/recomp/ppc_extra_instructions.cpp"),
+        inTextTables = true,
+    ),
+    "waw" to KitGame(
+        "waw/tu0",
+        listOf(
+            KitTitle("waw", "default.xex", listOf("a2ab3112c97c6e41203e557cef8f30fe4e58aeee3dc77e6804a7426013a53954"),
+                "WAW.toml", "waw_switch_tables.toml", "ppc_waw", listOf("WAW_TITLE=1", "MW3_TITLE=1"), versions = listOf(8)),
+            KitTitle("wawmp", "default_mp.xex", listOf("d0559721e86aabb9ca38720504719d36b4873827960a7efb0e87cc562d6abce9"),
+                "WAWMP.toml", "wawmp_switch_tables.toml", "ppc_waw_mp", listOf("WAW_TITLE=1", "WAW_TITLE_MP=1", "MW3_TITLE=1"), versions = listOf(8)),
+        ),
         inTextTables = true,
     ),
     "bo1" to KitGame(

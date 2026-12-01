@@ -210,6 +210,7 @@ $AnalyseExe = Join-Path $Xenon 'build\XenonAnalyse\XenonAnalyse.exe'
 $Mw2 = $Game -eq 'mw2'
 $Cod4 = $Game -eq 'cod4'
 $Aw = $Game -eq 'aw'
+$Waw = $Game -eq 'waw'
 $Bo1 = $Game -eq 'bo1'
 $GameName = if ($Mw2) { 'Modern Warfare 2' } elseif ($Cod4) { 'Call of Duty 4: Modern Warfare' } elseif ($Aw) { 'Call of Duty: Advanced Warfare' } elseif ($Bo1) { 'Call of Duty: Black Ops' } else { 'Modern Warfare 3' }
 $Disc = "$Game/tu0"
@@ -229,6 +230,12 @@ $Titles = if ($Mw2) { @{
             Tables = 'cod4_switch_tables.toml'; Files = 76; Jump = 181; Stepped = 9 }
     mp = @{ Name = 'cod4mp'; Lib = 'cod4mp'; Label = 'multiplayer'; Xex = 'default_mp'; Ppc = 'ppc_cod4_mp'; Toml = 'COD4MP.toml'
             Tables = 'cod4mp_switch_tables.toml'; Files = 77; Jump = 179; Stepped = 9 }
+} } elseif ($Waw) { @{
+    # The recompiler knows every instruction of these two (docs/WAW-BRINGUP.md).
+    sp = @{ Name = 'waw'; Lib = 'waw'; Label = 'campaign and Nazi Zombies'; Xex = 'default'; Ppc = 'ppc_waw'; Toml = 'WAW.toml'
+            Tables = 'waw_switch_tables.toml'; Files = 90; Jump = 265 }
+    mp = @{ Name = 'wawmp'; Lib = 'wawmp'; Label = 'multiplayer'; Xex = 'default_mp'; Ppc = 'ppc_waw_mp'; Toml = 'WAWMP.toml'
+            Tables = 'wawmp_switch_tables.toml'; Files = 86; Jump = 244 }
 } } elseif ($Bo1) { @{
     # Stepped: eight instructions of three kinds in each executable, which the
     # configuration steps over (config/BO1.toml, tools/extra_instructions.py).
@@ -360,6 +367,7 @@ function Test-Xex($python, $t) {
     $xexRel = XexOf $t
     if ($Cod4) { return Exec $python @('tools/check_cod4_xex.py', $xexRel) -Cwd $Repo }
     if ($Aw) { return Exec $python @('tools/check_aw_xex.py', $xexRel) -Cwd $Repo }
+    if ($Waw) { return Exec $python @('tools/check_waw_xex.py', $xexRel) -Cwd $Repo }
     if ($Bo1) { return Exec $python @('tools/check_bo1_xex.py', $xexRel) -Cwd $Repo }
     if (-not $Mw2) { return Exec $python @('tools/check_mw3_xex.py', $xexRel) -Cwd $Repo }
     $sha = Sha256Of (Join-Path $Repo $xexRel)
@@ -1182,6 +1190,8 @@ if ($ForAndroid) {
             @(@{ Label = 'app, without the game code'; Task = 'assembleAwTu0Debug'; Variant = 'awTu0'; Apk = "aw$Suffix-debug.apk"; Package = $AppPackage })
         } elseif ($Cod4) {
             @(@{ Label = 'app, without the game code'; Task = 'assembleCod4Tu0Debug'; Variant = 'cod4Tu0'; Apk = "cod4$Suffix-debug.apk"; Package = $AppPackage })
+        } elseif ($Waw) {
+            @(@{ Label = 'app, without the game code'; Task = 'assembleWawTu0Debug'; Variant = 'wawTu0'; Apk = "waw$Suffix-debug.apk"; Package = $AppPackage })
         } elseif ($Bo1) {
             @(@{ Label = 'app, without the game code'; Task = 'assembleBo1Tu0Debug'; Variant = 'bo1Tu0'; Apk = "bo1$Suffix-debug.apk"; Package = $AppPackage })
         } elseif ($Mw2) {
@@ -1271,10 +1281,13 @@ if ($ForPc) {
         if (-not $name) { $name = $own }
         if ($name.Length -gt 15) { $name = $name.Substring(0, 15) }
         $online = "MW2_NETWORK=server`nMW2_SERVER=$DefaultRelay`nMW2_NAME=$name`nMW2_FULLSCREEN=0`n"
+        # World at War is given no relay: its play over one has not been run
+        # (docs/WAW-BRINGUP.md).
         # Advanced Warfare is told where the install disc's packages are
         # rather than given a copy of their 4 GB. Each has a log of its own
         # name.
         $settings = if ($Cod4) { $online + "MW2_LOG_FILE=cod4.log`n" }
+                    elseif ($Waw) { "MW2_NAME=$name`nMW2_FULLSCREEN=0`nMW2_LOG_FILE=waw.log`n" }
                     elseif ($Bo1) { "MW2_NAME=$name`nMW2_FULLSCREEN=0`nMW2_LOG_FILE=bo1.log`n" }
                     elseif ($Aw) { $online + "MW2_LOG_FILE=aw.log`nMW2_DLC_DIR=$InstallFolder`n" }
                     elseif ($Mw2) { $online + "MW2_LOG_FILE=mw2.log`n" }

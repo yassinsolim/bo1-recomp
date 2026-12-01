@@ -17,6 +17,7 @@ plugins {
 //   -Pgame=mw2                Modern Warfare 2's package (com.mw2.recomp.game),
 //   -Pgame=cod4               Call of Duty 4's (com.cod4.recomp.game),
 //   -Pgame=aw                 Advanced Warfare's (com.aw.recomp.game),
+//   -Pgame=waw                World at War's (com.waw.recomp.game),
 //   -Pgame=bo1                Black Ops' (com.bo1.recomp.game),
 //   -Pgame=bo3                Black Ops III's (com.bo3.recomp.game);
 //                             Modern Warfare 3's without it

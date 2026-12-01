@@ -188,6 +188,9 @@ set(MW2_TITLE "sp" CACHE STRING "Which executable to build: sp, mp, mw3, mw3mp, 
 # multiplayer) and bo3zm (default_zm.xex, the zombies; docs/BO3-BRINGUP.md),
 # as title update 5 patches them, built the same way, with MW2_IS_BO3 and
 # BO3_TITLE (BO3_TITLE_ZM).
+# World at War's are waw (default.xex: the campaign and Nazi Zombies) and
+# wawmp (default_mp.xex; docs/WAW-BRINGUP.md), the disc's, built the same
+# way, with MW2_IS_WAW and WAW_TITLE (WAW_TITLE_MP).
 # Black Ops' are bo1 (default.xex: the campaign and Zombies) and bo1mp
 # (default_mp.xex; docs/BO1-BRINGUP.md), the disc's, built the same way, with
 # MW2_IS_BO1 and BO1_TITLE (BO1_TITLE_MP).
@@ -195,6 +198,7 @@ set(MW2_IS_MW3 OFF)
 set(MW2_IS_COD4 OFF)
 set(MW2_IS_AW OFF)
 set(MW2_IS_BO3 OFF)
+set(MW2_IS_WAW OFF)
 set(MW2_IS_BO1 OFF)
 if(MW2_TITLE STREQUAL "sp")
     set(MW2_PPC_DIR "${CMAKE_SOURCE_DIR}/ppc")
@@ -255,6 +259,19 @@ elseif(MW2_TITLE STREQUAL "bo3" OR MW2_TITLE STREQUAL "bo3zm")
         add_compile_definitions(BO3_TITLE_ZM=1)
     else()
         set(MW2_PPC_DIR "${CMAKE_SOURCE_DIR}/ppc_bo3")
+    endif()
+elseif(MW2_TITLE STREQUAL "waw" OR MW2_TITLE STREQUAL "wawmp")
+    set(MW2_IS_MW3 ON)
+    set(MW2_IS_WAW ON)
+    if(NOT MW3_RECOMP_ONLY)
+        message(FATAL_ERROR "World at War configures as Modern Warfare 3 does: -DMW3_RECOMP_ONLY=ON -DMW3_LINK_PROBE=ON")
+    endif()
+    add_compile_definitions(MW3_TITLE=1 WAW_TITLE=1)
+    if(MW2_TITLE STREQUAL "wawmp")
+        set(MW2_PPC_DIR "${CMAKE_SOURCE_DIR}/ppc_waw_mp")
+        add_compile_definitions(WAW_TITLE_MP=1)
+    else()
+        set(MW2_PPC_DIR "${CMAKE_SOURCE_DIR}/ppc_waw")
     endif()
 elseif(MW2_TITLE STREQUAL "bo1" OR MW2_TITLE STREQUAL "bo1mp")
     set(MW2_IS_MW3 ON)
@@ -702,6 +719,9 @@ elseif(MW2_TITLE STREQUAL "awmp" OR MW2_TITLE STREQUAL "awmp17")
     set(playlists_path "${CMAKE_SOURCE_DIR}/relay/playlists_aw.info")
 elseif(MW2_TITLE STREQUAL "bo3" OR MW2_TITLE STREQUAL "bo3zm")
     set(playlists_path "${CMAKE_SOURCE_DIR}/relay/playlists_bo3.info")
+# Its campaign executable reads the same file for Cooperative and Nazi Zombies.
+elseif(MW2_TITLE STREQUAL "wawmp" OR MW2_TITLE STREQUAL "waw")
+    set(playlists_path "${CMAKE_SOURCE_DIR}/relay/playlists_waw.info")
 # Its campaign executable reads the same file for Zombies.
 elseif(MW2_TITLE STREQUAL "bo1mp" OR MW2_TITLE STREQUAL "bo1")
     set(playlists_path "${CMAKE_SOURCE_DIR}/relay/playlists_bo1.info")
@@ -745,6 +765,10 @@ if(MW2_IS_MW3)
         set(mw3_xex_dir "${CMAKE_SOURCE_DIR}/cod4/tu0")
         set(mw3_xex_hash_SP "f6b848ac4ecf2b12881223e4c3cd63c49ae36e1fadc6f2179428033274602739")
         set(mw3_xex_hash_MP "9aae8db5b38f0b394f9052d1ee9c8b1f18038ff86fc5f4110f173f66043a0cc6")
+    elseif(MW2_IS_WAW)
+        set(mw3_xex_dir "${CMAKE_SOURCE_DIR}/waw/tu0")
+        set(mw3_xex_hash_SP "a2ab3112c97c6e41203e557cef8f30fe4e58aeee3dc77e6804a7426013a53954")
+        set(mw3_xex_hash_MP "d0559721e86aabb9ca38720504719d36b4873827960a7efb0e87cc562d6abce9")
     elseif(MW2_IS_BO1)
         set(mw3_xex_dir "${CMAKE_SOURCE_DIR}/bo1/tu0")
         set(mw3_xex_hash_SP "6027bd4fa4edc750fc60f544ef51feca766290f8a2785e91ebdda6368f281851")
