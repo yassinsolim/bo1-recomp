@@ -1167,10 +1167,11 @@
 
 #define MW2_TITLE_NAME  "BO1 multiplayer"
 #define T_ENTRY_POINT   0x82536390u          // the XEX header's ENTRY_POINT
-// Signed in to Live it logs on to the publisher's DemonWare lobby before its
-// Xbox LIVE menu, and fetches one archive there, online_mp_<language>.wad,
-// with the playlists in it ("The Call of Duty: Black Ops server is not
-// available at this time" without either): online/demonware.cpp answers both.
+// Signed in to Live it logs on to the publisher's lobby before its
+// Xbox LIVE menu, and fetches one archive there, named by mode and language,
+// with the playlists in it (its menu says the server is not available
+// without either): online/demonware.cpp answers both, and makes the archive
+// of the two files below, which the title looks for in it.
 #define T_DW_LOBBY 1
 #define T_DW_WAD "online_mp_"
 #define T_DW_WAD_PLAYLISTS "playlists_mp.info"
@@ -1274,9 +1275,9 @@
 #define T_ENTRY_POINT   0x824DBDB8u          // the XEX header's ENTRY_POINT
 // Zombies is this executable's, with an Xbox LIVE menu of its own, and it
 // has a network link when an online service started (kernel/net.cpp). It
-// goes online as the multiplayer does (above): the DemonWare logon, then one
-// archive, online_sp_<language>.wad, of which it reads playlists_sp.info and
-// motd-sp-<language>.txt (82480650 compares the names) and has no contracts.
+// goes online as the multiplayer does (above): the lobby logon, then one
+// archive of its own, of which it reads the playlists below and a message
+// of the day, and has no contracts.
 #define T_COOP_ONLINE 1
 #define T_DW_LOBBY 1
 #define T_DW_WAD "online_sp_"
