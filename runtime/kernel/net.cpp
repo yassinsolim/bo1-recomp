@@ -386,9 +386,6 @@ namespace
     bool EthernetLinkUp()
     {
         static const bool up = [] {
-#if defined(MW2_TITLE_MP) || defined(COD4_TITLE_MP) || defined(WAW_TITLE_MP)
-            // Call of Duty 4's multiplayer says the same without a link, and
-            // World at War's drops the match it hosts (EXE_LOSTCONNECTION).
 #if defined(MW2_TITLE_MP) || defined(COD4_TITLE_MP) || defined(BO1_TITLE_MP)
             // Call of Duty 4's multiplayer says the same without a link.
             bool value = true;

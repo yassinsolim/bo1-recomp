@@ -144,7 +144,6 @@ enum class Title(val library: String, val executable: String) {
         val hasBots: Boolean = MULTIPLAYER.carried && BuildConfig.MW2_TU == "tu0" && !isBo3
 
         /** Modern Warfare 2, either version of it. */
-        val isMw2: Boolean = !isMw3 && !isCod4 && !isAw && !isBo3 && !isWaw
         val isMw2: Boolean = !isMw3 && !isCod4 && !isAw && !isBo3 && !isBo1
 
         /**
@@ -152,7 +151,6 @@ enum class Title(val library: String, val executable: String) {
          * online, with Xbox LIVE menus of their own: that run is given the
          * network the multiplayer is (GameActivity, MW2_NETWORK).
          */
-        val coopOnline: Boolean = isWaw
         val coopOnline: Boolean = isBo1
 
         /**

@@ -67,22 +67,11 @@ function(same what a b)
 endfunction()
 
 # CMakeLists.txt's defaults, in the order its branches come: Call of Duty 4,
-# World at War, Advanced Warfare, Black Ops III, Modern Warfare 3 (campaign,
-# then the multiplayer; Black Ops III's second is the zombies').
-capture_all(cmake_defaults "${cmake}" "set\\(mw3_xex_hash_[SM]P \"([0-9a-f]+)\"\\)" "CMakeLists.txt MW3-family defaults" 10)
 # Black Ops, Advanced Warfare, Black Ops III, Modern Warfare 3 (campaign,
 # then the multiplayer; Black Ops III's second is the zombies').
 capture_all(cmake_defaults "${cmake}" "set\\(mw3_xex_hash_[SM]P \"([0-9a-f]+)\"\\)" "CMakeLists.txt MW3-family defaults" 10)
 list(GET cmake_defaults 0 cod4_sp)
 list(GET cmake_defaults 1 cod4_mp)
-list(GET cmake_defaults 2 waw_sp)
-list(GET cmake_defaults 3 waw_mp)
-list(GET cmake_defaults 4 aw_sp)
-list(GET cmake_defaults 5 aw_mp)
-list(GET cmake_defaults 6 bo3_sp)
-list(GET cmake_defaults 7 bo3_mp)
-list(GET cmake_defaults 8 mw3_sp)
-list(GET cmake_defaults 9 mw3_mp)
 list(GET cmake_defaults 2 bo1_sp)
 list(GET cmake_defaults 3 bo1_mp)
 list(GET cmake_defaults 4 aw_sp)

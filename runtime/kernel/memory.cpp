@@ -232,8 +232,6 @@ PPC_FUNC(__imp__MmFreePhysicalMemory)
 }
 
 // MmGetPhysicalAddress is in video.cpp, next to the Vd* calls that consume it.
-#if defined(COD4_TITLE) || defined(WAW_TITLE)
-// (World at War's pool is Call of Duty 4's and is answered the same way.)
 #if defined(COD4_TITLE) || defined(BO1_TITLE)
 // (Black Ops' pool, sub_823EAEE8 in its multiplayer, is answered as Call of
 // Duty 4's: with the constant answer its 422 MB pool ran out loading
