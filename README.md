@@ -3,7 +3,9 @@
 ![BO1 Recompiled: an original drawing of the app's emblem, no game art](docs/images/readme/bo1-preview.svg)
 
 # BO1 Recompiled: Call of Duty: Black Ops on Android
-<!-- CLIP SPOT: the cutscene clip goes here once the owner has approved it (a short looping clip of this app, no old clips). Delete this comment when it goes in. -->
+[![Black Ops running natively on an AYN Thor: the opening of Operation 40](docs/media/bo1-cutscene.webp)](https://github.com/yassinsolim/bo1-recomp/releases/latest)
+
+*Recorded on an AYN Thor, played from the author's own disc: the opening of Operation 40, 112 FPS on average (the app's own counter, top left).*
 
 A native Android port of *Call of Duty: Black Ops* (2010), recompiled from
 **your own Xbox 360 disc**: the campaign, Zombies and the multiplayer with
