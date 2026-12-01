@@ -3,6 +3,7 @@
 ![BO1 Recompiled: an original drawing of the app's emblem, no game art](docs/images/readme/bo1-preview.svg)
 
 # BO1 Recompiled: Call of Duty: Black Ops on Android
+<!-- CLIP SPOT: the cutscene clip goes here once the owner has approved it (a short looping clip of this app, no old clips). Delete this comment when it goes in. -->
 
 A native Android port of *Call of Duty: Black Ops* (2010), recompiled from
 **your own Xbox 360 disc**: the campaign, Zombies and the multiplayer with
@@ -17,6 +18,8 @@ played: **read [Known limits](#known-limits) before you start**.
 > and no code made from them. You bring your own disc image; everything built
 > from it stays on your own devices. **Never upload or share the game code
 > package, the extracted files or the generated code**: they contain the game.
+
+**If it runs well for you, a star on GitHub helps others find it.** Questions, device reports and news: [our Discord](https://yassin.app/discord).
 
 Other games: [Modern Warfare 3](https://github.com/yassinsolim/mw3-recomp)
 (also builds for Windows) · [Modern Warfare 2](https://github.com/yassinsolim/mw2-recomp) ·
@@ -56,6 +59,8 @@ You need your own *Black Ops* disc as an `.iso` file (7.8 GB), on the device
 
 The app updates itself from this repository's releases. The game plays from
 the `.iso` where it is: keep it there.
+
+**If it runs well for you, a star on GitHub helps others find it.** Nothing is locked behind it. Questions, device reports and news: [our Discord](https://yassin.app/discord).
 
 ## Official downloads
 
