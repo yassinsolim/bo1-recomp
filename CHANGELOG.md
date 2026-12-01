@@ -35,6 +35,20 @@ All notable changes to the Modern Warfare 2 Android native recompilation project
   swapchain's step.
 - **Black Ops' app finds its updates**: the update check looked for an asset
   named after Modern Warfare 2 and never offered one (`MainActivity.kt`).
+- **MediaTek Mali phones no longer crash once the picture reaches the
+  screen (SIGBUS on "vulkan present wait").** Advanced Warfare multiplayer
+  on a Mali-G615 r44p1 (C0099/C0102), Modern Warfare 3 on a Mali-G52 with
+  PanVK (C0093) and Call of Duty 4 on the same (C0084) all died with SIGBUS
+  BUS_ADRALN, pc 0xffffffffffffffff, the frame below being the present wait
+  thread's `blr` into `vkWaitForPresentKHR` (libawmp17.so+0x1b7e4c,
+  libmw3.so+0x31a7c8 in the released builds). Android's Vulkan loader makes
+  every swapchain itself and does not know VK_KHR_present_wait, so it passes
+  a driver's present wait through and the driver is handed a swapchain that
+  is not its own. On Android the presenter now never enables present wait
+  and follows VK_GOOGLE_display_timing, which the loader keeps
+  (`runtime/gpu/vulkan/present_clock.h`, `tests/present_clock_test.cpp`);
+  the log says when a driver listed it. Not run on a MediaTek phone: the
+  K56's driver does not list present wait.
 - **The performance readout shows no stray quotation marks.** In German,
   Spanish, Indonesian, Italian, Japanese, Korean, Polish, Portuguese
   (Brazil), Russian, Turkish and Chinese (simplified) the battery's charging
