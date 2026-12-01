@@ -569,7 +569,6 @@ android {
     androidComponents {
         beforeVariants { variant ->
             val flavors = variant.productFlavors.toMap()
-            if (flavors["title"] in setOf("mw3", "mw3mp", "mw2", "cod4", "aw", "bo3", "waw") && flavors["tu"] == "tu6") variant.enable = false
             if (flavors["title"] in setOf("mw3", "mw3mp", "mw2", "cod4", "aw", "bo3", "bo1") && flavors["tu"] == "tu6") variant.enable = false
             // A second copy is a test harness, never a release.
             if (mpInstance > 1 && flavors["title"] == "mw3mp" && variant.buildType != "debug") variant.enable = false
@@ -611,7 +610,6 @@ android {
         // Ops III's apps carry the same Turnip driver and nothing else of
         // src/mw3/assets (the camouflage packs are MW3's): a copy of the
         // drivers folder alone, made by bundledDriverAssets below.
-        listOf("campaign", "multiplayer", "mw2", "cod4", "aw", "bo3", "waw").forEach { getByName(it) { assets.srcDir(mw2DriverAssets) } }
         listOf("campaign", "multiplayer", "mw2", "cod4", "aw", "bo3", "bo1").forEach { getByName(it) { assets.srcDir(mw2DriverAssets) } }
         // Every app carries the driver catalog it was built with (android/drivers/catalog.json).
         getByName("main") { assets.srcDir(driverCatalogAssets) }
@@ -684,7 +682,6 @@ android {
 // run, and Gradle does not know the folder is that build's output: say so, or
 // the packaging could read it first and leave the multiplayer out.
 tasks.configureEach {
-    Regex("merge((?:Mw[23]|Cod4|Aw|Bo3|Waw)Tu0\\w+)JniLibFolders").matchEntire(name)?.let {
     Regex("merge((?:Mw[23]|Cod4|Aw|Bo3|Bo1)Tu0\\w+)JniLibFolders").matchEntire(name)?.let {
         dependsOn("externalNativeBuild${it.groupValues[1]}")
     }
@@ -701,7 +698,6 @@ tasks.configureEach {
     // Every task that reads the MW2 flavours' assets: merging them, and in a
     // release build lint's model and analysis, which read the source folders
     // (the v0.1.0 release jobs of the MW2 repo failed on each undeclared one).
-    val forMw2 = listOf("Campaign", "Multiplayer", "Mw2", "Cod4", "Aw", "Bo3", "Waw").any { name.contains(it) }
     val forMw2 = listOf("Campaign", "Multiplayer", "Mw2", "Cod4", "Aw", "Bo3", "Bo1").any { name.contains(it) }
     if (forMw2 && (name.contains("Assets") || name.contains("lint", ignoreCase = true))) dependsOn(bundledDriverAssets)
 }
@@ -713,7 +709,6 @@ val driverCatalog = tasks.register<Sync>("driverCatalogAssets") {
     into(File(driverCatalogAssets, "drivers"))
 }
 tasks.configureEach {
-    val forAnApp = listOf("Campaign", "Multiplayer", "Mw3", "Mw2", "Cod4", "Aw", "Bo3", "Waw").any { name.contains(it) }
     val forAnApp = listOf("Campaign", "Multiplayer", "Mw3", "Mw2", "Cod4", "Aw", "Bo3", "Bo1").any { name.contains(it) }
     if (forAnApp && (name.contains("Assets") || name.contains("lint", ignoreCase = true))) dependsOn(driverCatalog)
 }
@@ -771,7 +766,6 @@ class KitGame(
     val inTextTables: Boolean = false,
 )
 // The executables' hashes are setup/setup.ps1's (Modern Warfare 2), those
-// tools/check_cod4_xex.py, tools/check_aw_xex.py and tools/check_waw_xex.py name, and Modern Warfare 3's
 // tools/check_cod4_xex.py, tools/check_aw_xex.py and tools/check_bo1_xex.py name, and Modern Warfare 3's
 // as chosen above: in each case the ones the runtime installs (CMakeLists.txt;
 // tests/xex_hashes_test.cmake compares the two).

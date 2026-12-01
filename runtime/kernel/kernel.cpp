@@ -149,7 +149,6 @@ namespace
     }
 #endif
 
-#if defined(AW_TITLE) || defined(BO3_TITLE) || defined(WAW_TITLE)
 #if defined(AW_TITLE) || defined(BO3_TITLE) || defined(BO1_TITLE)
     // The kernel's variables, which an executable imports as it does the
     // kernel's functions: its record for one holds, once loaded, the
@@ -296,7 +295,6 @@ void kernel::Initialise(const std::filesystem::path& gameRoot, const std::vector
 #else
     (void)xexHeader;
 #endif
-#if defined(AW_TITLE) || defined(BO3_TITLE) || defined(WAW_TITLE)
 #if defined(AW_TITLE) || defined(BO3_TITLE) || defined(BO1_TITLE)
     InstallKernelVariables();
 #endif

@@ -165,7 +165,6 @@ class MainActivity : AppCompatActivity() {
             discVersion = when {
                 // The disc's executables as the player's title update 5 makes them (TitleUpdate.required).
                 Title.isBo3 -> "TITLE UPDATE 5"
-                Title.isMw3 || Title.isCod4 || Title.isAw || Title.isWaw -> "DISC VERSION"
                 Title.isMw3 || Title.isCod4 || Title.isAw || Title.isBo1 -> "DISC VERSION"
                 isTu6() -> "TITLE UPDATE 6"
                 else -> "DISC VERSION 1.0.557"
@@ -224,12 +223,6 @@ class MainActivity : AppCompatActivity() {
         zombiesButton.setOnClickListener {
             select(zombiesButton)
             showDetail(getString(R.string.entry_zombies), getString(R.string.zombies_detail))
-            // World at War's is a level of its campaign's executable, which
-            // the menus list once the campaign is finished (runtime/waw_zombies.cpp).
-            if (Title.isWaw) {
-                if (Title.CAMPAIGN.installed(prefs.gameDirectory)) startGame(Title.CAMPAIGN, level = "nazi_zombie_prototype")
-                return@setOnClickListener
-            }
             // Black Ops' three are levels of its campaign's executable: the player picks one.
             if (Title.isBo1) {
                 if (Title.CAMPAIGN.installed(prefs.gameDirectory)) pickZombies()
@@ -730,7 +723,6 @@ class MainActivity : AppCompatActivity() {
         dlcButton.text = TitleUpdate.missingPacks.size.let { missing ->
             if (missing == 0) getString(R.string.entry_dlc) else getString(R.string.entry_dlc_missing, missing)
         }
-        zombiesButton.visibility = if (installed && (TitleUpdate.inUse || (Title.isWaw && Title.CAMPAIGN.installed(gameDirectory)))) android.view.View.VISIBLE else android.view.View.GONE
         zombiesButton.visibility = if (installed && (TitleUpdate.inUse || (Title.isBo1 && Title.CAMPAIGN.installed(gameDirectory)))) android.view.View.VISIBLE else android.view.View.GONE
         // Modern Warfare 3's Special Ops levels of the packs, which the
         // disc's menus have no entries for (docs/dlc.md).
