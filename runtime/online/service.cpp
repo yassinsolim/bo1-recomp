@@ -125,13 +125,10 @@ std::string online::WhyNotLive()
                "offline. Check the connection and the\n"
                "server's address, then start the game again.";
     return "This run has no network, so it cannot go\n"
-           "online. Multiplayer, Cooperative and\n"
-           "Zombies go online: choose\n"
-           "online. Multiplayer and Zombies go\n"
-           "online: choose\n"
+           "online. Multiplayer, and the Zombies and\n"
+           "co-op of World at War and Black Ops: choose\n"
            "NETWORK > SERVER in the launcher (Settings >\n"
            "Network > Online on Android) and start again.\n"
-           "Other campaigns' co-op is not online yet.";
            "Other campaigns' co-op is not online yet.";
 }
 

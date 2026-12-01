@@ -67,30 +67,21 @@ function(same what a b)
 endfunction()
 
 # CMakeLists.txt's defaults, in the order its branches come: Call of Duty 4,
-# World at War, Advanced Warfare, Black Ops III, Modern Warfare 3 (campaign,
-# then the multiplayer; Black Ops III's second is the zombies').
-capture_all(cmake_defaults "${cmake}" "set\\(mw3_xex_hash_[SM]P \"([0-9a-f]+)\"\\)" "CMakeLists.txt MW3-family defaults" 10)
-# Black Ops, Advanced Warfare, Black Ops III, Modern Warfare 3 (campaign,
-# then the multiplayer; Black Ops III's second is the zombies').
-capture_all(cmake_defaults "${cmake}" "set\\(mw3_xex_hash_[SM]P \"([0-9a-f]+)\"\\)" "CMakeLists.txt MW3-family defaults" 10)
+# World at War, Black Ops, Advanced Warfare, Black Ops III, Modern Warfare 3
+# (campaign, then the multiplayer; Black Ops III's second is the zombies').
+capture_all(cmake_defaults "${cmake}" "set\\(mw3_xex_hash_[SM]P \"([0-9a-f]+)\"\\)" "CMakeLists.txt MW3-family defaults" 12)
 list(GET cmake_defaults 0 cod4_sp)
 list(GET cmake_defaults 1 cod4_mp)
 list(GET cmake_defaults 2 waw_sp)
 list(GET cmake_defaults 3 waw_mp)
-list(GET cmake_defaults 4 aw_sp)
-list(GET cmake_defaults 5 aw_mp)
-list(GET cmake_defaults 6 bo3_sp)
-list(GET cmake_defaults 7 bo3_mp)
-list(GET cmake_defaults 8 mw3_sp)
-list(GET cmake_defaults 9 mw3_mp)
-list(GET cmake_defaults 2 bo1_sp)
-list(GET cmake_defaults 3 bo1_mp)
-list(GET cmake_defaults 4 aw_sp)
-list(GET cmake_defaults 5 aw_mp)
-list(GET cmake_defaults 6 bo3_sp)
-list(GET cmake_defaults 7 bo3_mp)
-list(GET cmake_defaults 8 mw3_sp)
-list(GET cmake_defaults 9 mw3_mp)
+list(GET cmake_defaults 4 bo1_sp)
+list(GET cmake_defaults 5 bo1_mp)
+list(GET cmake_defaults 6 aw_sp)
+list(GET cmake_defaults 7 aw_mp)
+list(GET cmake_defaults 8 bo3_sp)
+list(GET cmake_defaults 9 bo3_mp)
+list(GET cmake_defaults 10 mw3_sp)
+list(GET cmake_defaults 11 mw3_mp)
 capture(mw2_sp "${cmake}" "set\\(MW2_XEX_SHA256_SP \"([0-9a-f]+)\"\\)" "CMakeLists.txt MW2 default (campaign)")
 capture(mw2_mp "${cmake}" "set\\(MW2_XEX_SHA256_MP \"([0-9a-f]+)\"\\)" "CMakeLists.txt MW2 default (multiplayer)")
 

@@ -1,0 +1,44 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "Call of Duty: Black Ops",
+  "system": "Xbox 360",
+  "type": "recomp",
+  "original": {
+    "region": "USA/Europe",
+    "revision": "the game disc of 2010, no title update",
+    "serial": "41560855"
+  },
+  "project": "BO1 Recompiled",
+  "status": "in-progress",
+  "targets": [
+    "Android"
+  ],
+  "toolchain": "XenonRecomp",
+  "approach": "Static recompilation of the Xbox 360 executables with XenonRecomp, built on the player's own device from their own disc, with a small runtime standing in for the console (Vulkan graphics, audio, controllers)",
+  "maintainers": [
+    {
+      "name": "yassinsolim",
+      "link": "https://github.com/yassinsolim"
+    }
+  ],
+  "links": [
+    {
+      "label": "Discord",
+      "url": "https://yassin.app/discord"
+    },
+    {
+      "label": "Releases",
+      "url": "https://github.com/yassinsolim/bo1-recomp/releases"
+    }
+  ],
+  "help": [
+    "Playing a campaign level from start to finish (none yet by a person)",
+    "Zombies rounds and multiplayer matches by normal play",
+    "Testing on devices other than a Snapdragon with an Adreno GPU"
+  ],
+  "notes": "A first release and little played: the campaign, Zombies (Kino der Toten, \"Five\", Dead Ops Arcade) and multiplayer with the game's own bots start and play on the AYN Thor and Retroid Pocket Flip 2 (107 to 118 and 57 to 60 FPS); read the README's Known limits. Needs your own disc. Unofficial fan project, no game data in the repository.",
+  "x-executable-sha256": {
+    "default.xex": "6027bd4fa4edc750fc60f544ef51feca766290f8a2785e91ebdda6368f281851",
+    "default_mp.xex": "b76de77a5b29994579f01d8bfd1f14bc902505dff366ced150851a0c8a7b17f5"
+  }
+}

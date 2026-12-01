@@ -144,16 +144,14 @@ enum class Title(val library: String, val executable: String) {
         val hasBots: Boolean = MULTIPLAYER.carried && BuildConfig.MW2_TU == "tu0" && !isBo3
 
         /** Modern Warfare 2, either version of it. */
-        val isMw2: Boolean = !isMw3 && !isCod4 && !isAw && !isBo3 && !isWaw
-        val isMw2: Boolean = !isMw3 && !isCod4 && !isAw && !isBo3 && !isBo1
+        val isMw2: Boolean = !isMw3 && !isCod4 && !isAw && !isBo3 && !isWaw && !isBo1
 
         /**
          * The apps whose campaign executable has co-operative modes that go
          * online, with Xbox LIVE menus of their own: that run is given the
          * network the multiplayer is (GameActivity, MW2_NETWORK).
          */
-        val coopOnline: Boolean = isWaw
-        val coopOnline: Boolean = isBo1
+        val coopOnline: Boolean = isWaw || isBo1
 
         /**
          * Detail at distance (MW2_LOD_BIAS): the hook is in Modern Warfare

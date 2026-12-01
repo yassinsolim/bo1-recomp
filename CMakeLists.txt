@@ -172,8 +172,7 @@ endif()
 # default_mp.xex (the multiplayer). Each is recompiled into its own tree by
 # build.sh (TITLE=sp|mp), and the runtime names the title's functions through
 # runtime/title.h, which this definition selects.
-set(MW2_TITLE "sp" CACHE STRING "Which executable to build: sp, mp, mw3, mw3mp, cod4, cod4mp, aw, awmp, awmp17, bo3, bo3zm, waw, or wawmp")
-set(MW2_TITLE "sp" CACHE STRING "Which executable to build: sp, mp, mw3, mw3mp, cod4, cod4mp, aw, awmp, awmp17, bo3, bo3zm, bo1, or bo1mp")
+set(MW2_TITLE "sp" CACHE STRING "Which executable to build: sp, mp, mw3, mw3mp, cod4, cod4mp, aw, awmp, awmp17, bo3, bo3zm, waw, wawmp, bo1, or bo1mp")
 # Modern Warfare 3's two executables are titles of their own: mw3 is its
 # campaign (default.xex) and mw3mp its multiplayer (default_mp.xex,
 # docs/MW3-MP-BRINGUP.md). MW2_IS_MW3 is set for both.
@@ -288,8 +287,7 @@ elseif(MW2_TITLE STREQUAL "bo1" OR MW2_TITLE STREQUAL "bo1mp")
         set(MW2_PPC_DIR "${CMAKE_SOURCE_DIR}/ppc_bo1")
     endif()
 else()
-    message(FATAL_ERROR "MW2_TITLE must be sp, mp, mw3, mw3mp, cod4, cod4mp, aw, awmp, awmp17, bo3, bo3zm, waw, or wawmp, not '${MW2_TITLE}'")
-    message(FATAL_ERROR "MW2_TITLE must be sp, mp, mw3, mw3mp, cod4, cod4mp, aw, awmp, awmp17, bo3, bo3zm, bo1, or bo1mp, not '${MW2_TITLE}'")
+    message(FATAL_ERROR "MW2_TITLE must be sp, mp, mw3, mw3mp, cod4, cod4mp, aw, awmp, awmp17, bo3, bo3zm, waw, wawmp, bo1, or bo1mp, not '${MW2_TITLE}'")
 endif()
 # And which version of it: the one title update 6 makes of the disc's (tu6),
 # or the disc's own (tu0), recompiled into ppc_tu0/ and ppc_mp_tu0/.
@@ -1228,8 +1226,7 @@ endif()
 # Xbox 360 build of S1 (its instruction numbers; the built-in functions' are
 # runtime/aw_gsc_builtins.h).
 set(MW2_GSC_ENGINE "")
-if(MW2_IS_MW3 AND NOT MW2_IS_COD4 AND NOT MW2_IS_AW AND NOT MW2_IS_BO3 AND NOT MW2_IS_WAW)
-if(MW2_IS_MW3 AND NOT MW2_IS_COD4 AND NOT MW2_IS_AW AND NOT MW2_IS_BO3 AND NOT MW2_IS_BO1)
+if(MW2_IS_MW3 AND NOT MW2_IS_COD4 AND NOT MW2_IS_AW AND NOT MW2_IS_BO3 AND NOT MW2_IS_WAW AND NOT MW2_IS_BO1)
     set(MW2_GSC_ENGINE iw5_xb)
 elseif(MW2_TITLE STREQUAL "awmp17")
     set(MW2_GSC_ENGINE s1_xb)

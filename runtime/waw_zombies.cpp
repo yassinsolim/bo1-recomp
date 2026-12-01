@@ -25,15 +25,17 @@
 #include <cstring>
 #include <string>
 
-#if defined(WAW_TITLE) && !defined(WAW_TITLE_MP)
-#if defined(BO1_TITLE) && !defined(BO1_TITLE_MP)
+#if (defined(WAW_TITLE) && !defined(WAW_TITLE_MP)) || (defined(BO1_TITLE) && !defined(BO1_TITLE_MP))
 
 namespace
 {
-    constexpr char kCue[] = "splitscreencontrols";
+#if defined(BO1_TITLE)
     // The main menu's own opening, the first command after the start-up's
     // configuration files and movies.
     constexpr char kCue[] = "cmd mlvl open main";
+#else
+    constexpr char kCue[] = "splitscreencontrols";
+#endif
 
     // The level the launcher asked for, or nothing: a name of the title's own
     // kind only, since it goes into a console line.

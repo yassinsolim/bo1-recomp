@@ -30,8 +30,7 @@ namespace guest
     // table 0x72F588 after that; the campaign's ends at 0x84F30000, with a
     // table of 0x762D88.
     inline constexpr uint32_t kHeapBase      = 0x87000000u;
-#elif defined(COD4_TITLE_MP) || defined(AW_TITLE) || defined(BO3_TITLE)
-#if defined(COD4_TITLE_MP) || defined(AW_TITLE) || defined(BO3_TITLE) || defined(BO1_TITLE)
+#elif defined(COD4_TITLE_MP) || defined(AW_TITLE) || defined(BO3_TITLE) || defined(BO1_TITLE)
     // (Black Ops' multiplayer image ends at 0x845F0000 and its lookup table
     // 0xAC9090 after that; the campaign's ends at 0x84070000.)
     // Call of Duty 4's multiplayer image ends at 0x853D0000 and its lookup

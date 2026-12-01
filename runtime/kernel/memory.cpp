@@ -232,12 +232,10 @@ PPC_FUNC(__imp__MmFreePhysicalMemory)
 }
 
 // MmGetPhysicalAddress is in video.cpp, next to the Vd* calls that consume it.
-#if defined(COD4_TITLE) || defined(WAW_TITLE)
-// (World at War's pool is Call of Duty 4's and is answered the same way.)
-#if defined(COD4_TITLE) || defined(BO1_TITLE)
-// (Black Ops' pool, sub_823EAEE8 in its multiplayer, is answered as Call of
-// Duty 4's: with the constant answer its 422 MB pool ran out loading
-// Nuketown, "Out of memory" and a restart.)
+#if defined(COD4_TITLE) || defined(WAW_TITLE) || defined(BO1_TITLE)
+// (World at War's pool is Call of Duty 4's and is answered the same way, and
+// so is Black Ops', sub_823EAEE8 in its multiplayer: with the constant answer
+// its 422 MB pool ran out loading Nuketown, "Out of memory" and a restart.)
 // Call of Duty 4's physical memory pool (PMem_Alloc, sub_82188600) asks what
 // the page it is about to hand out is protected as, and where the answer is
 // not the kind it was asked for (read-write, or write-combined for what the
