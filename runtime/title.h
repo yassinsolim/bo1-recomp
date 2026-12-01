@@ -1173,7 +1173,7 @@
 // without either): online/demonware.cpp answers both, and makes the archive
 // of the two files below, which the title looks for in it.
 #define T_DW_LOBBY 1
-#define T_DW_WAD "online_mp_"
+#define T_DW_WAD 1
 #define T_DW_WAD_PLAYLISTS "playlists_mp.info"
 #define T_DW_WAD_CONTRACTS "contracts.info"
 // Its Find Match search passes eight numbers (0x800B, 0x800A, the playlist
@@ -1280,7 +1280,7 @@
 // of the day, and has no contracts.
 #define T_COOP_ONLINE 1
 #define T_DW_LOBBY 1
-#define T_DW_WAD "online_sp_"
+#define T_DW_WAD 1
 #define T_DW_WAD_PLAYLISTS "playlists_sp.info"
 // Its Find Match search passes seven numbers of which it has set one by the
 // time it lists a lobby, 0x10000014 (1138 here, 1038 in the multiplayer, so
