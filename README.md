@@ -1,4 +1,4 @@
-[![Join our Discord](https://img.shields.io/badge/Discord-join%20our%20server-5865F2?logo=discord&logoColor=white)](https://yassin.app/discord) **Help, news and requests: [join our Discord](https://yassin.app/discord).**
+[![Latest release](https://img.shields.io/github/v/release/yassinsolim/bo1-recomp?label=release)](https://github.com/yassinsolim/bo1-recomp/releases/latest) [![Downloads](https://img.shields.io/github/downloads/yassinsolim/bo1-recomp/total?label=downloads)](https://github.com/yassinsolim/bo1-recomp/releases) [![Join our Discord](https://img.shields.io/badge/Discord-join%20our%20server-5865F2?logo=discord&logoColor=white)](https://yassin.app/discord) **Help, news and requests: [join our Discord](https://yassin.app/discord).**
 
 ![BO1 Recompiled: an original drawing of the app's emblem, no game art](docs/images/readme/bo1-preview.svg)
 
@@ -22,6 +22,15 @@ Other games: [Modern Warfare 3](https://github.com/yassinsolim/mw3-recomp)
 (also builds for Windows) · [Modern Warfare 2](https://github.com/yassinsolim/mw2-recomp) ·
 [Call of Duty 4](https://github.com/yassinsolim/cod4-recomp) ·
 [Advanced Warfare](https://github.com/yassinsolim/aw-recomp)
+
+**Supported devices** (tested = run by the project; nothing else is):
+
+| Device | Chip, GPU | Android | Tested | Measured FPS in Black Ops |
+|---|---|---|---|---|
+| AYN Thor (120 Hz) | Snapdragon 8 Gen 2, Adreno 740 | 13 | **yes** | 107 to 118 |
+| Retroid Pocket Flip 2 (60 Hz) | Snapdragon 865, Adreno 650 | 13 | **yes** | 57 to 60 |
+| Any other Snapdragon | Adreno 6xx, 7xx, 8xx | 10 or later | no | none measured |
+| Mali, Xclipse, PowerVR | not measured with this game yet; Mali-G52, G72, G76 and older not supported | 10 or later | no | none measured |
 
 ## Quick start
 
@@ -88,7 +97,9 @@ and attach that file.
   rather than built wrong.
 - **An Android 10 or newer device with a Snapdragon 865 or better**, 8 GB of
   RAM recommended. Tested: AYN Thor (Snapdragon 8 Gen 2) and Retroid Pocket
-  Flip 2 (Snapdragon 865). Mali GPUs are untested with this game.
+  Flip 2 (Snapdragon 865). Mali has not been measured with this game yet,
+  not even on the project's own Mali phone (a Skyth K56, Mali-G57 MC1);
+  Mali-G52, G72, G76 and older are refused at start-up.
 - **The `.iso` stays on the device or its SD card**: the game plays straight
   from it and copies nothing but its two executables.
 - **Languages.** The app follows the phone's language (fourteen languages);
@@ -101,7 +112,7 @@ and attach that file.
 | Retroid Pocket Flip 2 (Snapdragon 865, Adreno 650, 60 Hz) | **yes** | With sound, the project's recorded checks: Kino der Toten 59.8 FPS over 113 s, Operation 40 56.7 over 124 s (slowest two seconds 42.1), Nuketown with six bots 59.3 over 185 s. Dead Ops Arcade 59.6 over 60 s in the release app. U.S.D.D. to its end 58.6 over 480 s (36.7) |
 | AYN Thor (Snapdragon 8 Gen 2, Adreno 740, 120 Hz) | **yes** | With sound, the recorded checks: Kino der Toten 115.9 FPS over 113 s (slowest two seconds 103.9), Operation 40 106.9 over 124 s (75.3), Nuketown with six bots 114.2 over 188 s (75.7). In the release app "Five" 116.3 over 60 s (73.4) and Dead Ops Arcade 118.1 over 60 s (103.7) |
 | Any other Snapdragon (Adreno 6xx, 7xx, 8xx) | no | Unknown |
-| Mali, Xclipse, PowerVR | no | Unknown |
+| Mali, Xclipse, PowerVR | no | Not measured with this game yet, the project's own Skyth K56 (Mali-G57 MC1) included |
 
 ## What works
 
